@@ -63,7 +63,7 @@ dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 ---
 
-# Tiga Distribusi yang Harus Dibedakan
+## Tiga Distribusi yang Harus Dibedakan
 
 |Distribusi|Isinya|Jumlah|nilai Contoh|
 |---|---|---|---|
@@ -73,7 +73,7 @@ dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
 
 Distribusi sampling adalah konsep **teoretis**: dalam praktik kita hanya memiliki satu sampel. Namun dengan simulasi kita dapat “melihatnya”.
 
-## Populasi Simulasi
+### Populasi Simulasi
 Kita memakai populasi **20.000 mahasiswa** dengan variabel **waktu layar harian** (jam) yang **menjulur kanan** - bentuk yang sengaja dipilih jauh dari lonceng.
 
 ```{r}
@@ -106,7 +106,7 @@ Populasi dan satu sampel sama-sama menjulur kanan, tetapi distribusi rata-rata s
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Distribusi Sampling Rata-rata Sampel
+### Distribusi Sampling Rata-rata Sampel
 
 Untuk sampel acak berukuran 𝑛 dari populasi dengan mean 𝜇 dan simpangan baku 𝜎:
 
@@ -128,7 +128,7 @@ Hasil simulasi hampir persis sama dengan teori.
 
 Koreksi populasi terhingga. Rumus 𝜎/√𝑛 mengasumsikan populasi sangat besar dibanding sampel. Jika sampel mencapai lebih dari sekitar 5% populasi (tanpa pengembalian), SE dikalikan faktor √𝑁−𝑛𝑁−1 . Pada contoh ini 𝑛/𝑁 = 0,2%, sehingga koreksi dapat diabaikan.
 
-## Pengaruh Ukuran Sampel
+### Pengaruh Ukuran Sampel
 
 ```{r}
 set.seed(2)
@@ -152,7 +152,7 @@ Kurva merah adalah distribusi normal dengan mean 𝜇 dan SD 𝜎/√𝑛. Semak
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Central Limit Theorem (CLT)
+## Central Limit Theorem (CLT)
 
 **Central Limit Theorem**. Jika sampel acak berukuran 𝑛 diambil dari populasi **sembarang bentuk** dengan mean 𝜇 dan simpangan baku 𝜎 (terhingga), maka untuk 𝑛 yang cukup besar, distribusi sampling ̄𝑥 **mendekati normal**
 
@@ -160,7 +160,7 @@ $$\bar{x} \approx N\left(\mu, \frac{\sigma}{\sqrt{n}}\right)$$
 
 CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial–bukan karena data selalu normal, tetapi karena **rata-rata** dari data cenderung normal.
 
-## Demonstrasi pada Tiga Bentuk Populasi
+### Demonstrasi pada Tiga Bentuk Populasi
 
 ```{r}
 set.seed(3)
@@ -190,7 +190,7 @@ par(mfrow = c(1, 1), mar = c(5, 4, 4, 2) + 0.1)
 
 Baris pertama adalah populasi; baris berikutnya adalah distribusi sampling ̄𝑥 untuk 𝑛 = 2, 5, dan 30. Populasi seragam sudah tampak lonceng pada 𝑛 = 5; populasi bimodal masih bergelombang pada 𝑛 = 2 tetapi lonceng pada 𝑛 = 30; populasi menjulur kanan membutuhkan 𝑛 terbesar untuk menghilangkan kemencengannya.
 
-## Seberapa Besar “Cukup Besar”?
+### Seberapa Besar “Cukup Besar”?
 |Bentuk populasi|Ukuran sampel yang biasanya cukup|
 |---|---|
 |Normal|Berapa pun (distribusi ̄𝑥 tepat normal|)
@@ -207,7 +207,7 @@ round(skew(replicate(5000, mean(sample(populasi, nn)))), 3)))
 ```
 Kemencengan distribusi ̄𝑥 menyusut kira-kira sebanding dengan 1/√𝑛.
 
-##  Menghitung Peluang dengan CLT
+###  Menghitung Peluang dengan CLT
 
 **Contoh**: Jika diambil sampel acak 40 mahasiswa, berapa peluang rata-rata waktu layarnya melebihi 5,5 jam?
 
@@ -230,7 +230,7 @@ Individu sangat bervariasi, tetapi **rata-rata** dari banyak individu jauh lebih
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Distribusi Sampling Proporsi Sampel 
+## Distribusi Sampling Proporsi Sampel 
 Untuk variabel kategorik biner (Ya/Tidak), statistik yang dipakai adalah proporsi sampel ̂𝑝 = 𝑥/𝑛.
 
 ```{r}
@@ -275,9 +275,9 @@ par(mfrow = c(1, 1))
 
 Dengan 𝑛 = 20 (𝑛𝑝 = 1,6), distribusi ̂𝑝 sangat menceng dan “berbatang” – pendekatan normal buruk. Dengan 𝑛 = 300 (𝑛𝑝 = 24), pendekatan normal sangat baik.
 
-#  Standard Error
+### Standard Error
 
-## Standard Error vs Simpangan Baku
+#### Standard Error vs Simpangan Baku
 
 ||Simpangan baku (𝑠 atau 𝜎)|*Standard error* (𝑆𝐸)|
 |---|---|---|
@@ -299,7 +299,8 @@ Rata_SE_taksiran = round(mean(hasil[2, ]), 3))
 round(sigma, 2), ", SE mengecil"))
 
 ```
-## Hukum Akar Kuadrat
+
+### Hukum Akar Kuadrat
 
 Karena 𝑆𝐸 ∝ 1/√𝑛, untuk **membagi dua** SE dibutuhkan sampel **empat kali lipat**. Presisi semakin mahal: menambah 𝑛 dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.
 
@@ -315,8 +316,8 @@ labels = paste0("n = ", c(100, 400), "\nSE = ", round(sigma / sqrt(c(100, 400)),
 ```
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Estimasi
-## Point Estimate
+## Estimasi
+### Point Estimate
 
 *Point estimate* adalah **satu angka** yang menaksir parameter.
 
@@ -345,12 +346,12 @@ kable(
 ```
 Kelemahan *point estimate*: hampir pasti **tidak tepat sama** dengan parameter, dan tidak memberi tahu seberapa jauh melesetnya.
 
-## Confidence Interval (Selang Kepercayaan)
+### Confidence Interval (Selang Kepercayaan)
 
 Selang kepercayaan memberikan **rentang nilai yang masuk akal** bagi parameter:
 
 $$\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}$$
-### CI untuk Mean, 𝜎 Diketahui (z)
+#### CI untuk Mean, 𝜎 Diketahui (z)
 
 $$\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}$$
 ```{r, echo=FALSE, message=FALSE, warning=FALSE}
@@ -380,7 +381,7 @@ kable(
 ```{r}
 round(qnorm(c(0.95, 0.975, 0.995)), 3)
 ```
-### CI untuk Mean, 𝜎 Tidak Diketahui (t)
+#### CI untuk Mean, 𝜎 Tidak Diketahui (t)
 
 Dalam praktik 𝜎 hampir tidak pernah diketahui dan diganti 𝑠. Penggantian ini menambah ketidakpastian, sehingga nilai kritis diambil dari **distribusi t** dengan derajat bebas 𝑑𝑓 = 𝑛 − 1:
 
@@ -400,7 +401,7 @@ t_kritis_95 = round(qt(0.975, df = c(4, 9, 29, 99, Inf)), 3))
 ```
 Untuk sampel kecil, nilai kritis t lebih besar daripada 1,96 (selang lebih lebar, “hukuman” karena menaksir 𝜎). Saat 𝑛 membesar, distribusi t mendekati normal. Distribusi t dibahas lebih dalam pada Pertemuan 11.
 
-### Contoh Perhitungan
+#### Contoh Perhitungan
 Satu sampel 40 mahasiswa (satu_sampel) dipakai untuk menaksir rata-rata waktu layar seluruh mahasiswa.
 
 ```{r}
@@ -417,7 +418,7 @@ t.test(satu_sampel, conf.level = 0.95)$conf.int # fungsi bawaan R, hasil sama
 ```
 **Laporan**: “Rata-rata waktu layar mahasiswa diperkirakan 4.92 jam per hari, dengan selang kepercayaan 95% antara 3.95 dan 5.88 jam (n = 40).”
 
-### CI untuk Proporsi
+#### CI untuk Proporsi
 $$\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}} \qquad \text{syarat: } n\hat{p} \ge 10 \text{ dan } n(1 - \hat{p}) \ge 10$$
 ```{r}
 x_ya <- 138; n_resp <- 400 # 138 dari 400 responden memakai QRIS setiap hari
@@ -432,7 +433,7 @@ c(n_p = n_resp * p_hat, n_1_min_p = n_resp * (1 - p_hat)) # syarat terpenuhi
 ```
 “Sekitar 34,5% responden memakai QRIS setiap hari, margin of error ± 4.7 poin persentase (kepercayaan 95%)” – format inilah yang sering dikutip media dari hasil survei.
 
-## Menafsirkan Selang Kepercayaan dengan Benar
+### Menafsirkan Selang Kepercayaan dengan Benar
 
 Kepercayaan 95% adalah sifat **prosedurnya**, bukan satu selang tertentu: jika pengambilan sampel dan perhitungan selang diulang berkali-kali, **sekitar 95% selang yang dihasilkan akan memuat**𝜇.
 
@@ -462,7 +463,7 @@ Garis merah adalah selang yang **gagal** memuat 𝜇. Kita tidak pernah tahu apa
 |“95% mahasiswa memiliki waktu layar antara 4,2 dan 5,7 jam.”|**Salah** – CI adalah tentang **rata-rata**, bukan individu|
 |“95% rata-rata sampel lain akan jatuh di selang ini.”|**Salah**|
 
-## Faktor yang Memengaruhi Lebar Selang
+### Faktor yang Memengaruhi Lebar Selang
 
 |Faktor |Jika dinaikkan| Lebar selang|
 |---|---|---|
@@ -521,7 +522,7 @@ c(Jumlah_pengguna = sum(terima_qris))
 ```{r}
 summary(nilai_trx)
 ```
-##  Langkah 1: Estimasi Proporsi
+## Langkah 1: Estimasi Proporsi
 
 ```{r}
 p_hat_u <- mean(terima_qris)
