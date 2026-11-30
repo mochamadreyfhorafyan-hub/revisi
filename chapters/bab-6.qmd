@@ -2,7 +2,7 @@
 title: "Sampling Distribution dan Estimasi"              # Judul utama dokumen
 subtitle: "Practicum 09: Sampling Distribution dan Estimasi"            # Subjudul sesi
 author: "Mochamad Reyfho Rafyan"         # Penulis
-date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
+date: "29 November 2026"   # Tanggal otomatis
 
 output:
   rmdformats::readthedown:                    # Format HTML Readthedown
