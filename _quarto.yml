@@ -30,13 +30,13 @@ book:
         aria-label: Pratinjau EPUB
   chapters:
     - index.qmd
-    - chapters/praktikum01.qmd
-    - chapters/praktikum02.qmd
-    - chapters/praktikum03.qmd
-    - chapters/praktikum04.qmd
-    - chapters/praktikum05.qmd
-    - chapters/praktikum09.qmd
-    - chapters/praktikum10.qmd
+    - chapters/bab1.qmd
+    - chapters/bab2.qmd
+    - chapters/bab3.qmd
+    - chapters/bab4.qmd
+    - chapters/bab5.qmd
+    - chapters/bab6.qmd
+    - chapters/bab7.qmd
     - references/referensi.qmd
 
 bibliography:
