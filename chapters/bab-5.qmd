@@ -1,7 +1,7 @@
 ---
 title: "Praktikum: Penyajian dan Visualisasi Data"# Judul utama dokumen
 subtitle: "Praktikum 04:Introduction to Statistics (SDT-11012)"# Subjudul sesi
-author: "Mochamad Ryefho Rafyan"                            # Penulis
+author: "Mochamad Reyfho Rafyan"                            # Penulis
 date: "`r format(Sys.Date(), '%B %d, %Y')`"      # Tanggal otomatis
 
 output:
