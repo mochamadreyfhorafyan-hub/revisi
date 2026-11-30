@@ -59,6 +59,9 @@ dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
 </p>
 
 </div>
+format:
+  html:
+    embed-resources: true
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 ---
