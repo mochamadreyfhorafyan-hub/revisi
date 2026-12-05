@@ -1,26 +1,26 @@
 ---
-title: "Konsep dan Uji Hipotesis"              # Judul utama dokumen
-subtitle: "Practicum 10: Konsep dan Uji Hipotesis"            # Subjudul sesi
-author: "Mochamad Reyfho Rafyan"         # Penulis
-date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
+title: "Konsep dan Uji Hipotesis"
+subtitle: "Practicum 10: Konsep dan Uji Hipotesis"
+author: "Mochamad Reyfho Rafyan"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
 
 output:
-  rmdformats::readthedown:                    # Format HTML Readthedown
-    self_contained: false                     # Resource eksternal (CSS/JS terpisah)
-    lib_dir: libs                             # Folder library
-    thumbnails: true                          # Thumbnail gambar
-    lightbox: true                            # Klik untuk zoom gambar
-    gallery: true                             # Mode galeri gambar
-    number_sections: true                     # Penomoran otomatis heading
-    toc_depth: 3                              # Sidebar tampil sampai ###
-                                              # (tanpa toc:true → hindari konflik)
-    df_print: "paged"                         # Tabel dengan pagination
-    code_folding: "show"                      # Kode bisa disembunyikan
-    code_download: no                         # Disable download kode
+  rmdformats::readthedown:
+    self_contained: false
+    lib_dir: libs
+    thumbnails: true
+    lightbox: true
+    gallery: true
+    number_sections: true
+    toc_depth: 3
+    df_print: "paged"
+    code_folding: "show"
+    code_download: no
 
-css: "style.css"                              # Styling tambahan
+css: "style.css"
 ---
 
+```{=html}
 <div style="text-align:center;">
 
 <img class="zoom-img"
@@ -29,16 +29,18 @@ css: "style.css"                              # Styling tambahan
             border:2px solid #2c3e50;
             display:block;margin:auto;" />
 
-<h3 class="zoom-text" style="margin-top:12px;">Mochamad Reyfho Rafyan</h3>
+<h3 class="zoom-text" style="margin-top:12px;text-align:center;">Mochamad Reyfho Rafyan</h3>
 
 <p style="text-align:center;font-size:14px;margin-top:3px;">
-<a class="zoom-link" href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer"
+<a class="zoom-link" href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+   target="_blank" rel="noopener noreferrer"
    style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
        style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
 </a>
 <span style="margin:0 6px;">|</span>
-<a class="zoom-link" href="https://github.com/mochamadreyfhorafyan-hub" target="_blank" rel="noopener noreferrer"
+<a class="zoom-link" href="https://github.com/mochamadreyfhorafyan-hub"
+   target="_blank" rel="noopener noreferrer"
    style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
   <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
        style="width:16px;height:16px;vertical-align:middle;"> GitHub
@@ -53,17 +55,21 @@ css: "style.css"                              # Styling tambahan
 
 <p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
           font-size:13.8px;line-height:1.5;color:#333;">
-**Akademisi dan peminat sains data**, berfokus pada pemahamanan logika pemrograman,
-penerapan analisis yang  mencapai hasil yang efektif ,
-dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
+<strong>Akademisi dan peminat sains data</strong>, berfokus pada pemahaman logika pemrograman,
+penerapan analisis yang mencapai hasil yang efektif,
+dan pengelolaan data yang menjadi basis wawasan yang bekerja secara optimal.
 </p>
 
 </div>
-format:
-  html:
-    embed-resources: true
+```
+
+```{css, echo = FALSE}
+body { max-width: none; margin: 0 2em; text-align: left; }
+h1, h2, h3, h4, p, li, td, th { text-align: left; }
+```
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
 ---
 
 ## Logika Uji Hipotesis
@@ -73,9 +79,9 @@ format:
 | Praduga tak bersalah | $H_0$ diasumsikan benar |
 | Tuduhan jaksa | $H_1$ (klaim yang ingin dibuktikan) |
 | Bukti di persidangan | Data sampel dan statistik uji |
-| Standar “tanpa keraguan yang wajar” | Tingkat signifikansi $\alpha$ |
+| Standar "tanpa keraguan yang wajar" | Tingkat signifikansi $\alpha$ |
 | Putusan bersalah | **Tolak $H_0$** |
-| Putusan tidak terbukti bersalah | **Gagal menolak** $H_0$ (bukan “menerima $H_0$”) |
+| Putusan tidak terbukti bersalah | **Gagal menolak** $H_0$ (bukan "menerima $H_0$") |
 | Menghukum orang tak bersalah | Kesalahan **Tipe I** |
 | Membebaskan orang bersalah | Kesalahan **Tipe II** |
 
@@ -83,7 +89,7 @@ format:
 
 Melanjutkan latihan Pertemuan 9: mesin kopi bubuk seharusnya mengisi rata-rata **250 gram** dengan $\sigma = 6$ gram. Sampel 36 kemasan menghasilkan $\bar{x} = 247{,}6$ gram. Apakah mesin perlu dikalibrasi, atau selisih 2,4 gram itu sekadar kebetulan sampling?
 
-Jika mesin benar ($\mu = 250$), maka menurut CLT $\bar{x} \sim N(250,\ 6/\sqrt{36} = 1)$. Kita lihat seberapa “jauh” 247,6 dari distribusi tersebut:
+Jika mesin benar ($\mu = 250$), maka menurut CLT $\bar{x} \sim N(250,\ 6/\sqrt{36} = 1)$. Kita lihat seberapa "jauh" 247,6 dari distribusi tersebut:
 
 ```{r}
 mu0 <- 250; sigma <- 6; n <- 36; xbar <- 247.6
@@ -101,7 +107,7 @@ abline(v = c(xbar, 2 * mu0 - xbar), col = "firebrick", lwd = 2, lty = c(1, 2))
 mean(abs(xbar_jika_H0 - mu0) >= abs(xbar - mu0))   # seberapa sering selisih sebesar ini terjadi
 ```
 
-Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana pun) hanya terjadi sekitar 1.6% dari waktu. Angka inilah yang disebut ***p-value***. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.
+Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana pun) hanya terjadi sekitar 1,6% dari waktu. Angka inilah yang disebut ***p-value***. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.
 
 ## Merumuskan Hipotesis
 
@@ -109,19 +115,19 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 
 | | Hipotesis Nol ($H_0$) | Hipotesis Alternatif ($H_1$ atau $H_a$) |
 |---|---|---|
-| Isi | “Tidak ada efek, perbedaan, atau perubahan”; status quo | Klaim yang ingin dibuktikan peneliti |
+| Isi | "Tidak ada efek, perbedaan, atau perubahan"; status quo | Klaim yang ingin dibuktikan peneliti |
 | Tanda | Selalu memuat **kesamaan**: $=$, $\le$, atau $\ge$ | $\ne$, $>$, atau $<$ |
 | Posisi dalam uji | Diasumsikan benar selama perhitungan | Diterima hanya jika bukti kuat |
 
-**Aturan penting:** hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$), **bukan** statistik sampel. Menulis “$H_0: \bar{x} = 250$” adalah keliru, karena $\bar{x}$ sudah kita ketahui.
+**Aturan penting:** hipotesis selalu dinyatakan tentang **parameter populasi** ($\mu$, $p$, $\sigma$), **bukan** statistik sampel. Menulis "$H_0: \bar{x} = 250$" adalah keliru, karena $\bar{x}$ sudah kita ketahui.
 
 ### Tiga Bentuk Hipotesis
 
 | Bentuk | $H_0$ | $H_1$ | Daerah penolakan | Contoh pertanyaan |
 |---|---|---|---|---|
-| **Dua arah** | $\mu = \mu_0$ | $\mu \ne \mu_0$ | Kedua ekor | “Apakah rata-rata pengisian **berbeda** dari 250 g?” |
-| **Satu arah kanan** | $\mu \le \mu_0$ | $\mu > \mu_0$ | Ekor kanan | “Apakah rata-rata TSS **melebihi** baku mutu?” |
-| **Satu arah kiri** | $\mu \ge \mu_0$ | $\mu < \mu_0$ | Ekor kiri | “Apakah umur baterai **kurang dari** klaim 20 jam?” |
+| **Dua arah** | $\mu = \mu_0$ | $\mu \ne \mu_0$ | Kedua ekor | "Apakah rata-rata pengisian **berbeda** dari 250 g?" |
+| **Satu arah kanan** | $\mu \le \mu_0$ | $\mu > \mu_0$ | Ekor kanan | "Apakah rata-rata TSS **melebihi** baku mutu?" |
+| **Satu arah kiri** | $\mu \ge \mu_0$ | $\mu < \mu_0$ | Ekor kiri | "Apakah umur baterai **kurang dari** klaim 20 jam?" |
 
 ### Menerjemahkan Kalimat Menjadi Hipotesis
 
@@ -137,7 +143,7 @@ Jika mesin benar, rata-rata yang meleset **2,4 gram atau lebih** (ke arah mana p
 
 ### Tingkat Signifikansi ($\alpha$)
 
-$\alpha$ adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung – peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. $\alpha$ **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
+$\alpha$ adalah **batas peluang kesalahan Tipe I** yang bersedia kita tanggung, yaitu peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: 0,05; 0,01; atau 0,10. $\alpha$ **ditetapkan sebelum** data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
 
 ### Statistik Uji
 
@@ -150,11 +156,11 @@ z_hitung <- (xbar - mu0) / se
 z_hitung
 ```
 
-Rata-rata sampel berada 2.4 *standard error* di bawah nilai yang diklaim.
+Rata-rata sampel berada 2,4 *standard error* di bawah nilai yang diklaim.
 
 ### Nilai Kritis dan Daerah Penolakan
 
-**Nilai kritis** adalah batas yang memisahkan daerah “tidak mengejutkan” dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
+**Nilai kritis** adalah batas yang memisahkan daerah "tidak mengejutkan" dan daerah penolakan, ditentukan oleh $\alpha$ dan arah uji.
 
 ```{r}
 alpha <- 0.05
@@ -227,7 +233,7 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 | 0,01–0,05 | Cukup kuat |
 | < 0,01 | Sangat kuat |
 
-> **“Gagal menolak $H_0$” tidak sama dengan “$H_0$ benar”.** Sama seperti “tidak terbukti bersalah” tidak berarti “terbukti tidak bersalah”. Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.
+> **"Gagal menolak $H_0$" tidak sama dengan "$H_0$ benar".** Sama seperti "tidak terbukti bersalah" tidak berarti "terbukti tidak bersalah". Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.
 
 ## Prosedur Lima Langkah
 
@@ -237,7 +243,7 @@ Kedua pendekatan **selalu** memberi keputusan yang sama. Pendekatan *p-value* le
 | 2 | Tetapkan $\alpha$ |
 | 3 | Pilih uji yang sesuai, periksa asumsi, hitung statistik uji |
 | 4 | Tentukan nilai kritis dan/atau *p-value*, ambil keputusan |
-| 5 | Tulis **kesimpulan dalam konteks** masalah (bukan sekadar “tolak $H_0$”) |
+| 5 | Tulis **kesimpulan dalam konteks** masalah (bukan sekadar "tolak $H_0$") |
 
 Kita bungkus perhitungan uji z satu sampel dalam sebuah fungsi agar dapat dipakai ulang.
 
@@ -269,7 +275,7 @@ uji_z(xbar = 247.6, mu0 = 250, sigma = 6, n = 36, arah = "dua")
 
 Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya **paling lama** 48 jam. Asosiasi konsumen curiga waktunya lebih lama. Data historis menunjukkan $\sigma = 10$ jam. Sampel 50 pengiriman menghasilkan $\bar{x} = 50{,}1$ jam.
 
-1. $H_0: \mu \le 48$ (klaim benar); $H_1: \mu > 48$ (klaim tidak benar – lebih lama).
+1. $H_0: \mu \le 48$ (klaim benar); $H_1: \mu > 48$ (klaim tidak benar, lebih lama).
 2. $\alpha = 0{,}05$.
 
 ```{r}
@@ -296,7 +302,7 @@ round(ci, 3)
 250 >= ci[1] & 250 <= ci[2]   # FALSE -> 250 di luar selang -> konsisten dengan "tolak H0"
 ```
 
-Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan **rentang nilai $\mu$ yang masuk akal** – di sini rata-rata pengisian kemungkinan antara 245.6 dan 249.6 gram, sehingga kekurangannya kemungkinan antara 0.4 dan 4.4 gram per kemasan.
+Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan **rentang nilai $\mu$ yang masuk akal**. Di sini rata-rata pengisian kemungkinan antara 245,6 dan 249,6 gram, sehingga kekurangannya kemungkinan antara 0,4 dan 4,4 gram per kemasan.
 
 ## Kesalahan Tipe I, Tipe II, dan Power
 
@@ -394,7 +400,7 @@ n_power(delta = 2, sigma = 6)   # sampel agar selisih 2 gram terdeteksi dengan p
 
 ### Signifikansi Statistik vs Signifikansi Praktis
 
-Dengan sampel sangat besar, selisih yang **sangat kecil** pun menjadi “signifikan secara statistik”.
+Dengan sampel sangat besar, selisih yang **sangat kecil** pun menjadi "signifikan secara statistik".
 
 ```{r}
 knitr::kable(rbind(
@@ -403,21 +409,21 @@ knitr::kable(rbind(
 ), caption = "Selisih 0,2 gram: tidak signifikan vs sangat signifikan")
 ```
 
-Hasil ini menunjukkan bahwa signifikansi statistik sangat bergantung pada ukuran sampel. Pada n = 36, selisih 0,2 gram tidak cukup kuat untuk ditolak (z = -0,2; p-value = 0,8415), sehingga kita gagal menolak H₀. Pada n = 100.000, selisih yang sama menjadi sangat signifikan (z = -10,54; p-value ≈ 0,0000), sehingga H₀ ditolak. Namun, selisih 0,2 gram hanya sekitar 0,08% dari berat kemasan, jadi secara praktis hampir tidak berarti bagi konsumen maupun produsen. Oleh karena itu, dalam laporan sebaiknya kita juga menyertakan besar efek, yaitu selisih dan selang kepercayaannya, bukan hanya p-value. Keputusan akhir tetap harus mempertimbangkan apakah selisih tersebut penting dalam konteks nyata.
+Pada n = 36, selisih 0,2 gram tidak cukup kuat untuk ditolak (z = -0,2; p-value = 0,8415), sehingga kita gagal menolak H₀. Pada n = 100.000, selisih yang sama menjadi sangat signifikan (z = -10,54; p-value ≈ 0,0000), sehingga H₀ ditolak. Namun, selisih 0,2 gram hanya sekitar 0,08% dari berat kemasan, jadi secara praktis hampir tidak berarti bagi konsumen maupun produsen. Oleh karena itu, dalam laporan sebaiknya kita juga menyertakan besar efek, yaitu selisih dan selang kepercayaannya, bukan hanya p-value. Keputusan akhir tetap harus mempertimbangkan apakah selisih tersebut penting dalam konteks nyata.
 
 ### Miskonsepsi tentang P-Value
 
 | Pernyataan | Benar/Salah | Penjelasan |
 |---|:---:|---|
-| “$p = 0{,}016$ berarti peluang $H_0$ benar adalah 1,6%.” | **Salah** | *P-value* dihitung **dengan asumsi** $H_0$ benar, bukan mengukur seberapa besar peluang $H_0$ itu benar. Angka 1,6% ini menunjukkan seberapa kecil peluang munculnya data seekstrem ini (atau lebih ekstrem) jika seandainya $H_0$ memang berlaku. |
-| “$p = 0{,}016$ berarti peluang hasil ini terjadi karena kebetulan adalah 1,6%.” | **Salah** | Ini keliru karena *p-value* bukan peluang kebetulan acak secara umum, melainkan peluang munculnya data dengan asumsi $H_0$ benar. Dalam uji hipotesis, "kebetulan" diartikan sebagai variasi acak di bawah kondisi $H_0$, jadi *p-value* tidak langsung menyatakan probabilitas bahwa hasil riset murni kebetulan. |
-| “$p > 0{,}05$ membuktikan tidak ada efek.” | **Salah** | Gagal menolak $H_0$ bukan berarti efeknya pasti nol. Bisa jadi *statistical power*-nya rendah—misalnya karena ukuran sampel terlalu kecil, variansi data tinggi, atau efeknya memang kecil sehingga sulit terdeteksi pada sampel tersebut. |
-| “$p$ yang lebih kecil berarti efeknya lebih besar.” | **Salah** | *P-value* tidak hanya bergantung pada besarnya efek (*effect size*), tetapi juga pada ukuran sampel ($n$) dan variabilitas data. Sampel yang sangat besar bisa menghasilkan *p-value* sangat kecil meskipun efek sebenarnya kecil secara praktis. |
-| “$p = 0{,}049$ dan $p = 0{,}051$ memberi bukti yang sangat berbeda.” | **Salah** | Secara statistik, kekuatan bukti dari $p = 0{,}049$ dan $p = 0{,}051$ hampir sama saja—keduanya berada di area abu-abu dekat batas ambang. Batas $0{,}05$ hanyalah kesepakatan praktis untuk mengambil keputusan, bukan jurang pemisah mutlak antar bukti. |
+| "$p = 0{,}016$ berarti peluang $H_0$ benar adalah 1,6%." | **Salah** | *P-value* dihitung **dengan asumsi** $H_0$ benar, bukan mengukur seberapa besar peluang $H_0$ itu benar. Angka 1,6% ini menunjukkan seberapa kecil peluang munculnya data seekstrem ini (atau lebih ekstrem) jika seandainya $H_0$ memang berlaku. |
+| "$p = 0{,}016$ berarti peluang hasil ini terjadi karena kebetulan adalah 1,6%." | **Salah** | *P-value* bukan peluang kebetulan secara umum, melainkan peluang munculnya data dengan asumsi $H_0$ benar. "Kebetulan" di sini berarti variasi acak di bawah kondisi $H_0$, jadi *p-value* tidak langsung menyatakan probabilitas bahwa hasil riset murni kebetulan. |
+| "$p > 0{,}05$ membuktikan tidak ada efek." | **Salah** | Gagal menolak $H_0$ bukan berarti efeknya pasti nol. Bisa jadi *statistical power*-nya rendah, misalnya karena ukuran sampel terlalu kecil, variansi data tinggi, atau efeknya memang kecil sehingga sulit terdeteksi pada sampel tersebut. |
+| "$p$ yang lebih kecil berarti efeknya lebih besar." | **Salah** | *P-value* tidak hanya bergantung pada besarnya efek (*effect size*), tetapi juga pada ukuran sampel ($n$) dan variabilitas data. Sampel yang sangat besar bisa menghasilkan *p-value* sangat kecil meskipun efek sebenarnya kecil secara praktis. |
+| "$p = 0{,}049$ dan $p = 0{,}051$ memberi bukti yang sangat berbeda." | **Salah** | Secara statistik, kekuatan bukti dari $p = 0{,}049$ dan $p = 0{,}051$ hampir sama saja. Keduanya berada di area abu-abu dekat batas ambang. Batas $0{,}05$ hanyalah kesepakatan praktis untuk mengambil keputusan, bukan jurang pemisah mutlak antar bukti. |
 
 ### Bahaya Uji Berganda (P-Hacking)
 
-Jika kita menguji **banyak** hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.
+Jika kita menguji **banyak** hipotesis sekaligus, atau mencoba banyak cara analisis sampai ada yang "signifikan", peluang setidaknya satu kesalahan Tipe I melonjak.
 
 ```{r}
 k <- c(1, 5, 10, 20, 50)
@@ -434,46 +440,9 @@ p20 <- replicate(20, { x <- rnorm(30, 0, 1); 2 * (1 - pnorm(abs(mean(x) / (1 / s
 sum(p20 <= 0.05)
 ```
 
-Berdasarkan perhitungan simulasi di atas, saat kita melakukan satu pengujian dengan taraf signifikansi 
-𝛼
-=
-0,05
-α=0,05, peluang terjadinya kesalahan positif palsu (false positive) hanyalah 5%, tetapi risiko ini terakumulasi secara drastis menjadi 
-1
-−
-(
-1
-−
-0,05
-)
-20
-≈
-64,2
-%
-1−(1−0,05) 
-20
- ≈64,2% ketika dilakukan 20 kali uji independen sekaligus. Artinya, meskipun seluruh hipotesis nol (
-𝐻
-0
-H 
-0
-​
- ) sebenarnya benar dan tidak ada efek nyata di dunia nyata, kita tetap memiliki peluang lebih dari 64% untuk menemukan minimal satu hasil yang tampak “signifikan” semata-mata karena faktor kebetulan acak. Fenomena inilah yang menjadi inti bahaya p-hacking, yakni ketika peneliti mencoba berbagai uji atau variabel berulang kali sampai menemukan angka 
-𝑝
-≤
-0,05
-p≤0,05 lalu mengklaimnya sebagai temuan valid. Oleh karena itu, penerapan koreksi Bonferroni dengan memperketat batas signifikansi menjadi 
-𝛼
-/
-𝑘
-α/k (seperti 
-0,05
-/
-20
-=
-0,0025
-0,05/20=0,0025) atau menetapkan satu hipotesis utama sejak awal sangat krusial untuk menjaga tingkat kesalahan keseluruhan tetap terkendali di bawah 5%.   
+Pada satu pengujian dengan $\alpha = 0{,}05$, peluang false positive hanya 5%. Namun, jika dilakukan 20 uji independen sekaligus, peluang setidaknya satu false positive naik menjadi $1 - (1 - 0{,}05)^{20} \approx 64{,}2\%$. Artinya, meskipun semua hipotesis nol sebenarnya benar, kita tetap punya peluang lebih dari 64% menemukan minimal satu hasil yang tampak "signifikan" semata-mata karena kebetulan. Inilah inti bahaya *p-hacking*: mencoba berbagai uji atau variabel berulang kali sampai menemukan $p \le 0{,}05$, lalu mengklaimnya sebagai temuan valid.
 
+Salah satu cara mengendalikannya adalah koreksi Bonferroni, yaitu memakai batas $\alpha / k$ untuk setiap dari $k$ uji (misalnya $0{,}05 / 20 = 0{,}0025$). Cara lain yang sama pentingnya adalah menetapkan satu hipotesis utama sejak awal.
 
 ```{r}
 sum(p20 <= 0.05 / 20)
@@ -493,14 +462,14 @@ tss <- round(rnorm(30, mean = 54, sd = 12), 1)
 round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 2)
 ```
 
-### Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?
+### Langkah 1: Merumuskan Hipotesis, Siapa yang Menanggung Beban Pembuktian?
 
 Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis**:
 
-Rumusan | $H_0$ | $H_1$ | Artinya |
+| Rumusan | $H_0$ | $H_1$ | Artinya |
 |---|:---:|:---:|---|
-| **A** (praduga patuh) | $\mu \le 50$ | $\mu > 50$ | Perusahaan diasumsikan telah mematuhi aturan sejak awal (rata-rata parameter $\mu$ berada dalam batas aman $\le 50$), sehingga regulator atau pihak penguji yang menanggung beban pembuktian untuk mengumpulkan bukti statistik yang sangat kuat guna membuktikan bahwa perusahaan benar-benar melanggar batas ($\mu > 50$). |
-| **B** (praduga melanggar) | $\mu \ge 50$ | $\mu < 50$ | Perusahaan diasumsikan berada dalam kondisi melanggar atau tidak aman sejak awal ($\mu \ge 50$), sehingga perusahaanlah yang menanggung beban pembuktian untuk menyajikan bukti empiris yang kuat dan meyakinkan bahwa operasionalnya benar-benar patuh dan aman ($\mu < 50$) sebelum diizinkan beroperasi. |
+| **A** (praduga patuh) | $\mu \le 50$ | $\mu > 50$ | Perusahaan diasumsikan telah mematuhi aturan sejak awal (rata-rata $\mu$ berada dalam batas aman $\le 50$), sehingga regulator atau pihak penguji menanggung beban pembuktian untuk mengumpulkan bukti statistik yang sangat kuat bahwa perusahaan benar-benar melanggar batas ($\mu > 50$). |
+| **B** (praduga melanggar) | $\mu \ge 50$ | $\mu < 50$ | Perusahaan diasumsikan berada dalam kondisi melanggar atau tidak aman sejak awal ($\mu \ge 50$), sehingga perusahaanlah yang menanggung beban pembuktian untuk menyajikan bukti empiris yang kuat bahwa operasionalnya benar-benar patuh dan aman ($\mu < 50$) sebelum diizinkan beroperasi. |
 
 ### Langkah 2–4: Menjalankan Kedua Rumusan
 
@@ -525,25 +494,23 @@ power_kanan <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
 round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50, 12, 60)), 3)
 ```
 
-### Pertanyaan Diskusi dan Jawaban
-
 ### Diskusi & Evaluasi Studi Kasus
 
 **1. Apa kesimpulan rumusan A?**
 
-Dengan nilai *p-value* sebesar $0{,}0766$ (yang lebih besar dari batas signifikansi $\alpha = 0{,}05$), data yang dikumpulkan belum memberikan bukti statistik yang cukup kuat untuk menyimpulkan bahwa rata-rata TSS melebihi baku mutu $50\text{ mg/L}$. Meskipun rata-rata pada sampel tercatat berada di atas angka $50\text{ mg/L}$, selisih tersebut masih bisa dianggap sebagai variasi acak sampel pada taraf keyakinan 95%, sehingga perusahaan belum dapat dinyatakan melanggar.
+Dengan *p-value* sebesar $0{,}0766$ (lebih besar dari $\alpha = 0{,}05$), data yang dikumpulkan belum memberikan bukti statistik yang cukup kuat untuk menyimpulkan bahwa rata-rata TSS melebihi baku mutu $50\text{ mg/L}$. Meskipun rata-rata sampel berada di atas $50\text{ mg/L}$, selisih tersebut masih bisa dianggap variasi acak pada taraf keyakinan 95%, sehingga perusahaan belum dapat dinyatakan melanggar.
 
-**2. Mengapa rumusan B lebih “protektif” terhadap lingkungan?**
+**2. Mengapa rumusan B lebih "protektif" terhadap lingkungan?**
 
-Rumusan B menempatkan dugaan pelanggaran sebagai posisi awal ($H_0$), sehingga kesalahan yang dikendalikan secara ketat oleh batas $\alpha = 5\%$ adalah risiko menyatakan perusahaan patuh padahal sebenarnya melanggar. Akibatnya, beban pembuktian sepenuhnya berada di pundak perusahaan: mereka harus menyajikan data dengan rata-rata yang cukup jauh di bawah $50\text{ mg/L}$ untuk meyakinkan regulator bahwa operasionalnya benar-benar aman. Pada kasus data ini, karena rata-rata sampel justru berada di atas $50\text{ mg/L}$, perusahaan jelas gagal membuktikan kepatuhannya dan lingkungan tetap terlindungi dari risiko pelolosan pencemaran.
+Rumusan B menempatkan dugaan pelanggaran sebagai posisi awal ($H_0$), sehingga kesalahan yang dikendalikan ketat oleh $\alpha = 5\%$ adalah risiko menyatakan perusahaan patuh padahal sebenarnya melanggar. Beban pembuktian berada di pundak perusahaan: mereka harus menyajikan data dengan rata-rata yang cukup jauh di bawah $50\text{ mg/L}$ untuk meyakinkan regulator. Pada kasus ini, karena rata-rata sampel justru di atas $50\text{ mg/L}$, perusahaan jelas gagal membuktikan kepatuhannya dan lingkungan tetap terlindungi dari risiko pencemaran yang lolos.
 
 **3. Mengapa *power* penting bagi regulator?**
 
-*Statistical power* mencerminkan kemampuan alat uji untuk mendeteksi pelanggaran yang memang benar-benar terjadi di lapangan. Pada rumusan A dengan ukuran sampel $n = 30$, pelanggaran nyata sebesar $5\text{ mg/L}$ di atas ambang batas hanya mampu terdeteksi sekitar 74% dari waktu, yang berarti ada risiko sekitar 26% pelanggaran tersebut lolos begitu saja tanpa sanksi. Ketika jumlah sampel ditambah menjadi $n = 60$, daya deteksi (*power*) melonjak hingga sekitar 94%, sehingga penentuan ukuran sampel dalam pemantauan lingkungan pada dasarnya adalah keputusan kebijakan tentang seberapa besar peluang lolosnya pelanggaran yang masih dapat ditoleransi.
+*Statistical power* mencerminkan kemampuan alat uji untuk mendeteksi pelanggaran yang memang terjadi di lapangan. Pada rumusan A dengan $n = 30$, pelanggaran nyata sebesar $5\text{ mg/L}$ di atas ambang hanya terdeteksi sekitar 74% dari waktu, berarti ada risiko sekitar 26% pelanggaran tersebut lolos tanpa sanksi. Ketika $n$ dinaikkan menjadi 60, *power* naik hingga sekitar 94%. Jadi, penentuan ukuran sampel dalam pemantauan lingkungan pada dasarnya adalah keputusan kebijakan tentang seberapa besar peluang lolosnya pelanggaran yang masih dapat ditoleransi.
 
 **4. Apa pelajaran umumnya?**
 
-Cara kita merumuskan hipotesis nol ($H_0$) secara langsung menentukan pihak mana yang akan diuntungkan ketika data sampel berada di area abu-abu atau mengandung keraguan. Oleh karena itu, perumusan hipotesis tidak boleh sekadar mengikuti kebiasaan teknis, melainkan harus mempertimbangkan dampak nyata dari kesalahan pengambilan keputusan di lapangan, ditetapkan secara objektif **sebelum** data dilihat, serta dilaporkan secara transparan kepada publik.
+Cara kita merumuskan $H_0$ secara langsung menentukan pihak mana yang diuntungkan ketika data berada di area abu-abu. Karena itu, perumusan hipotesis tidak boleh sekadar mengikuti kebiasaan teknis. Ia harus mempertimbangkan dampak nyata dari kesalahan pengambilan keputusan, ditetapkan secara objektif **sebelum** data dilihat, dan dilaporkan secara transparan.
 
 ## Latihan Mandiri
 
@@ -559,9 +526,7 @@ round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
 
 #### Tugas 1: Rumuskan hipotesis
 
-Lembaga konsumen curiga umur baterai **kurang dari** yang diklaim.
-
-**Konteks:** Produsen mengklaim baterai ponselnya bertahan **rata-rata 20 jam** pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, $\sigma = 2{,}5$ jam.
+Lembaga konsumen curiga umur baterai **kurang dari** yang diklaim. Tuliskan $H_0$ dan $H_1$-nya, lalu tentukan jenis ujinya.
 
 #### Tugas 2: Hitung statistik uji, nilai kritis, dan *p-value* ($\alpha = 0{,}05$)
 
@@ -572,7 +537,7 @@ hasil_lat
 
 #### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
 
-**Jawaban:** Dari hasil pengujian 40 unit ponsel, diperoleh nilai statistik uji $z = -2{,}1251$ dengan *p-value* sebesar $0{,}01679$ (sekitar 1,68%). Angka ini menunjukkan bahwa jika klaim produsen (20 jam) memang benar, peluang mendapatkan hasil pengujian serendah ini hanyalah 1,68%—terlalu kecil untuk dianggap sekadar kebetulan. Karena nilai *p-value* tersebut lebih kecil dari batas toleransi kesalahan $\alpha = 0{,}05$ (5%), maka **$H_0$ ditolak**: terdapat bukti statistik yang cukup kuat bahwa **rata-rata daya tahan baterai ponsel sebenarnya kurang dari 20 jam**, sehingga klaim produsen terbukti berlebihan.
+**Jawaban:** Dari hasil pengujian 40 unit ponsel, diperoleh nilai statistik uji $z$ dan *p-value* seperti pada tabel di atas. Jika *p-value* lebih kecil dari $\alpha = 0{,}05$, maka **$H_0$ ditolak**: terdapat bukti statistik yang cukup bahwa **rata-rata daya tahan baterai sebenarnya kurang dari 20 jam**, sehingga klaim produsen tidak didukung data. Jika tidak, kita gagal menolak $H_0$.
 
 #### Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?
 
@@ -580,15 +545,15 @@ hasil_lat
 uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 ```
 
-**Jawaban:** Jika batas toleransi kesalahan diperketat menjadi $\alpha = 0{,}01$ (1%), batas wilayah penolakan (*nilai kritis*) bergeser menjadi $z = -2{,}326$. Karena nilai statistik uji dari sampel kita adalah $z = -2{,}1251$ (yang belum melewati batas $-2{,}326$) serta nilai *p-value* sebesar $0{,}01679$ lebih besar daripada $0{,}01$, maka keputusannya berubah menjadi **gagal menolak $H_0$**—artinya, pada standar kehati-hatian 99%, bukti yang ada belum cukup ekstrem untuk membantah klaim produsen. Perubahan keputusan ini menunjukkan bahwa kesimpulan uji hipotesis sangat bergantung pada standar $\alpha$ yang dipilih, sehingga $\alpha$ wajib ditetapkan secara objektif **sebelum** data dianalisis agar tidak terjadi manipulasi kriteria, sementara *p-value* tetap harus dilaporkan apa adanya supaya pembaca dapat menilai sendiri seberapa kuat bukti tersebut.
+**Jawaban:** Dengan $\alpha = 0{,}01$, nilai kritis kiri bergeser menjadi $z = -2{,}326$. Jika statistik uji belum melewati batas itu, dan *p-value* lebih besar dari $0{,}01$, maka keputusannya berubah menjadi **gagal menolak $H_0$**. Pada standar kehati-hatian 99%, bukti yang ada belum cukup untuk membantah klaim produsen. Perubahan ini menunjukkan bahwa kesimpulan sangat bergantung pada $\alpha$ yang dipilih, sehingga $\alpha$ wajib ditetapkan **sebelum** data dianalisis, dan *p-value* tetap dilaporkan apa adanya.
 
 #### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
 
-**Jawaban:** **Tipe I** – lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). **Tipe II** – lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).
+**Jawaban:** **Tipe I**: lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). **Tipe II**: lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).
 
 #### Tugas 6 (Tantangan): Power dan ukuran sampel
 
-*Jawaban:** Pada skenario ini, kita ingin mengukur seberapa peka pengujian kita ($\alpha = 0{,}05$, uji satu arah kiri, $\sigma = 2{,}5$ jam, dan $n = 40$) dalam menangkap kenyataan jika umur rata-rata baterai sebenarnya hanyalah $\mu_1 = 19$ jam (selisih $\delta = 1$ jam lebih rendah dari klaim $\mu_0 = 20$ jam).
+**Jawaban:** Kita ingin mengukur seberapa peka pengujian ($\alpha = 0{,}05$, uji satu arah kiri, $\sigma = 2{,}5$ jam, $n = 40$) jika umur rata-rata sebenarnya hanya $\mu_1 = 19$ jam, yaitu selisih $\delta = 1$ jam di bawah klaim $\mu_0 = 20$ jam.
 
 ```{r}
 power_kiri <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
@@ -600,7 +565,7 @@ round(power_kiri(19, 20, 2.5, 40), 3)
 ceiling(((qnorm(0.95) + qnorm(0.90)) * 2.5 / 1)^2)   # n satu arah, power 90%
 ```
 
-**Jawaban:Pada ukuran **40 unit**, selisih waktu sebesar **1 jam** mampu terdeteksi sekitar **81%** dari waktu pengamatan. Apabila target kekuatan uji (*statistical power*) dinaikkan menjadi **90%**, dibutuhkan sekitar **54 unit**.
+**Jawaban:** Pada ukuran 40 unit, selisih 1 jam mampu terdeteksi sekitar 81% dari waktu. Jika target *power* dinaikkan menjadi 90%, dibutuhkan sekitar 54 unit.
 
 ### Latihan Tambahan (Self-Check)
 
@@ -625,7 +590,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 1 - pnorm(1.80)         # 0.0359 -> tolak pada 0.05 (jika arah kanan ditetapkan SEBELUM melihat data)
 ```
 
-**Soal C.** Seorang analis melaporkan: “*p-value* = 0,23, jadi terbukti kampanye iklan tidak berpengaruh terhadap penjualan.” Kritik pernyataan ini.
+**Soal C.** Seorang analis melaporkan: "*p-value* = 0,23, jadi terbukti kampanye iklan tidak berpengaruh terhadap penjualan." Kritik pernyataan ini.
 
 ```{r}
 # Kunci jawaban:
@@ -635,7 +600,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 # yang masih masuk akal.
 ```
 
-**Soal D.** Sebuah tim menguji 15 variasi warna tombol terhadap warna lama, masing-masing dengan $\alpha = 0{,}05$, dan melaporkan satu variasi yang “signifikan” ($p = 0{,}03$). Berapa peluang setidaknya satu hasil signifikan jika sebenarnya tidak ada variasi yang lebih baik? Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
+**Soal D.** Sebuah tim menguji 15 variasi warna tombol terhadap warna lama, masing-masing dengan $\alpha = 0{,}05$, dan melaporkan satu variasi yang "signifikan" ($p = 0{,}03$). Berapa peluang setidaknya satu hasil signifikan jika sebenarnya tidak ada variasi yang lebih baik? Apakah temuan itu meyakinkan dengan koreksi Bonferroni?
 
 ```{r}
 # Kunci jawaban:
@@ -645,17 +610,17 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 ## Kesalahan Umum dalam Uji Hipotesis
 
-1. **Menulis hipotesis tentang statistik sampel** ($H_0: \bar{x} = 250$) – hipotesis selalu tentang parameter.
-2. **Menaruh kesamaan di $H_1$** – tanda $=$, $\le$, $\ge$ selalu berada di $H_0$.
-3. **Memilih arah uji setelah melihat data** – *p-value* menjadi tidak sah.
-4. **“Menerima $H_0$”** – yang benar adalah “gagal menolak $H_0$”; ketiadaan bukti bukan bukti ketiadaan.
-5. **Menafsirkan *p-value* sebagai peluang $H_0$ benar**.
-6. **Menyamakan signifikansi statistik dengan kepentingan praktis** – selalu laporkan besar efek dan CI.
-7. **Menetapkan $\alpha$ setelah melihat *p-value*** agar hasilnya “signifikan”.
-8. **Menguji banyak hipotesis tanpa koreksi** – peluang *false positive* melonjak.
-9. **Mengabaikan *power*** – studi dengan sampel kecil sering gagal mendeteksi efek nyata, lalu disimpulkan “tidak ada efek”.
-10. **Hanya menulis “tolak $H_0$” tanpa kesimpulan dalam konteks** – pembaca perlu tahu artinya bagi masalah nyata.
-11. **Mengabaikan konsekuensi dunia nyata saat merumuskan $H_0$** – rumusan menentukan siapa yang diuntungkan oleh keraguan.
+1. **Menulis hipotesis tentang statistik sampel** ($H_0: \bar{x} = 250$). Hipotesis selalu tentang parameter.
+2. **Menaruh kesamaan di $H_1$.** Tanda $=$, $\le$, $\ge$ selalu berada di $H_0$.
+3. **Memilih arah uji setelah melihat data.** *P-value* menjadi tidak sah.
+4. **"Menerima $H_0$".** Yang benar adalah "gagal menolak $H_0$"; ketiadaan bukti bukan bukti ketiadaan.
+5. **Menafsirkan *p-value* sebagai peluang $H_0$ benar.**
+6. **Menyamakan signifikansi statistik dengan kepentingan praktis.** Selalu laporkan besar efek dan CI.
+7. **Menetapkan $\alpha$ setelah melihat *p-value*** agar hasilnya "signifikan".
+8. **Menguji banyak hipotesis tanpa koreksi.** Peluang *false positive* melonjak.
+9. **Mengabaikan *power*.** Studi dengan sampel kecil sering gagal mendeteksi efek nyata, lalu disimpulkan "tidak ada efek".
+10. **Hanya menulis "tolak $H_0$" tanpa kesimpulan dalam konteks.** Pembaca perlu tahu artinya bagi masalah nyata.
+11. **Mengabaikan konsekuensi dunia nyata saat merumuskan $H_0$.** Rumusan menentukan siapa yang diuntungkan oleh keraguan.
 
 ## Cheat Sheet: Fungsi R yang Digunakan
 
@@ -678,7 +643,7 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 | Istilah | Definisi Singkat |
 |---|---|
 | **Hipotesis** | Pernyataan tentang parameter populasi |
-| **Hipotesis Nol ($H_0$)** | Pernyataan “tidak ada efek/perbedaan”; diasumsikan benar selama uji |
+| **Hipotesis Nol ($H_0$)** | Pernyataan "tidak ada efek/perbedaan"; diasumsikan benar selama uji |
 | **Hipotesis Alternatif ($H_1$)** | Klaim yang ingin dibuktikan; diterima bila bukti kuat |
 | **Uji Dua Arah / Satu Arah** | Uji dengan daerah penolakan di kedua ekor / satu ekor |
 | **Tingkat Signifikansi ($\alpha$)** | Batas peluang kesalahan Tipe I |
@@ -701,20 +666,18 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 1. **Logika uji hipotesis** sama dengan pengadilan: asumsikan $H_0$ benar, lalu nilai seberapa mengejutkan data; tolak $H_0$ hanya jika bukti kuat.
 2. **Hipotesis** dinyatakan tentang parameter; $H_0$ selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian **sebelum** melihat data.
-3. **Statistik uji** mengukur jarak estimasi dari $H_0$ dalam satuan SE. Keputusan dapat diambil dengan **nilai kritis** atau ***p-value*** – keduanya setara.
-4. ***P-value*** adalah peluang hasil seekstrem ini **jika $H_0$ benar** – bukan peluang $H_0$ benar.
+3. **Statistik uji** mengukur jarak estimasi dari $H_0$ dalam satuan SE. Keputusan dapat diambil dengan **nilai kritis** atau ***p-value***, keduanya setara.
+4. ***P-value*** adalah peluang hasil seekstrem ini **jika $H_0$ benar**, bukan peluang $H_0$ benar.
 5. **Kesalahan Tipe I** ($\alpha$) dan **Tipe II** ($\beta$) saling tarik-menarik; hanya **sampel lebih besar** yang dapat mengurangi keduanya sekaligus. Rancang studi dengan *power* memadai.
-6. **Signifikan secara statistik belum tentu penting secara praktis**; laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.
+6. **Signifikan secara statistik belum tentu penting secara praktis.** Laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.
 
-**Jembatan ke sesi berikutnya:** hari ini kita memakai uji z dengan $\sigma$ diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai – $\sigma$ tidak diketahui – dengan **uji t** satu sampel, dua sampel independen, dan berpasangan, beserta uji z dua sampel.
+**Jembatan ke sesi berikutnya:** hari ini kita memakai uji z dengan $\sigma$ diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang lebih sering dijumpai, yaitu $\sigma$ tidak diketahui, dengan **uji t** satu sampel, dua sampel independen, dan berpasangan, serta uji z dua sampel.
 
 ## Referensi Pendukung
 
 Materi ini merangkum konsep dasar uji hipotesis (*fundamentals of hypothesis testing*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
 
-- Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 10: Konsep dan Uji Hipotesis.
+- Modul/slide perkuliahan "Introduction to Statistics (SDT-1102)": Pertemuan 10, Konsep dan Uji Hipotesis.
 - Wasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. *The American Statistician*, 70(2), 129–133.
 - Buku teks pengantar statistika pada bab *Fundamentals of Hypothesis Testing: One-Sample Tests*.
 - Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?p.adjust`, `?polygon` (dapat diakses langsung di R/RStudio).
-
-

@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Mochamad Reyfho Rafyan">
-<meta name="dcterms.date" content="2026-11-30">
 <meta name="description" content="Deskripsi singkat tentang Materi pengantar Statistika">
 
 <title>7&nbsp; Konsep dan Uji Hipotesis – Pengantar Statistika</title>
@@ -74,7 +73,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../references/referensi.html" rel="next">
+<link href="../chapters/bab-8.html" rel="next">
 <link href="../chapters/bab-6.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -242,6 +241,12 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../chapters/bab-8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji z dan Uji t</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../references/referensi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Referensi</span></a>
   </div>
@@ -295,11 +300,10 @@ window.Quarto = {
   </ul></li>
   <li><a href="#studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" id="toc-studi-kasus-komprehensif-kepatuhan-baku-mutu-tss" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-kepatuhan-baku-mutu-tss"><span class="header-section-number">7.8</span> Studi Kasus Komprehensif: Kepatuhan Baku Mutu TSS</a>
   <ul class="collapse">
-  <li><a href="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" id="toc-langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="nav-link" data-scroll-target="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">7.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</a></li>
+  <li><a href="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" id="toc-langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="nav-link" data-scroll-target="#langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">7.8.1</span> Langkah 1: Merumuskan Hipotesis, Siapa yang Menanggung Beban Pembuktian?</a></li>
   <li><a href="#langkah-24-menjalankan-kedua-rumusan" id="toc-langkah-24-menjalankan-kedua-rumusan" class="nav-link" data-scroll-target="#langkah-24-menjalankan-kedua-rumusan"><span class="header-section-number">7.8.2</span> Langkah 2–4: Menjalankan Kedua Rumusan</a></li>
   <li><a href="#langkah-5-konsekuensi-kesalahan" id="toc-langkah-5-konsekuensi-kesalahan" class="nav-link" data-scroll-target="#langkah-5-konsekuensi-kesalahan"><span class="header-section-number">7.8.3</span> Langkah 5: Konsekuensi Kesalahan</a></li>
-  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">7.8.4</span> Pertanyaan Diskusi dan Jawaban</a></li>
-  <li><a href="#diskusi-evaluasi-studi-kasus" id="toc-diskusi-evaluasi-studi-kasus" class="nav-link" data-scroll-target="#diskusi-evaluasi-studi-kasus"><span class="header-section-number">7.8.5</span> Diskusi &amp; Evaluasi Studi Kasus</a></li>
+  <li><a href="#diskusi-evaluasi-studi-kasus" id="toc-diskusi-evaluasi-studi-kasus" class="nav-link" data-scroll-target="#diskusi-evaluasi-studi-kasus"><span class="header-section-number">7.8.4</span> Diskusi &amp; Evaluasi Studi Kasus</a></li>
   </ul></li>
   <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">7.9</span> Latihan Mandiri</a>
   <ul class="collapse">
@@ -337,7 +341,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Diterbitkan</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">30 November 2026</p>
+      <p class="date">5 Desember 2026</p>
     </div>
   </div>
   
@@ -350,21 +354,41 @@ window.Quarto = {
 
 
 <div style="text-align:center;">
-<p><img class="zoom-img" src="https://media.licdn.com/dms/image/v2/D5603AQHyX7Gei840eQ/profile-displayphoto-crop_800_800/B56aBCJk4sHIAI-/0/1787816202353?e=1797465600&amp;v=beta&amp;t=ycPw5j7TmMtQliyiDm7fY_j6QO7rnL84fsoLNk8xlIE" style="width:250px;height:250px;border-radius:50%;
+
+<img class="zoom-img" src="https://media.licdn.com/dms/image/v2/D5603AQHyX7Gei840eQ/profile-displayphoto-crop_800_800/B56aBCJk4sHIAI-/0/1787816202353?e=1797465600&amp;v=beta&amp;t=ycPw5j7TmMtQliyiDm7fY_j6QO7rnL84fsoLNk8xlIE" style="width:250px;height:250px;border-radius:50%;
             border:2px solid #2c3e50;
-            display:block;margin:auto;"></p>
-<h3 class="zoom-text anchored" style="margin-top:12px;">
-Mochamad Reyfho Rafyan
-</h3>
+            display:block;margin:auto;">
+
+<h3 class="zoom-text anchored" style="margin-top:12px;text-align:center;">Mochamad Reyfho Rafyan</h3>
+
 <p style="text-align:center;font-size:14px;margin-top:3px;">
-<a class="zoom-link" href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png" style="width:16px;height:16px;vertical-align:middle;"> LinkedIn </a> <span style="margin:0 6px;">|</span> <a class="zoom-link" href="https://github.com/mochamadreyfhorafyan-hub" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" style="width:16px;height:16px;vertical-align:middle;"> GitHub </a> <span style="margin:0 6px;">|</span> <a class="zoom-link" href="mailto:mochamadreyfhorafyan@gmail.com" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;"> <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png" style="width:16px;height:16px;vertical-align:middle;"> Email </a>
+<a class="zoom-link" href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png" style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="https://github.com/mochamadreyfhorafyan-hub" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" style="width:16px;height:16px;vertical-align:middle;"> GitHub
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="mailto:mochamadreyfhorafyan@gmail.com" style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png" style="width:16px;height:16px;vertical-align:middle;"> Email
+</a>
 </p>
+
 <p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
           font-size:13.8px;line-height:1.5;color:#333;">
-<strong>Akademisi dan peminat sains data</strong>, berfokus pada pemahamanan logika pemrograman, penerapan analisis yang mencapai hasil yang efektif , dan pengelolahan data yang menjadi basis wawasan yang bekerja secara optimal.
+<strong>Akademisi dan peminat sains data</strong>, berfokus pada pemahaman logika pemrograman,
+penerapan analisis yang mencapai hasil yang efektif,
+dan pengelolaan data yang menjadi basis wawasan yang bekerja secara optimal.
 </p>
+
 </div>
-<p>format: html: embed-resources: true</p>
+<div class="cell">
+<style type="text/css">
+body { max-width: none; margin: 0 2em; text-align: left; }
+h1, h2, h3, h4, p, li, td, th { text-align: left; }
+</style>
+</div>
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 <hr>
 <section id="logika-uji-hipotesis" class="level2" data-number="7.1">
@@ -432,7 +456,7 @@ Mochamad Reyfho Rafyan
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="bab-7_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="bab-7_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -443,7 +467,7 @@ Mochamad Reyfho Rafyan
 <pre><code>[1] 0.01579</code></pre>
 </div>
 </div>
-<p>Jika mesin benar, rata-rata yang meleset <strong>2,4 gram atau lebih</strong> (ke arah mana pun) hanya terjadi sekitar 1.6% dari waktu. Angka inilah yang disebut <strong><em>p-value</em></strong>. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.</p>
+<p>Jika mesin benar, rata-rata yang meleset <strong>2,4 gram atau lebih</strong> (ke arah mana pun) hanya terjadi sekitar 1,6% dari waktu. Angka inilah yang disebut <strong><em>p-value</em></strong>. Karena sangat jarang, kita punya alasan kuat untuk meragukan bahwa mesin bekerja benar.</p>
 </section>
 </section>
 <section id="merumuskan-hipotesis" class="level2" data-number="7.2">
@@ -560,7 +584,7 @@ Mochamad Reyfho Rafyan
 <h2 data-number="7.3" class="anchored" data-anchor-id="komponen-uji-hipotesis"><span class="header-section-number">7.3</span> Komponen Uji Hipotesis</h2>
 <section id="tingkat-signifikansi-alpha" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="tingkat-signifikansi-alpha"><span class="header-section-number">7.3.1</span> Tingkat Signifikansi (<span class="math inline">\(\alpha\)</span>)</h3>
-<p><span class="math inline">\(\alpha\)</span> adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung – peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilai yang umum: 0,05; 0,01; atau 0,10. <span class="math inline">\(\alpha\)</span> <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
+<p><span class="math inline">\(\alpha\)</span> adalah <strong>batas peluang kesalahan Tipe I</strong> yang bersedia kita tanggung, yaitu peluang menolak <span class="math inline">\(H_0\)</span> padahal <span class="math inline">\(H_0\)</span> benar. Nilai yang umum: 0,05; 0,01; atau 0,10. <span class="math inline">\(\alpha\)</span> <strong>ditetapkan sebelum</strong> data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.</p>
 </section>
 <section id="statistik-uji" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="statistik-uji"><span class="header-section-number">7.3.2</span> Statistik Uji</h3>
@@ -573,7 +597,7 @@ Mochamad Reyfho Rafyan
 <pre><code>[1] -2.4</code></pre>
 </div>
 </div>
-<p>Rata-rata sampel berada 2.4 <em>standard error</em> di bawah nilai yang diklaim.</p>
+<p>Rata-rata sampel berada 2,4 <em>standard error</em> di bawah nilai yang diklaim.</p>
 </section>
 <section id="nilai-kritis-dan-daerah-penolakan" class="level3" data-number="7.3.3">
 <h3 data-number="7.3.3" class="anchored" data-anchor-id="nilai-kritis-dan-daerah-penolakan"><span class="header-section-number">7.3.3</span> Nilai Kritis dan Daerah Penolakan</h3>
@@ -604,7 +628,7 @@ Mochamad Reyfho Rafyan
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="bab-7_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="bab-7_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -661,7 +685,7 @@ Mochamad Reyfho Rafyan
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="bab-7_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="bab-7_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -797,7 +821,7 @@ Mochamad Reyfho Rafyan
 <h3 data-number="7.4.2" class="anchored" data-anchor-id="contoh-2-satu-arah-kanan-klaim-waktu-pengiriman"><span class="header-section-number">7.4.2</span> Contoh 2 (Satu Arah Kanan): Klaim Waktu Pengiriman</h3>
 <p>Sebuah layanan logistik mengklaim rata-rata waktu pengirimannya <strong>paling lama</strong> 48 jam. Asosiasi konsumen curiga waktunya lebih lama. Data historis menunjukkan <span class="math inline">\(\sigma = 10\)</span> jam. Sampel 50 pengiriman menghasilkan <span class="math inline">\(\bar{x} = 50{,}1\)</span> jam.</p>
 <ol type="1">
-<li><span class="math inline">\(H_0: \mu \le 48\)</span> (klaim benar); <span class="math inline">\(H_1: \mu &gt; 48\)</span> (klaim tidak benar – lebih lama).</li>
+<li><span class="math inline">\(H_0: \mu \le 48\)</span> (klaim benar); <span class="math inline">\(H_1: \mu &gt; 48\)</span> (klaim tidak benar, lebih lama).</li>
 <li><span class="math inline">\(\alpha = 0{,}05\)</span>.</li>
 </ol>
 <div class="cell">
@@ -831,7 +855,7 @@ Mochamad Reyfho Rafyan
 <pre><code>[1] FALSE</code></pre>
 </div>
 </div>
-<p>Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan <strong>rentang nilai <span class="math inline">\(\mu\)</span> yang masuk akal</strong> – di sini rata-rata pengisian kemungkinan antara 245.6 dan 249.6 gram, sehingga kekurangannya kemungkinan antara 0.4 dan 4.4 gram per kemasan.</p>
+<p>Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan <strong>rentang nilai <span class="math inline">\(\mu\)</span> yang masuk akal</strong>. Di sini rata-rata pengisian kemungkinan antara 245,6 dan 249,6 gram, sehingga kekurangannya kemungkinan antara 0,4 dan 4,4 gram per kemasan.</p>
 </section>
 <section id="kesalahan-tipe-i-tipe-ii-dan-power" class="level2" data-number="7.6">
 <h2 data-number="7.6" class="anchored" data-anchor-id="kesalahan-tipe-i-tipe-ii-dan-power"><span class="header-section-number">7.6</span> Kesalahan Tipe I, Tipe II, dan Power</h2>
@@ -922,7 +946,7 @@ Mochamad Reyfho Rafyan
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="bab-7_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="bab-7_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -968,7 +992,7 @@ Mochamad Reyfho Rafyan
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="bab-7_files/figure-html/unnamed-chunk-17-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="bab-7_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -1063,7 +1087,7 @@ Mochamad Reyfho Rafyan
 </table>
 </div>
 </div>
-<p>Hasil ini menunjukkan bahwa signifikansi statistik sangat bergantung pada ukuran sampel. Pada n = 36, selisih 0,2 gram tidak cukup kuat untuk ditolak (z = -0,2; p-value = 0,8415), sehingga kita gagal menolak H₀. Pada n = 100.000, selisih yang sama menjadi sangat signifikan (z = -10,54; p-value ≈ 0,0000), sehingga H₀ ditolak. Namun, selisih 0,2 gram hanya sekitar 0,08% dari berat kemasan, jadi secara praktis hampir tidak berarti bagi konsumen maupun produsen. Oleh karena itu, dalam laporan sebaiknya kita juga menyertakan besar efek, yaitu selisih dan selang kepercayaannya, bukan hanya p-value. Keputusan akhir tetap harus mempertimbangkan apakah selisih tersebut penting dalam konteks nyata.</p>
+<p>Pada n = 36, selisih 0,2 gram tidak cukup kuat untuk ditolak (z = -0,2; p-value = 0,8415), sehingga kita gagal menolak H₀. Pada n = 100.000, selisih yang sama menjadi sangat signifikan (z = -10,54; p-value ≈ 0,0000), sehingga H₀ ditolak. Namun, selisih 0,2 gram hanya sekitar 0,08% dari berat kemasan, jadi secara praktis hampir tidak berarti bagi konsumen maupun produsen. Oleh karena itu, dalam laporan sebaiknya kita juga menyertakan besar efek, yaitu selisih dan selang kepercayaannya, bukan hanya p-value. Keputusan akhir tetap harus mempertimbangkan apakah selisih tersebut penting dalam konteks nyata.</p>
 </section>
 <section id="miskonsepsi-tentang-p-value" class="level3" data-number="7.7.2">
 <h3 data-number="7.7.2" class="anchored" data-anchor-id="miskonsepsi-tentang-p-value"><span class="header-section-number">7.7.2</span> Miskonsepsi tentang P-Value</h3>
@@ -1089,12 +1113,12 @@ Mochamad Reyfho Rafyan
 <tr class="even">
 <td>“<span class="math inline">\(p = 0{,}016\)</span> berarti peluang hasil ini terjadi karena kebetulan adalah 1,6%.”</td>
 <td style="text-align: center;"><strong>Salah</strong></td>
-<td>Ini keliru karena <em>p-value</em> bukan peluang kebetulan acak secara umum, melainkan peluang munculnya data dengan asumsi <span class="math inline">\(H_0\)</span> benar. Dalam uji hipotesis, “kebetulan” diartikan sebagai variasi acak di bawah kondisi <span class="math inline">\(H_0\)</span>, jadi <em>p-value</em> tidak langsung menyatakan probabilitas bahwa hasil riset murni kebetulan.</td>
+<td><em>P-value</em> bukan peluang kebetulan secara umum, melainkan peluang munculnya data dengan asumsi <span class="math inline">\(H_0\)</span> benar. “Kebetulan” di sini berarti variasi acak di bawah kondisi <span class="math inline">\(H_0\)</span>, jadi <em>p-value</em> tidak langsung menyatakan probabilitas bahwa hasil riset murni kebetulan.</td>
 </tr>
 <tr class="odd">
 <td>“<span class="math inline">\(p &gt; 0{,}05\)</span> membuktikan tidak ada efek.”</td>
 <td style="text-align: center;"><strong>Salah</strong></td>
-<td>Gagal menolak <span class="math inline">\(H_0\)</span> bukan berarti efeknya pasti nol. Bisa jadi <em>statistical power</em>-nya rendah—misalnya karena ukuran sampel terlalu kecil, variansi data tinggi, atau efeknya memang kecil sehingga sulit terdeteksi pada sampel tersebut.</td>
+<td>Gagal menolak <span class="math inline">\(H_0\)</span> bukan berarti efeknya pasti nol. Bisa jadi <em>statistical power</em>-nya rendah, misalnya karena ukuran sampel terlalu kecil, variansi data tinggi, atau efeknya memang kecil sehingga sulit terdeteksi pada sampel tersebut.</td>
 </tr>
 <tr class="even">
 <td>“<span class="math inline">\(p\)</span> yang lebih kecil berarti efeknya lebih besar.”</td>
@@ -1104,14 +1128,14 @@ Mochamad Reyfho Rafyan
 <tr class="odd">
 <td>“<span class="math inline">\(p = 0{,}049\)</span> dan <span class="math inline">\(p = 0{,}051\)</span> memberi bukti yang sangat berbeda.”</td>
 <td style="text-align: center;"><strong>Salah</strong></td>
-<td>Secara statistik, kekuatan bukti dari <span class="math inline">\(p = 0{,}049\)</span> dan <span class="math inline">\(p = 0{,}051\)</span> hampir sama saja—keduanya berada di area abu-abu dekat batas ambang. Batas <span class="math inline">\(0{,}05\)</span> hanyalah kesepakatan praktis untuk mengambil keputusan, bukan jurang pemisah mutlak antar bukti.</td>
+<td>Secara statistik, kekuatan bukti dari <span class="math inline">\(p = 0{,}049\)</span> dan <span class="math inline">\(p = 0{,}051\)</span> hampir sama saja. Keduanya berada di area abu-abu dekat batas ambang. Batas <span class="math inline">\(0{,}05\)</span> hanyalah kesepakatan praktis untuk mengambil keputusan, bukan jurang pemisah mutlak antar bukti.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="bahaya-uji-berganda-p-hacking" class="level3" data-number="7.7.3">
 <h3 data-number="7.7.3" class="anchored" data-anchor-id="bahaya-uji-berganda-p-hacking"><span class="header-section-number">7.7.3</span> Bahaya Uji Berganda (P-Hacking)</h3>
-<p>Jika kita menguji <strong>banyak</strong> hipotesis sekaligus – atau mencoba banyak cara analisis sampai ada yang “signifikan” – peluang setidaknya satu kesalahan Tipe I melonjak.</p>
+<p>Jika kita menguji <strong>banyak</strong> hipotesis sekaligus, atau mencoba banyak cara analisis sampai ada yang “signifikan”, peluang setidaknya satu kesalahan Tipe I melonjak.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">Banyak_uji =</span> k, <span class="at">P_minimal_satu_false_positive =</span> <span class="fu">round</span>(<span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.05</span>)<span class="sc">^</span>k, <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1135,7 +1159,8 @@ Mochamad Reyfho Rafyan
 <pre><code>[1] 1</code></pre>
 </div>
 </div>
-<p>Berdasarkan perhitungan simulasi di atas, saat kita melakukan satu pengujian dengan taraf signifikansi 𝛼 = 0,05 α=0,05, peluang terjadinya kesalahan positif palsu (false positive) hanyalah 5%, tetapi risiko ini terakumulasi secara drastis menjadi 1 − ( 1 − 0,05 ) 20 ≈ 64,2 % 1−(1−0,05) 20 ≈64,2% ketika dilakukan 20 kali uji independen sekaligus. Artinya, meskipun seluruh hipotesis nol ( 𝐻 0 H 0 ​ ) sebenarnya benar dan tidak ada efek nyata di dunia nyata, kita tetap memiliki peluang lebih dari 64% untuk menemukan minimal satu hasil yang tampak “signifikan” semata-mata karena faktor kebetulan acak. Fenomena inilah yang menjadi inti bahaya p-hacking, yakni ketika peneliti mencoba berbagai uji atau variabel berulang kali sampai menemukan angka 𝑝 ≤ 0,05 p≤0,05 lalu mengklaimnya sebagai temuan valid. Oleh karena itu, penerapan koreksi Bonferroni dengan memperketat batas signifikansi menjadi 𝛼 / 𝑘 α/k (seperti 0,05 / 20 = 0,0025 0,05/20=0,0025) atau menetapkan satu hipotesis utama sejak awal sangat krusial untuk menjaga tingkat kesalahan keseluruhan tetap terkendali di bawah 5%.</p>
+<p>Pada satu pengujian dengan <span class="math inline">\(\alpha = 0{,}05\)</span>, peluang false positive hanya 5%. Namun, jika dilakukan 20 uji independen sekaligus, peluang setidaknya satu false positive naik menjadi <span class="math inline">\(1 - (1 - 0{,}05)^{20} \approx 64{,}2\%\)</span>. Artinya, meskipun semua hipotesis nol sebenarnya benar, kita tetap punya peluang lebih dari 64% menemukan minimal satu hasil yang tampak “signifikan” semata-mata karena kebetulan. Inilah inti bahaya <em>p-hacking</em>: mencoba berbagai uji atau variabel berulang kali sampai menemukan <span class="math inline">\(p \le 0{,}05\)</span>, lalu mengklaimnya sebagai temuan valid.</p>
+<p>Salah satu cara mengendalikannya adalah koreksi Bonferroni, yaitu memakai batas <span class="math inline">\(\alpha / k\)</span> untuk setiap dari <span class="math inline">\(k\)</span> uji (misalnya <span class="math inline">\(0{,}05 / 20 = 0{,}0025\)</span>). Cara lain yang sama pentingnya adalah menetapkan satu hipotesis utama sejak awal.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(p20 <span class="sc">&lt;=</span> <span class="fl">0.05</span> <span class="sc">/</span> <span class="dv">20</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1163,7 +1188,7 @@ Mochamad Reyfho Rafyan
 </div>
 </div>
 <section id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian" class="level3" data-number="7.8.1">
-<h3 data-number="7.8.1" class="anchored" data-anchor-id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">7.8.1</span> Langkah 1: Merumuskan Hipotesis – Siapa yang Menanggung Beban Pembuktian?</h3>
+<h3 data-number="7.8.1" class="anchored" data-anchor-id="langkah-1-merumuskan-hipotesis-siapa-yang-menanggung-beban-pembuktian"><span class="header-section-number">7.8.1</span> Langkah 1: Merumuskan Hipotesis, Siapa yang Menanggung Beban Pembuktian?</h3>
 <p>Ada dua cara merumuskan hipotesis, dan pilihannya <strong>bukan sekadar teknis</strong>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1185,13 +1210,13 @@ Mochamad Reyfho Rafyan
 <td><strong>A</strong> (praduga patuh)</td>
 <td style="text-align: center;"><span class="math inline">\(\mu \le 50\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mu &gt; 50\)</span></td>
-<td>Perusahaan diasumsikan telah mematuhi aturan sejak awal (rata-rata parameter <span class="math inline">\(\mu\)</span> berada dalam batas aman <span class="math inline">\(\le 50\)</span>), sehingga regulator atau pihak penguji yang menanggung beban pembuktian untuk mengumpulkan bukti statistik yang sangat kuat guna membuktikan bahwa perusahaan benar-benar melanggar batas (<span class="math inline">\(\mu &gt; 50\)</span>).</td>
+<td>Perusahaan diasumsikan telah mematuhi aturan sejak awal (rata-rata <span class="math inline">\(\mu\)</span> berada dalam batas aman <span class="math inline">\(\le 50\)</span>), sehingga regulator atau pihak penguji menanggung beban pembuktian untuk mengumpulkan bukti statistik yang sangat kuat bahwa perusahaan benar-benar melanggar batas (<span class="math inline">\(\mu &gt; 50\)</span>).</td>
 </tr>
 <tr class="even">
 <td><strong>B</strong> (praduga melanggar)</td>
 <td style="text-align: center;"><span class="math inline">\(\mu \ge 50\)</span></td>
 <td style="text-align: center;"><span class="math inline">\(\mu &lt; 50\)</span></td>
-<td>Perusahaan diasumsikan berada dalam kondisi melanggar atau tidak aman sejak awal (<span class="math inline">\(\mu \ge 50\)</span>), sehingga perusahaanlah yang menanggung beban pembuktian untuk menyajikan bukti empiris yang kuat dan meyakinkan bahwa operasionalnya benar-benar patuh dan aman (<span class="math inline">\(\mu &lt; 50\)</span>) sebelum diizinkan beroperasi.</td>
+<td>Perusahaan diasumsikan berada dalam kondisi melanggar atau tidak aman sejak awal (<span class="math inline">\(\mu \ge 50\)</span>), sehingga perusahaanlah yang menanggung beban pembuktian untuk menyajikan bukti empiris yang kuat bahwa operasionalnya benar-benar patuh dan aman (<span class="math inline">\(\mu &lt; 50\)</span>) sebelum diizinkan beroperasi.</td>
 </tr>
 </tbody>
 </table>
@@ -1281,19 +1306,16 @@ Mochamad Reyfho Rafyan
 </div>
 </div>
 </section>
-<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="7.8.4">
-<h3 data-number="7.8.4" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">7.8.4</span> Pertanyaan Diskusi dan Jawaban</h3>
-</section>
-<section id="diskusi-evaluasi-studi-kasus" class="level3" data-number="7.8.5">
-<h3 data-number="7.8.5" class="anchored" data-anchor-id="diskusi-evaluasi-studi-kasus"><span class="header-section-number">7.8.5</span> Diskusi &amp; Evaluasi Studi Kasus</h3>
+<section id="diskusi-evaluasi-studi-kasus" class="level3" data-number="7.8.4">
+<h3 data-number="7.8.4" class="anchored" data-anchor-id="diskusi-evaluasi-studi-kasus"><span class="header-section-number">7.8.4</span> Diskusi &amp; Evaluasi Studi Kasus</h3>
 <p><strong>1. Apa kesimpulan rumusan A?</strong></p>
-<p>Dengan nilai <em>p-value</em> sebesar <span class="math inline">\(0{,}0766\)</span> (yang lebih besar dari batas signifikansi <span class="math inline">\(\alpha = 0{,}05\)</span>), data yang dikumpulkan belum memberikan bukti statistik yang cukup kuat untuk menyimpulkan bahwa rata-rata TSS melebihi baku mutu <span class="math inline">\(50\text{ mg/L}\)</span>. Meskipun rata-rata pada sampel tercatat berada di atas angka <span class="math inline">\(50\text{ mg/L}\)</span>, selisih tersebut masih bisa dianggap sebagai variasi acak sampel pada taraf keyakinan 95%, sehingga perusahaan belum dapat dinyatakan melanggar.</p>
+<p>Dengan <em>p-value</em> sebesar <span class="math inline">\(0{,}0766\)</span> (lebih besar dari <span class="math inline">\(\alpha = 0{,}05\)</span>), data yang dikumpulkan belum memberikan bukti statistik yang cukup kuat untuk menyimpulkan bahwa rata-rata TSS melebihi baku mutu <span class="math inline">\(50\text{ mg/L}\)</span>. Meskipun rata-rata sampel berada di atas <span class="math inline">\(50\text{ mg/L}\)</span>, selisih tersebut masih bisa dianggap variasi acak pada taraf keyakinan 95%, sehingga perusahaan belum dapat dinyatakan melanggar.</p>
 <p><strong>2. Mengapa rumusan B lebih “protektif” terhadap lingkungan?</strong></p>
-<p>Rumusan B menempatkan dugaan pelanggaran sebagai posisi awal (<span class="math inline">\(H_0\)</span>), sehingga kesalahan yang dikendalikan secara ketat oleh batas <span class="math inline">\(\alpha = 5\%\)</span> adalah risiko menyatakan perusahaan patuh padahal sebenarnya melanggar. Akibatnya, beban pembuktian sepenuhnya berada di pundak perusahaan: mereka harus menyajikan data dengan rata-rata yang cukup jauh di bawah <span class="math inline">\(50\text{ mg/L}\)</span> untuk meyakinkan regulator bahwa operasionalnya benar-benar aman. Pada kasus data ini, karena rata-rata sampel justru berada di atas <span class="math inline">\(50\text{ mg/L}\)</span>, perusahaan jelas gagal membuktikan kepatuhannya dan lingkungan tetap terlindungi dari risiko pelolosan pencemaran.</p>
+<p>Rumusan B menempatkan dugaan pelanggaran sebagai posisi awal (<span class="math inline">\(H_0\)</span>), sehingga kesalahan yang dikendalikan ketat oleh <span class="math inline">\(\alpha = 5\%\)</span> adalah risiko menyatakan perusahaan patuh padahal sebenarnya melanggar. Beban pembuktian berada di pundak perusahaan: mereka harus menyajikan data dengan rata-rata yang cukup jauh di bawah <span class="math inline">\(50\text{ mg/L}\)</span> untuk meyakinkan regulator. Pada kasus ini, karena rata-rata sampel justru di atas <span class="math inline">\(50\text{ mg/L}\)</span>, perusahaan jelas gagal membuktikan kepatuhannya dan lingkungan tetap terlindungi dari risiko pencemaran yang lolos.</p>
 <p><strong>3. Mengapa <em>power</em> penting bagi regulator?</strong></p>
-<p><em>Statistical power</em> mencerminkan kemampuan alat uji untuk mendeteksi pelanggaran yang memang benar-benar terjadi di lapangan. Pada rumusan A dengan ukuran sampel <span class="math inline">\(n = 30\)</span>, pelanggaran nyata sebesar <span class="math inline">\(5\text{ mg/L}\)</span> di atas ambang batas hanya mampu terdeteksi sekitar 74% dari waktu, yang berarti ada risiko sekitar 26% pelanggaran tersebut lolos begitu saja tanpa sanksi. Ketika jumlah sampel ditambah menjadi <span class="math inline">\(n = 60\)</span>, daya deteksi (<em>power</em>) melonjak hingga sekitar 94%, sehingga penentuan ukuran sampel dalam pemantauan lingkungan pada dasarnya adalah keputusan kebijakan tentang seberapa besar peluang lolosnya pelanggaran yang masih dapat ditoleransi.</p>
+<p><em>Statistical power</em> mencerminkan kemampuan alat uji untuk mendeteksi pelanggaran yang memang terjadi di lapangan. Pada rumusan A dengan <span class="math inline">\(n = 30\)</span>, pelanggaran nyata sebesar <span class="math inline">\(5\text{ mg/L}\)</span> di atas ambang hanya terdeteksi sekitar 74% dari waktu, berarti ada risiko sekitar 26% pelanggaran tersebut lolos tanpa sanksi. Ketika <span class="math inline">\(n\)</span> dinaikkan menjadi 60, <em>power</em> naik hingga sekitar 94%. Jadi, penentuan ukuran sampel dalam pemantauan lingkungan pada dasarnya adalah keputusan kebijakan tentang seberapa besar peluang lolosnya pelanggaran yang masih dapat ditoleransi.</p>
 <p><strong>4. Apa pelajaran umumnya?</strong></p>
-<p>Cara kita merumuskan hipotesis nol (<span class="math inline">\(H_0\)</span>) secara langsung menentukan pihak mana yang akan diuntungkan ketika data sampel berada di area abu-abu atau mengandung keraguan. Oleh karena itu, perumusan hipotesis tidak boleh sekadar mengikuti kebiasaan teknis, melainkan harus mempertimbangkan dampak nyata dari kesalahan pengambilan keputusan di lapangan, ditetapkan secara objektif <strong>sebelum</strong> data dilihat, serta dilaporkan secara transparan kepada publik.</p>
+<p>Cara kita merumuskan <span class="math inline">\(H_0\)</span> secara langsung menentukan pihak mana yang diuntungkan ketika data berada di area abu-abu. Karena itu, perumusan hipotesis tidak boleh sekadar mengikuti kebiasaan teknis. Ia harus mempertimbangkan dampak nyata dari kesalahan pengambilan keputusan, ditetapkan secara objektif <strong>sebelum</strong> data dilihat, dan dilaporkan secara transparan.</p>
 </section>
 </section>
 <section id="latihan-mandiri" class="level2" data-number="7.9">
@@ -1312,8 +1334,7 @@ Mochamad Reyfho Rafyan
 </div>
 <section id="tugas-1-rumuskan-hipotesis" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-1-rumuskan-hipotesis">Tugas 1: Rumuskan hipotesis</h4>
-<p>Lembaga konsumen curiga umur baterai <strong>kurang dari</strong> yang diklaim.</p>
-<p><strong>Konteks:</strong> Produsen mengklaim baterai ponselnya bertahan <strong>rata-rata 20 jam</strong> pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, <span class="math inline">\(\sigma = 2{,}5\)</span> jam.</p>
+<p>Lembaga konsumen curiga umur baterai <strong>kurang dari</strong> yang diklaim. Tuliskan <span class="math inline">\(H_0\)</span> dan <span class="math inline">\(H_1\)</span>-nya, lalu tentukan jenis ujinya.</p>
 </section>
 <section id="tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-2-hitung-statistik-uji-nilai-kritis-dan-p-value-alpha-005">Tugas 2: Hitung statistik uji, nilai kritis, dan <em>p-value</em> (<span class="math inline">\(\alpha = 0{,}05\)</span>)</h4>
@@ -1328,7 +1349,7 @@ Mochamad Reyfho Rafyan
 </section>
 <section id="tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-3-ambil-keputusan-dan-tuliskan-kesimpulan-dalam-konteks">Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks</h4>
-<p><strong>Jawaban:</strong> Dari hasil pengujian 40 unit ponsel, diperoleh nilai statistik uji <span class="math inline">\(z = -2{,}1251\)</span> dengan <em>p-value</em> sebesar <span class="math inline">\(0{,}01679\)</span> (sekitar 1,68%). Angka ini menunjukkan bahwa jika klaim produsen (20 jam) memang benar, peluang mendapatkan hasil pengujian serendah ini hanyalah 1,68%—terlalu kecil untuk dianggap sekadar kebetulan. Karena nilai <em>p-value</em> tersebut lebih kecil dari batas toleransi kesalahan <span class="math inline">\(\alpha = 0{,}05\)</span> (5%), maka <strong><span class="math inline">\(H_0\)</span> ditolak</strong>: terdapat bukti statistik yang cukup kuat bahwa <strong>rata-rata daya tahan baterai ponsel sebenarnya kurang dari 20 jam</strong>, sehingga klaim produsen terbukti berlebihan.</p>
+<p><strong>Jawaban:</strong> Dari hasil pengujian 40 unit ponsel, diperoleh nilai statistik uji <span class="math inline">\(z\)</span> dan <em>p-value</em> seperti pada tabel di atas. Jika <em>p-value</em> lebih kecil dari <span class="math inline">\(\alpha = 0{,}05\)</span>, maka <strong><span class="math inline">\(H_0\)</span> ditolak</strong>: terdapat bukti statistik yang cukup bahwa <strong>rata-rata daya tahan baterai sebenarnya kurang dari 20 jam</strong>, sehingga klaim produsen tidak didukung data. Jika tidak, kita gagal menolak <span class="math inline">\(H_0\)</span>.</p>
 </section>
 <section id="tugas-4-bagaimana-keputusannya-jika-alpha-001" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-4-bagaimana-keputusannya-jika-alpha-001">Tugas 4: Bagaimana keputusannya jika <span class="math inline">\(\alpha = 0{,}01\)</span>?</h4>
@@ -1339,15 +1360,15 @@ Mochamad Reyfho Rafyan
 1 -2.1251  -2.3263 0.01679 Gagal menolak H0</code></pre>
 </div>
 </div>
-<p><strong>Jawaban:</strong> Jika batas toleransi kesalahan diperketat menjadi <span class="math inline">\(\alpha = 0{,}01\)</span> (1%), batas wilayah penolakan (<em>nilai kritis</em>) bergeser menjadi <span class="math inline">\(z = -2{,}326\)</span>. Karena nilai statistik uji dari sampel kita adalah <span class="math inline">\(z = -2{,}1251\)</span> (yang belum melewati batas <span class="math inline">\(-2{,}326\)</span>) serta nilai <em>p-value</em> sebesar <span class="math inline">\(0{,}01679\)</span> lebih besar daripada <span class="math inline">\(0{,}01\)</span>, maka keputusannya berubah menjadi <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong>—artinya, pada standar kehati-hatian 99%, bukti yang ada belum cukup ekstrem untuk membantah klaim produsen. Perubahan keputusan ini menunjukkan bahwa kesimpulan uji hipotesis sangat bergantung pada standar <span class="math inline">\(\alpha\)</span> yang dipilih, sehingga <span class="math inline">\(\alpha\)</span> wajib ditetapkan secara objektif <strong>sebelum</strong> data dianalisis agar tidak terjadi manipulasi kriteria, sementara <em>p-value</em> tetap harus dilaporkan apa adanya supaya pembaca dapat menilai sendiri seberapa kuat bukti tersebut.</p>
+<p><strong>Jawaban:</strong> Dengan <span class="math inline">\(\alpha = 0{,}01\)</span>, nilai kritis kiri bergeser menjadi <span class="math inline">\(z = -2{,}326\)</span>. Jika statistik uji belum melewati batas itu, dan <em>p-value</em> lebih besar dari <span class="math inline">\(0{,}01\)</span>, maka keputusannya berubah menjadi <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong>. Pada standar kehati-hatian 99%, bukti yang ada belum cukup untuk membantah klaim produsen. Perubahan ini menunjukkan bahwa kesimpulan sangat bergantung pada <span class="math inline">\(\alpha\)</span> yang dipilih, sehingga <span class="math inline">\(\alpha\)</span> wajib ditetapkan <strong>sebelum</strong> data dianalisis, dan <em>p-value</em> tetap dilaporkan apa adanya.</p>
 </section>
 <section id="tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-5-jelaskan-kesalahan-tipe-i-dan-ii-dalam-konteks-ini">Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini</h4>
-<p><strong>Jawaban:</strong> <strong>Tipe I</strong> – lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). <strong>Tipe II</strong> – lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).</p>
+<p><strong>Jawaban:</strong> <strong>Tipe I</strong>: lembaga menyatakan klaim produsen berlebihan padahal baterai sebenarnya bertahan rata-rata 20 jam (merugikan reputasi produsen). <strong>Tipe II</strong>: lembaga menyatakan tidak ada bukti klaim berlebihan padahal baterai sebenarnya bertahan kurang dari 20 jam (merugikan konsumen).</p>
 </section>
 <section id="tugas-6-tantangan-power-dan-ukuran-sampel" class="level4">
 <h4 class="anchored" data-anchor-id="tugas-6-tantangan-power-dan-ukuran-sampel">Tugas 6 (Tantangan): Power dan ukuran sampel</h4>
-<p>*Jawaban:** Pada skenario ini, kita ingin mengukur seberapa peka pengujian kita (<span class="math inline">\(\alpha = 0{,}05\)</span>, uji satu arah kiri, <span class="math inline">\(\sigma = 2{,}5\)</span> jam, dan <span class="math inline">\(n = 40\)</span>) dalam menangkap kenyataan jika umur rata-rata baterai sebenarnya hanyalah <span class="math inline">\(\mu_1 = 19\)</span> jam (selisih <span class="math inline">\(\delta = 1\)</span> jam lebih rendah dari klaim <span class="math inline">\(\mu_0 = 20\)</span> jam).</p>
+<p><strong>Jawaban:</strong> Kita ingin mengukur seberapa peka pengujian (<span class="math inline">\(\alpha = 0{,}05\)</span>, uji satu arah kiri, <span class="math inline">\(\sigma = 2{,}5\)</span> jam, <span class="math inline">\(n = 40\)</span>) jika umur rata-rata sebenarnya hanya <span class="math inline">\(\mu_1 = 19\)</span> jam, yaitu selisih <span class="math inline">\(\delta = 1\)</span> jam di bawah klaim <span class="math inline">\(\mu_0 = 20\)</span> jam.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>power_kiri <span class="ot">&lt;-</span> <span class="cf">function</span>(mu_benar, mu0, sigma, n, <span class="at">alpha =</span> <span class="fl">0.05</span>)</span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pnorm</span>(<span class="fu">qnorm</span>(alpha) <span class="sc">-</span> (mu_benar <span class="sc">-</span> mu0) <span class="sc">/</span> (sigma <span class="sc">/</span> <span class="fu">sqrt</span>(n)))</span>
@@ -1362,7 +1383,7 @@ Mochamad Reyfho Rafyan
 <pre><code>[1] 54</code></pre>
 </div>
 </div>
-<p><strong>Jawaban:Pada ukuran </strong>40 unit<strong>, selisih waktu sebesar </strong>1 jam** mampu terdeteksi sekitar <strong>81%</strong> dari waktu pengamatan. Apabila target kekuatan uji (<em>statistical power</em>) dinaikkan menjadi <strong>90%</strong>, dibutuhkan sekitar <strong>54 unit</strong>.</p>
+<p><strong>Jawaban:</strong> Pada ukuran 40 unit, selisih 1 jam mampu terdeteksi sekitar 81% dari waktu. Jika target <em>power</em> dinaikkan menjadi 90%, dibutuhkan sekitar 54 unit.</p>
 </section>
 </section>
 <section id="latihan-tambahan-self-check" class="level3" data-number="7.9.2">
@@ -1414,17 +1435,17 @@ Mochamad Reyfho Rafyan
 <section id="kesalahan-umum-dalam-uji-hipotesis" class="level2" data-number="7.10">
 <h2 data-number="7.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-hipotesis"><span class="header-section-number">7.10</span> Kesalahan Umum dalam Uji Hipotesis</h2>
 <ol type="1">
-<li><strong>Menulis hipotesis tentang statistik sampel</strong> (<span class="math inline">\(H_0: \bar{x} = 250\)</span>) – hipotesis selalu tentang parameter.</li>
-<li><strong>Menaruh kesamaan di <span class="math inline">\(H_1\)</span></strong> – tanda <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span>, <span class="math inline">\(\ge\)</span> selalu berada di <span class="math inline">\(H_0\)</span>.</li>
-<li><strong>Memilih arah uji setelah melihat data</strong> – <em>p-value</em> menjadi tidak sah.</li>
-<li><strong>“Menerima <span class="math inline">\(H_0\)</span>”</strong> – yang benar adalah “gagal menolak <span class="math inline">\(H_0\)</span>”; ketiadaan bukti bukan bukti ketiadaan.</li>
-<li><strong>Menafsirkan <em>p-value</em> sebagai peluang <span class="math inline">\(H_0\)</span> benar</strong>.</li>
-<li><strong>Menyamakan signifikansi statistik dengan kepentingan praktis</strong> – selalu laporkan besar efek dan CI.</li>
+<li><strong>Menulis hipotesis tentang statistik sampel</strong> (<span class="math inline">\(H_0: \bar{x} = 250\)</span>). Hipotesis selalu tentang parameter.</li>
+<li><strong>Menaruh kesamaan di <span class="math inline">\(H_1\)</span>.</strong> Tanda <span class="math inline">\(=\)</span>, <span class="math inline">\(\le\)</span>, <span class="math inline">\(\ge\)</span> selalu berada di <span class="math inline">\(H_0\)</span>.</li>
+<li><strong>Memilih arah uji setelah melihat data.</strong> <em>P-value</em> menjadi tidak sah.</li>
+<li><strong>“Menerima <span class="math inline">\(H_0\)</span>”.</strong> Yang benar adalah “gagal menolak <span class="math inline">\(H_0\)</span>”; ketiadaan bukti bukan bukti ketiadaan.</li>
+<li><strong>Menafsirkan <em>p-value</em> sebagai peluang <span class="math inline">\(H_0\)</span> benar.</strong></li>
+<li><strong>Menyamakan signifikansi statistik dengan kepentingan praktis.</strong> Selalu laporkan besar efek dan CI.</li>
 <li><strong>Menetapkan <span class="math inline">\(\alpha\)</span> setelah melihat <em>p-value</em></strong> agar hasilnya “signifikan”.</li>
-<li><strong>Menguji banyak hipotesis tanpa koreksi</strong> – peluang <em>false positive</em> melonjak.</li>
-<li><strong>Mengabaikan <em>power</em></strong> – studi dengan sampel kecil sering gagal mendeteksi efek nyata, lalu disimpulkan “tidak ada efek”.</li>
-<li><strong>Hanya menulis “tolak <span class="math inline">\(H_0\)</span>” tanpa kesimpulan dalam konteks</strong> – pembaca perlu tahu artinya bagi masalah nyata.</li>
-<li><strong>Mengabaikan konsekuensi dunia nyata saat merumuskan <span class="math inline">\(H_0\)</span></strong> – rumusan menentukan siapa yang diuntungkan oleh keraguan.</li>
+<li><strong>Menguji banyak hipotesis tanpa koreksi.</strong> Peluang <em>false positive</em> melonjak.</li>
+<li><strong>Mengabaikan <em>power</em>.</strong> Studi dengan sampel kecil sering gagal mendeteksi efek nyata, lalu disimpulkan “tidak ada efek”.</li>
+<li><strong>Hanya menulis “tolak <span class="math inline">\(H_0\)</span>” tanpa kesimpulan dalam konteks.</strong> Pembaca perlu tahu artinya bagi masalah nyata.</li>
+<li><strong>Mengabaikan konsekuensi dunia nyata saat merumuskan <span class="math inline">\(H_0\)</span>.</strong> Rumusan menentukan siapa yang diuntungkan oleh keraguan.</li>
 </ol>
 </section>
 <section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="7.11">
@@ -1586,18 +1607,18 @@ Mochamad Reyfho Rafyan
 <ol type="1">
 <li><strong>Logika uji hipotesis</strong> sama dengan pengadilan: asumsikan <span class="math inline">\(H_0\)</span> benar, lalu nilai seberapa mengejutkan data; tolak <span class="math inline">\(H_0\)</span> hanya jika bukti kuat.</li>
 <li><strong>Hipotesis</strong> dinyatakan tentang parameter; <span class="math inline">\(H_0\)</span> selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian <strong>sebelum</strong> melihat data.</li>
-<li><strong>Statistik uji</strong> mengukur jarak estimasi dari <span class="math inline">\(H_0\)</span> dalam satuan SE. Keputusan dapat diambil dengan <strong>nilai kritis</strong> atau <strong><em>p-value</em></strong> – keduanya setara.</li>
-<li><strong><em>P-value</em></strong> adalah peluang hasil seekstrem ini <strong>jika <span class="math inline">\(H_0\)</span> benar</strong> – bukan peluang <span class="math inline">\(H_0\)</span> benar.</li>
+<li><strong>Statistik uji</strong> mengukur jarak estimasi dari <span class="math inline">\(H_0\)</span> dalam satuan SE. Keputusan dapat diambil dengan <strong>nilai kritis</strong> atau <strong><em>p-value</em></strong>, keduanya setara.</li>
+<li><strong><em>P-value</em></strong> adalah peluang hasil seekstrem ini <strong>jika <span class="math inline">\(H_0\)</span> benar</strong>, bukan peluang <span class="math inline">\(H_0\)</span> benar.</li>
 <li><strong>Kesalahan Tipe I</strong> (<span class="math inline">\(\alpha\)</span>) dan <strong>Tipe II</strong> (<span class="math inline">\(\beta\)</span>) saling tarik-menarik; hanya <strong>sampel lebih besar</strong> yang dapat mengurangi keduanya sekaligus. Rancang studi dengan <em>power</em> memadai.</li>
-<li><strong>Signifikan secara statistik belum tentu penting secara praktis</strong>; laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.</li>
+<li><strong>Signifikan secara statistik belum tentu penting secara praktis.</strong> Laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.</li>
 </ol>
-<p><strong>Jembatan ke sesi berikutnya:</strong> hari ini kita memakai uji z dengan <span class="math inline">\(\sigma\)</span> diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai – <span class="math inline">\(\sigma\)</span> tidak diketahui – dengan <strong>uji t</strong> satu sampel, dua sampel independen, dan berpasangan, beserta uji z dua sampel.</p>
+<p><strong>Jembatan ke sesi berikutnya:</strong> hari ini kita memakai uji z dengan <span class="math inline">\(\sigma\)</span> diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang lebih sering dijumpai, yaitu <span class="math inline">\(\sigma\)</span> tidak diketahui, dengan <strong>uji t</strong> satu sampel, dua sampel independen, dan berpasangan, serta uji z dua sampel.</p>
 </section>
 <section id="referensi-pendukung" class="level2" data-number="7.14">
 <h2 data-number="7.14" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">7.14</span> Referensi Pendukung</h2>
 <p>Materi ini merangkum konsep dasar uji hipotesis (<em>fundamentals of hypothesis testing</em>) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:</p>
 <ul>
-<li>Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 10: Konsep dan Uji Hipotesis.</li>
+<li>Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)”: Pertemuan 10, Konsep dan Uji Hipotesis.</li>
 <li>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. <em>The American Statistician</em>, 70(2), 129–133.</li>
 <li>Buku teks pengantar statistika pada bab <em>Fundamentals of Hypothesis Testing: One-Sample Tests</em>.</li>
 <li>Dokumentasi resmi R: <code>?pnorm</code>, <code>?qnorm</code>, <code>?p.adjust</code>, <code>?polygon</code> (dapat diakses langsung di R/RStudio).</li>
@@ -2090,8 +2111,8 @@ Mochamad Reyfho Rafyan
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../references/referensi.html" class="pagination-link" aria-label="Referensi">
-        <span class="nav-page-text">Referensi</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../chapters/bab-8.html" class="pagination-link" aria-label="Uji z dan Uji t">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Uji z dan Uji t</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
