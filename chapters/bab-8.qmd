@@ -2,7 +2,7 @@
 title: "Uji z dan Uji t"
 subtitle: "Practicum 11: Uji z dan Uji t"
 author: "Mochamad Reyfho Rafyan"
-date: "06 Desember 2026"  # Tanggal otomatis
+date: " 6 Desember 2026 "  # Tanggal otomatis
 
 output:
   rmdformats::readthedown:
