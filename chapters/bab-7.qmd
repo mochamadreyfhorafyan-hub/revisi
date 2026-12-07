@@ -2,7 +2,8 @@
 title: "Konsep dan Uji Hipotesis"
 subtitle: "Practicum 10: Konsep dan Uji Hipotesis"
 author: "Mochamad Reyfho Rafyan"
-date: " 6 Desember 2026 "   # Tanggal otomatis
+date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
+
 
 output:
   rmdformats::readthedown:
