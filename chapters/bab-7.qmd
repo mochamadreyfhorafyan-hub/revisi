@@ -2,7 +2,7 @@
 title: "Konsep dan Uji Hipotesis"
 subtitle: "Practicum 10: Konsep dan Uji Hipotesis"
 author: "Mochamad Reyfho Rafyan"
-date: "6 Desember 2026"
+date: "06 Desember 2026"   # Tanggal otomatis
 
 output:
   rmdformats::readthedown:
