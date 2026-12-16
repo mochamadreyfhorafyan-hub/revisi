@@ -38,6 +38,8 @@ book:
     - chapters/bab-6.qmd
     - chapters/bab-7.qmd
     - chapters/bab-8.qmd
+    - chapters/bab-9.qmd
+    - chapters/bab-10.qmd
     - references/referensi.qmd
 
 bibliography:

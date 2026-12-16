@@ -4,6 +4,7 @@ subtitle: "Practicum 11: Uji z dan Uji t"
 author: "Mochamad Reyfho Rafyan"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
 
+
 output:
   rmdformats::readthedown:
     self_contained: false
