@@ -1,6 +1,6 @@
 ---
-title: "Uji F dan One "
-subtitle: "Practicum 12: Uji z dan Uji t"
+title: "Uji F dan One Way "
+subtitle: "Practicum 12: Uji F dan One Way"
 author: "Mochamad Reyfho Rafyan"
 date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
 
