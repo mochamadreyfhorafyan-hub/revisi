@@ -64,7 +64,6 @@ dan pengelolaan data yang menjadi basis wawasan yang bekerja secara optimal.
 </div>
 ```
 
-
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
 ---
@@ -621,50 +620,68 @@ Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban pada kom
 
 **Soal A.** Lengkapi tabel ANOVA: $k = 4$ kelompok, $N = 40$, SSB = 360, SST = 1.260. Hitung df, MS, F, dan keputusan pada $\alpha = 0{,}05$.
 
-# Kunci jawaban Soal A (langkah demi langkah):
-# 1. SSW = SST - SSB = 1260 - 360 = 900
-# 2. df: dfB = k - 1 = 3 ; dfW = N - k = 36 ; dfT = N - 1 = 39 (cek: 3 + 36 = 39)
-# 3. MSB = SSB / dfB = 360 / 3 = 120 ; MSW = SSW / dfW = 900 / 36 = 25
-# 4. F = MSB / MSW = 120 / 25 = 4,8
-# 5. F kritis pada alpha 0,05 dengan df (3, 36) sekitar 2,87. Karena 4,8 > 2,87, tolak H0.
-# 6. p-value = P(F > 4,8) sekitar 0,0065, juga di bawah 0,05.
-# 7. Eta kuadrat = SSB / SST = 360 / 1260 = 0,286, termasuk efek besar.
+ Kunci jawaban Soal A (langkah demi langkah):
+ 1. SSW = SST - SSB = 1260 - 360 = 900
+
+ 2. df: dfB = k - 1 = 3 ; dfW = N - k = 36 ; dfT = N - 1 = 39 (cek: 3 + 36 = 39)
+
+ 3. MSB = SSB / dfB = 360 / 3 = 120 ; MSW = SSW / dfW = 900 / 36 = 25
+
+ 4. F = MSB / MSW = 120 / 25 = 4,8
+
+ 5. F kritis pada alpha 0,05 dengan df (3, 36) sekitar 2,87. Karena 4,8 > 2,87, tolak H0.
+
+ 6. p-value = P(F > 4,8) sekitar 0,0065, juga di bawah 0,05.
+
+ 7. Eta kuadrat = SSB / SST = 360 / 1260 = 0,286, termasuk efek besar.
 qf(0.95, 3, 36)      # F kritis = 2.87 -> F > F kritis -> tolak H0
 1 - pf(4.8, 3, 36)   # p = 0.0065 ; eta^2 = 360/1260 = 0.286
 
 **Soal B.** Mengapa $H_1$ pada ANOVA tidak boleh ditulis “$\mu_1 \neq \mu_2 \neq \mu_3$”?
 
-# Kunci jawaban Soal B:
-# H1 ANOVA hanya menyatakan bahwa SETIDAKNYA SATU mean berbeda dari yang lain.
-# Penulisan "mu1 != mu2 != mu3" bermakna bahwa semua pasangan berbeda satu sama lain,
-# yang bukan pernyataan yang diuji ANOVA.
-# Contoh: jika mu1 = mu2 = 10 dan mu3 = 20, H0 salah dan H1 benar, tetapi
-# "mu1 != mu2" tidak benar. ANOVA tetap bisa signifikan dalam kasus seperti ini.
-# Catatan: ANOVA tidak memberi tahu pasangan mana yang berbeda; itu tugas uji lanjut.
+Kunci jawaban Soal B:
+ H1 ANOVA hanya menyatakan bahwa SETIDAKNYA SATU mean berbeda dari yang lain.
+
+ Penulisan "mu1 != mu2 != mu3" bermakna bahwa semua pasangan berbeda satu sama lain,
+
+ yang bukan pernyataan yang diuji ANOVA.
+
+ Contoh: jika mu1 = mu2 = 10 dan mu3 = 20, H0 salah dan H1 benar, tetapi
+
+ "mu1 != mu2" tidak benar. ANOVA tetap bisa signifikan dalam kasus seperti ini.
+
+ Catatan: ANOVA tidak memberi tahu pasangan mana yang berbeda; itu tugas uji lanjut.
 
 **Soal C.** Dua sampel: $n_1 = 13$, $s_1 = 8{,}2$; $n_2 = 16$, $s_2 = 4{,}9$. Uji kesamaan varians (dua arah, $\alpha = 0{,}05$).
 
-# Kunci jawaban Soal C (uji dua varians):
-# 1. F = s1^2 / s2^2 = 8,2^2 / 4,9^2 = 67,24 / 24,01 = 2,80
-# 2. df pembilang = n1 - 1 = 12 ; df penyebut = n2 - 1 = 15
-# 3. Uji dua arah dengan alpha 0,05: F kritis atas (alpha/2 = 0,025) = 2,96
-# 4. F = 2,80 < 2,96, jadi tidak melampaui batas atas; p-value dua arah sekitar 0,063.
-# 5. Keputusan: gagal menolak H0 pada alpha 0,05.
+Kunci jawaban Soal C (uji dua varians):
+ 1. F = s1^2 / s2^2 = 8,2^2 / 4,9^2 = 67,24 / 24,01 = 2,80
+
+ 2. df pembilang = n1 - 1 = 12 ; df penyebut = n2 - 1 = 15
+
+ 3. Uji dua arah dengan alpha 0,05: F kritis atas (alpha/2 = 0,025) = 2,96
+
+ 4. F = 2,80 < 2,96, jadi tidak melampaui batas atas; p-value dua arah sekitar 0,063.
+
+ 5. Keputusan: gagal menolak H0 pada alpha 0,05.
 F <- 8.2^2 / 4.9^2            # 2.80 ; df = 12 dan 15
 qf(0.975, 12, 15)             # F kritis atas = 2.96
 2 * (1 - pf(F, 12, 15))       # p = 0.063 -> gagal menolak H0 pada 5%
 
 **Soal D.** Seorang peneliti membandingkan 5 kelompok. ANOVA menghasilkan $p = 0{,}21$, tetapi ia tetap menjalankan uji t untuk semua pasangan dan melaporkan satu pasangan dengan $p = 0{,}03$ sebagai “temuan penting”. Kritik praktis ini.
 
-# Kunci jawaban Soal D (pelajaran tentang p-hacking):
-# (1) ANOVA p = 0,21 tidak menolak H0, sehingga tidak ada dasar untuk uji lanjut.
-#     Menjalankan uji t setelah ANOVA gagal sama dengan mencari-cari hasil.
-# (2) Jumlah pasangan = C(5,2) = 10. Dengan 10 uji t tanpa koreksi, peluang minimal
-#     satu false positive sekitar 1 - 0,95^10 = 0,40 (40%).
-# (3) Koreksi Bonferroni: 0,05 / 10 = 0,005. p = 0,03 tidak lolos batas ini.
-#     Tukey HSD juga memberi p adj yang lebih besar daripada 0,03.
-# (4) Laporan jujur menyebut ANOVA tidak signifikan dan tidak melaporkan pasangan
-#     "penting" yang dipilih setelah melihat hasil.
+Kunci jawaban Soal D (pelajaran tentang p-hacking):
+ (1) ANOVA p = 0,21 tidak menolak H0, sehingga tidak ada dasar untuk uji lanjut
+      Menjalankan uji t setelah ANOVA gagal sama dengan mencari-cari hasil.
+
+ (2) Jumlah pasangan = C(5,2) = 10. Dengan 10 uji t tanpa koreksi, peluang minimal
+      satu false positive sekitar 1 - 0,95^10 = 0,40 (40%).
+
+ (3) Koreksi Bonferroni: 0,05 / 10 = 0,005. p = 0,03 tidak lolos batas ini.
+      Tukey HSD juga memberi p adj yang lebih besar daripada 0,03.
+ 
+ (4) Laporan jujur menyebut ANOVA tidak signifikan dan tidak melaporkan pasangan
+      "penting" yang dipilih setelah melihat hasil.
 
 ## Kesalahan Umum dalam Uji F dan ANOVA
 
