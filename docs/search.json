@@ -1224,7 +1224,7 @@
     "href": "chapters/bab-9.html",
     "title": "9  Uji F dan One",
     "section": "",
-    "text": "9.1 Pendahuluan\n{css, echo = FALSE} body { max-width: none; margin: 0 2em; text-align: left; } h1, h2, h3, h4, p, li, td, th { text-align: left; }",
+    "text": "9.1 Pendahuluan",
     "crumbs": [
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Uji F dan One</span>"
     ]
