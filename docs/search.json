@@ -1534,7 +1534,7 @@
     "href": "chapters/bab-10.html#referensi-pendukung",
     "title": "10  Two Way Anova",
     "section": "10.15 Referensi Pendukung",
-    "text": "10.15 Referensi Pendukung\n\nDokumentasi R: ?aov, ?interaction.plot, ?TukeyHSD, ?ToothGrowth, ?warpbreaks.",
+    "text": "10.15 Referensi Pendukung\nMateri ini merangkum topik analisis varians dua arah (two-way ANOVA and factorial designs) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:\n\nModul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 13: Two-Way ANOVA.\nMontgomery, D. C. Design and Analysis of Experiments. Wiley (bab Introduction to Factorial Designs).\nDokumentasi R: ?aov, ?interaction.plot, ?TukeyHSD, ?ToothGrowth, ?warpbreaks.",
     "crumbs": [
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Two Way Anova</span>"
     ]
