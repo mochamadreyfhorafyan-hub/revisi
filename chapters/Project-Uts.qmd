@@ -1,0 +1,1542 @@
+---
+title: "Penilaian Tengah Semester"              # Judul utama dokumen
+subtitle: "Summary dan Analisis EDA"            # Subjudul sesi
+author: "Mochamad Reyfho Rafyan"         # Penulis
+date: "`r format(Sys.Date(), '%B %d, %Y')`"   # Tanggal otomatis
+
+output:
+  rmdformats::readthedown:                    # Format HTML Readthedown
+    self_contained: false                     # Resource eksternal (CSS/JS terpisah)
+    lib_dir: libs                             # Folder library
+    thumbnails: true                          # Thumbnail gambar
+    lightbox: true                            # Klik untuk zoom gambar
+    gallery: true                             # Mode galeri gambar
+    number_sections: true                     # Penomoran otomatis heading
+    toc_depth: 3                              # Sidebar tampil sampai ###
+                                              # (tanpa toc:true → hindari konflik)
+    df_print: "paged"                         # Tabel dengan pagination
+    code_folding: "hide"                      # Kode bisa disembunyikan
+    code_download: no                         # Disable download kode
+
+css: "style.css"                              # Styling tambahan
+---
+
+<div style="text-align:center;">
+
+<img class="zoom-img"
+    src="https://media.licdn.com/dms/image/v2/D5603AQHyX7Gei840eQ/profile-displayphoto-crop_800_800/B56aBCJk4sHIAI-/0/1787816202353?e=1799280000&v=beta&t=aAd088cb8uK7_dnUXPdkqaFtyJQXt6s_K7Zb8EcbOXk"
+     style="width:250px;height:250px;border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;margin:auto;" />
+
+<h3 class="zoom-text" style="margin-top:12px;">Mochamad Reyfho Rafyan</h3>
+
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+<a class="zoom-link" href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+       style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="https://github.com/mochamadreyfhorafyan-hub" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+       style="width:16px;height:16px;vertical-align:middle;"> GitHub
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="mailto:mochamadreyfhorafyan@gmail.com"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+       style="width:16px;height:16px;vertical-align:middle;"> Email
+</a>
+</p>
+
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+**Akademisi dan peminat sains data**, berfokus pada pemahamanan logika pemrograman,
+penerapan analisis yang  mencapai hasil yang efektif ,
+dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
+</p>
+
+</div>
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+---
+
+# Soal 1-Ringkasan Materi Minggu 1-7
+
+## Minggu 1: Dasar-Dasar Statistika 
+
+### (a).Definisi konsep utama 
+
+Fundamental Statistik:
+
+Statistika adalah ilmu pengumpulan, penyusunan, analisis, interpretasi, dan pemaparan data.
+
+Metodenya terbagi dua: **deskriptif** (menggambarkan data) -> nilainya disebut Parameter ($\mu$), dan **inferensial** (menarik kesimpulan umum) -> nilainya disebut Statistik ($\bar{x}$).
+
+
+4 jenis variabel statistik:
+
+- Data Numerik/Kuantitatif:satuan angka bermakna
+- Data Kategorik/Kualitatif:pengelompokan elemen 
+- Data Independen:Variabel  mempengaruhi
+- Data Dependen:variabel  dipengaruhi
+  
+### (b).Rumus berserta keterangan notasi
+
+- Notasi penjumlahan: $\sum x = x_1 + x_2 + \dots + x_n$
+
+- Rata-rata populasi dan sampel: $\mu = \dfrac{\sum x}{N}$ dan $\bar{x} = \dfrac{\sum x}{n}$
+
+- Proporsi sampel: $\hat{p} = \dfrac{x}{n}$, dengan $x$ = banyaknya unit yang memiliki ciri tertentu.
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+Rata-rata jam belajar ($\mu$) seluruh mahasiswa Sains Data ITSB 2026 diestimasi dari sampel 30 mahasiswa dengan rata-rata ($\bar{x}$) 14 jam. Jam belajar (independen) memengaruhi IPK (dependen), sedangkan asal daerah berupa variabel kualitatif .
+
+### (d).kapan konsep tersebut digunakan  
+* Dipakai paling awal, sebelum data dikumpulkan (Diez et al,2019; Walpole et al.,2012) .
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Minggu 2: Jenis Data dan Skala Pengukuran
+
+### (a).Definisi konsep utama
+
+Data diklasifikasikan menjadi **kualitatif** (kategori) dan **kuantitatif** (angka diskrit atau kontinu). Sumbernya meliputi **data primer** (dikumpulkan sendiri) dan **sekunder** (pihak lain). Dataset terstruktur atas baris observasi serta kolom variabel (feature dan target).
+
+Skala pengukuran menentukan operasi statistik yang sah (Diez et al., 2019).
+
+Empat skala pengukuran statistik:
+
+_ **Nominal**: Membedakan kategori (contoh: asal daerah).
+
+- **Ordinal**: Memiliki tingkatan/urutan (contoh: tingkat kepuasan).
+
+- **Interval**: Jarak setara tanpa nol mutlak (contoh: suhu °C).
+
+- **Rasio**: Memiliki titik nol mutlak (contoh: pendapatan).
+
+### (b).Rumus berserta keterangan notasi
+
+- Proporsi kategori: $p_j = \dfrac{f_j}{n}$
+
+- Konversi suhu: $°F = \dfrac{9}{5}\,°C + 32$ Rasio suhu berubah menurut satuan.
+
+- Skala rasio: jika $y = a x$ (ganti satuan), maka $\dfrac{y_1}{y_2} = \dfrac{x_1}{x_2}$,
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+Data kelas SDT-1102 memuat NIM label, asal daerah nominal, kepuasan ordinal, suhu interval, jumlah tugas rasio, serta kolom lulus sebagai target prediksi.
+
+### (d).catatan
+
+Tidak semua angka bersifat kuantitatif: NIM, kode pos, dan nomor kursi adalah label. Di R, simpan data nominal sebagai `factor` dan data ordinal sebagai `ordered`.
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Minggu 3: Pengumpulan Data dan Teknik Sampling
+
+### (a).Definisi konsep utama
+Data dikumpulkan melalui observasi, survei, wawancara, dan eksperimen dari sampling frame.
+
+Teknik probability sampling (peluang terpilih sama) meliputi:
+
+- Simple Random: Acak murni
+
+- Systematic: Interval tetap
+
+- Stratified: Per kelompok strata
+
+- Cluster: Klaster wilayah acak
+
+Bias adalah kesalahan sistematik (Anderson et al., 2021),bias memiliki beberapa jenis:
+
+- **Sampling bias**: Sebagian populasi mudah terpilih
+- **Response bias**: Responden tidak jujur
+- **Measurement bias**: Alat ukur keliru
+
+### (b).Rumus berserta keterangan notasi
+
+- Interval systematic sampling: $k = \dfrac{N}{n}$, lalu pilih unit $r, r+k, r+2k, \dots$ dengan titik awal $r$ acak.
+
+- Alokasi proporsional stratified: $n_h = n \times \dfrac{N_h}{N}$, dengan $N_h$ = ukuran strata ke-$h$.
+
+- Bias estimasi: $\text{Bias} = \text{rata-rata estimasi} - \text{parameter}$.
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+Perkiraan  rata-rata uang saku mahasiswa aktif 2026 lebih representatif memakai *stratified* per kelas, sedangkan survei kantin (*convenience*) memicu bias terlalu tinggi.
+
+### (d).catatan
+
+Sampel besar tak menghapus bias. *Stratified* mengambil sebagian unit dari tiap kelompok, sedangkan *cluster* mengambil seluruh unit dari kelompok terpilih.
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Minggu 4: Penyajian dan Visualisasi Data
+
+### (a).Definisi konsep utama
+
+Penyajian data mengubah angka mentah menjadi pola yang cepat dibaca.
+
+Tabel Frekuensi & Sturges: Menyajikan frekuensi absolut ($f$), relatif ($f/n$), kumulatif, serta pengelompokan kelas numerik ($w$ dibulatkan ke atas).
+
+Jenis Visualisasi:
+- Bar Chart: Komparasi kategori.
+- Pie Chart: Proporsi keseluruhan (2–5 kategori).
+- Histogram: Distribusi data kontinu.
+- Stem-and-Leaf: Distribusi data numerik ($n$ kecil) tanpa menghilangkan nilai asli.
+
+4 Prinsip Jujur: Skala (mulai 0), label (judul, satuan, $n$), bin (jumlah kelas tepat), dan interpretasi (bentuk, pusat, sebaran, anomali).
+
+### (b).Rumus berserta keterangan notasi
+
+* **Frekuensi Relatif & Kumulatif:** $f_{rel} = \dfrac{f}{n}$ dan $F_k = \sum f$
+* **Banyak Kelas (Sturges):** $k = 1 + 3{,}322 \log_{10} n$
+* **Lebar Kelas:** $w = \dfrac{R}{k}$ (dibulatkan ke atas, $R = x_{max} - x_{min}$)
+* **Titik Tengah Kelas:** $m = \dfrac{\text{Bawah} + \text{Atas}}{2}$.
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+Sepuluh mahasiswa mencatat motor sebagai transportasi kampus paling dominan (50%), sementara 20 mahasiswa menunjukkan bahwa 75% selesai mengerjakan proyek EDA dalam waktu kurang dari 21,5 jam dengan distribusi menjulur ke kanan.
+
+```{r}
+transport <- c("Motor", "Angkot", "Motor", "Ojol", "Motor",
+               "Jalan kaki", "Angkot", "Motor", "Ojol", "Motor")
+f <- table(transport)
+cbind(f = f, relatif = round(prop.table(f), 2))
+
+durasi <- c(3.5, 5.2, 6.8, 8.1, 9.4, 10.0, 11.3, 12.7, 13.5, 14.2,
+            15.8, 16.4, 18.0, 19.6, 21.3, 23.5, 26.1, 30.4, 35.0, 47.2)   # jam
+k <- round(1 + 3.322 * log10(length(durasi)))    # 5 kelas
+w <- ceiling(diff(range(durasi)) / k)            # lebar 9 jam
+batas <- seq(min(durasi), by = w, length.out = k + 1)
+f_dur <- table(cut(durasi, breaks = batas, right = FALSE))
+cbind(f = f_dur, kumulatif = cumsum(f_dur), persen_kum = cumsum(f_dur) / length(durasi) * 100)
+
+hist(durasi, breaks = batas, right = FALSE, col = "steelblue", border = "white",
+     main = "Lama Pengerjaan Proyek EDA (n = 20)", xlab = "Durasi (jam)", ylab = "Jumlah mahasiswa")
+stem(round(durasi))
+```
+
+### (d).catatan
+
+Bar chart memiliki celah antarbatang karena kategorinya terpisah, sedangkan batang histogram saling menempel karena kelasnya bersambung.
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Minggu 5: Ukuran Pemusatan dan Penyebaran
+
+### (a).Definisi konsep utama
+
+Ukuran pemusatan menunjukkan nilai khas data:
+
+- **Mean** (titik keseimbangan, sensitif ekstrem), 
+- **Weighted mean** (berbobot), 
+- **Median** (tengah terurut, tahan outlier), 
+- **Modus** (paling sering muncul).
+
+ukuran penyebaran menunjukkan jauhnya data dari pusat:
+- Range (selisih ekstrem),
+- Varians (Rata-rata kuadrat selisih data terhadap mean.)
+- Standar Deviasi (jarak rata-rata ke mean, sampel dibagi $n-1$), 
+
+- Koefisien variasi digunakan untuk membandingkan variabilitas antarsatuan melalui rasio standar deviasi terhadap mean,
+- nilai ekstrem dapat menggeser mean dan memperbesar ukuran spread secara drastis tanpa mengganggu kestabilan median.
+
+### (b).Rumus berserta keterangan notasi
+
+* **Mean Sampel:** $\bar{x} = \frac{\sum x_i}{n}$
+* **Rata-rata Tertimbang:** $\bar{x}_w = \frac{\sum w_i x_i}{\sum w_i}$
+* **Median:** Posisi data terurut $\frac{n+1}{2}$
+* **Range:** $R = x_{\text{max}} - x_{\text{min}}$
+* **Varians & SD:** $s^2 = \frac{\sum(x_i - \bar{x})^2}{n-1}$ dan $s = \sqrt{s^2}$
+* **Koefisien Variasi:** $CV = \frac{s}{\bar{x}} \times 100\%$
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+* **Nilai Ekstrem (8 Juta):** Menggeser *mean* naik ke 2,4 juta dan melonjakkan *spread* ($CV \approx 96\%$), sementara *median* tetap stabil di 1,65 juta.
+* **IPK:** Diukur menggunakan rumus rata-rata tertimbang ($\bar{x}_w$) berbasis bobot SKS.
+
+```{r}
+uang_saku <- c(1.0, 1.2, 1.5, 1.5, 1.8, 2.0, 2.2, 8.0)   # juta Rp per bulan
+ringkas <- function(v) round(c(mean = mean(v), median = median(v), sd = sd(v),
+                               range = diff(range(v)), CV = sd(v) / mean(v) * 100), 2)
+rbind(dengan_8juta = ringkas(uang_saku), tanpa_8juta = ringkas(uang_saku[-8]))
+
+nilai_mutu <- c(4.0, 3.0, 3.5, 2.0); sks <- c(3, 4, 3, 2)
+weighted.mean(nilai_mutu, sks)                           # IPK semester
+
+laptop <- c("Windows", "Windows", "macOS", "Linux", "Windows")
+names(which.max(table(laptop)))                          # modus sistem operasi
+```
+
+### (d).catatan
+
+`var()` dan `sd()` di R memakai pembagi $n-1$; `range()` mengembalikan minimum dan maksimum, bukan selisih.
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Minggu 6: Ukuran Posisi, Outlier, dan Bentuk Distribusi
+
+### (a).Definisi konsep utama
+
+Ukuran posisi membagi data terurut menjadi bagian sama besar untuk membaca kedudukan relatif nilai.
+
+Ukuran posisi membagi data terurut menjadi Kuartil (4), Desil (10), dan Persentil (100), dengan $Q_2 = \text{Median} = P_{50}$.
+
+$IQR = Q_3 - Q_1$ adalah rentang 50% data tengah yang tahan terhadap nilai ekstrem.
+
+Deteksi outlier menggunakan pagar IQR ($1{,}5 \times IQR$), Boxplot (titik di luar whisker), atau Z-Score ($\vert{}Z\vert{} > 3$).
+
+Bentuk distribusi dibedakan berdasarkan posisi pemusatan: simetris ($\text{Mean} \approx \text{Median}$), right-skewed ($\text{Mean} > \text{Median}$), dan left-skewed ($\text{Mean} < \text{Median}$).
+
+### (b).Rumus berserta keterangan notasi
+
+* **Letak Posisi:** $Q_i = \frac{i(n+1)}{4}$ dan $P_k = \frac{k(n+1)}{100}$.
+* **IQR:** $IQR = Q_3 - Q_1$.
+* **Pagar Outlier:** Batas $Q_1 - 1{,}5 \times IQR$ dan $Q_3 + 1{,}5 \times IQR$ ($3 \times IQR$ untuk ekstrem).
+* **Z-Score:** $z = \frac{x - \bar{x}}{s}$; Modified $M = \frac{0{,}6745(x - \tilde{x})}{MAD}$ (berbasis median $\tilde{x}$).
+* **Kemencengan Pearson:** $Sk = \frac{3(\bar{x} - \tilde{x})}{s}$.
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+Jumlah commit GitHub selama semester dari 12 mahasiswa memuat satu nilai 95. Metode IQR menandainya outlier, tetapi z-score-nya hanya 2,93 karena nilai ekstrem ikut membesarkan SD (efek masking).
+
+```{r}
+commit <- c(42, 45, 47, 48, 50, 51, 53, 54, 56, 58, 60, 95)   # commit per mahasiswa
+quantile(commit)
+quantile(commit, c(0.1, 0.9))                               # desil ke-1 dan ke-9
+
+q1 <- unname(quantile(commit, 0.25)); q3 <- unname(quantile(commit, 0.75))
+c(IQR = IQR(commit), bawah = q1 - 1.5 * IQR(commit), atas = q3 + 1.5 * IQR(commit))
+commit[commit < q1 - 1.5 * IQR(commit) | commit > q3 + 1.5 * IQR(commit)]   # outlier IQR
+
+round(as.numeric(scale(commit))[commit == 95], 2)           # z-score nilai 95
+```
+
+### (d).catatan
+
+* Untuk n = 10, z-score maksimum hanya 2,85,sehingga metode IQR lebih andal (Dietz et al.2019;Tukey,1977).
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Minggu 7: Exploratory Data Analysis
+
+### (a).Definisi konsep utama
+
+**EDA (*Exploratory Data Analysis*)** adalah tahap awal memahami struktur data sebelum pemodelan melalui aspek-aspek kunci:
+
+**Transformasi & Perbandingan:** Standardisasi z-score ($\text{Mean}=0, \text{SD}=1$) menyamakan skala antarvariabel. Perbandingan kelompok dinilai dari *center*, *spread*, dan bentuk distribusi. 
+
+**Prinsip Utama EDA:**
+
+**Pattern:** Tren atau kecenderungan yang berulang.
+**Anomaly:** Kombinasi nilai yang tidak logis meskipun tiap variabelnya wajar.
+**Outlier:** Nilai yang jauh dari mayoritas data.
+**Insight:** Temuan bermakna yang dapat ditindaklanjuti beserta batasannya.
+
+
+### (b).Rumus berserta keterangan notasi
+
+* **Z-Score ($z = \frac{x - \bar{x}}{s}$):** Mengukur posisi data dari rata-rata dalam satuan standar deviasi.
+* **Min-Max Scaling ($x' = \frac{x - x_{\text{min}}}{x_{\text{max}} - x_{\text{min}}}$):** Mengubah rentang data ke skala $[0, 1]$.
+* **Robust Scaling ($x' = \frac{x - \tilde{x}}{IQR}$):** Menyesuaikan skala berbasis median dan IQR agar tahan terhadap *outlier*.
+* **Koefisien Variasi ($CV = \frac{s}{\bar{x}} \times 100\%$):** Membandingkan tingkat keragaman antar-kelompok.
+
+### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+
+Meskipun memiliki rata-rata nilai UTS yang setara, skor 83 terasa istimewa di kelas A yang homogen ($CV = 3\%$) tetapi tampak biasa saja di kelas B yang jauh lebih beragam ($CV = 18\%$).
+
+```{r}
+A <- c(78, 80, 76, 83, 79, 77)   # nilai UTS kelas A
+B <- c(68, 98, 63, 93, 73, 88)   # nilai UTS kelas B
+ringkas <- function(v) round(c(mean = mean(v), median = median(v),
+                               sd = sd(v), CV = sd(v) / mean(v) * 100), 2)
+rbind(A = ringkas(A), B = ringkas(B))
+
+round(rbind(z_A = as.numeric(scale(A)), z_B = as.numeric(scale(B))), 2)
+round(c(di_A = (83 - mean(A)) / sd(A), di_B = (83 - mean(B)) / sd(B)), 2)
+```
+
+### (d).catatan
+
+- EDA menemukan pola dan asosiasi, bukan bukti sebab-akibat; keputusan membuang data harus dijelaskan.
+- Temuan EDA berupa asosiasi,bukan sebab-akibat (Andernson et al.,2021;Tukey,1977).
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Ringkasan Rumus
+
+| Ukuran | Rumus | Keterangan |
+|:---|:---|:---|
+| Mean | $\bar{x} = \dfrac{\sum x_i}{n}$ | Pusat data; peka outlier |
+| Varians | $s^2 = \dfrac{\sum (x_i-\bar{x})^2}{n-1}$ | Rata-rata kuadrat deviasi (sampel) |
+| Standar deviasi | $s = \sqrt{s^2}$ | Sebaran dalam satuan asli |
+| Koefisien variasi | $CV = \dfrac{s}{\bar{x}} \times 100\%$ | Sebaran relatif; khusus skala rasio |
+| IQR | $IQR = Q_3 - Q_1$ | Sebaran 50% data tengah |
+| Batas outlier | $Q_1 - 1{,}5\,IQR$ dan $Q_3 + 1{,}5\,IQR$ | Di luar batas = kandidat outlier |
+| Z-score | $z = \dfrac{x-\bar{x}}{s}$ | Posisi relatif dalam satuan SD |
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Keterkaitan Materi Minggu 1–7 dengan Soal 2
+
+Materi minggu 1–7 membentuk urutan kerja yang dipakai pada Soal 2. Analisis dimulai dengan menentukan populasi, sampel, dan unit observasi (minggu 1), lalu mengklasifikasikan setiap variabel menurut jenis dan skala pengukurannya, karena skala menentukan ringkasan yang sah (minggu 2). Cara data dikumpulkan dan potensi biasnya (minggu 3) membatasi seberapa jauh hasil boleh digeneralisasi. Tabel frekuensi dan grafik (minggu 4) memberi gambaran awal, kemudian ukuran pemusatan dan penyebaran (minggu 5) mengubah kesan visual itu menjadi angka. Kuartil, boxplot, dan deteksi outlier (minggu 6) memeriksa bentuk distribusi serta nilai yang menyimpang. Terakhir, standardisasi dan perbandingan kelompok (minggu 7) membantu merumuskan pola, anomali, dan insight yang menjadi kesimpulan EDA pada Soal 2.
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Referensi
+
+- Anderson, D. R., Sweeney, D. J., Williams, T. A., Camm, J. D., & Cochran, J. J. (2021). *Statistics for Business and Economics*. Cengage Learning.
+- Diez, D. M., Çetinkaya-Rundel, M., & Barr, C. D. (2019). *OpenIntro Statistics* (4th ed.). OpenIntro. https://www.openintro.org/book/os/
+- Tukey, J. W. (1977). Exploratory data analysis. Addison-Wesley.
+- Walpole, R. E., Myers, R. H., Myers, S. L., & Ye, K. (2012). Probability & statistics for engineers & scientists (9th ed.). Pearson.
+
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+# Soal-2
+
+## Data Understanding and Data Quality
+
+```{r}
+#| label: setup-data
+#| include: false
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(knitr)
+library(reactable)
+library(corrplot)
+
+# Satu sumber data untuk seluruh analisis: file Excel di folder yang sama dengan file .qmd
+file_path <- "Dataset_EDA_30_Observasi.xlsx"
+
+if (!file.exists(file_path)) {
+  stop("File 'Dataset_EDA_30_Observasi.xlsx' tidak ditemukan. Letakkan file Excel di folder yang sama dengan file .qmd ini.")
+}
+
+df <- read_excel(file_path, sheet = "Dataset") %>%
+  mutate(Tanggal = as.Date(Tanggal))
+
+num_cols <- c("Jumlah_Transaksi", "Waktu_Proses_Menit", "Nilai_Transaksi_Juta_Rp")
+```
+
+### Import dataset dan tampilkan 10 baris pertama
+
+```{r}
+#| label: tabel-observasi
+df %>%
+  head(10) %>%
+  reactable(
+    searchable = TRUE,
+    striped = TRUE,
+    highlight = TRUE,
+    defaultColDef = colDef(align = "center")
+  )
+```
+
+### Tampilkan struktur, dimensi, nama kolom, dan tipe data setiap variabel
+
+```{r}
+#| label: tbl-struktur
+#| tbl-cap: "Struktur dan tipe data dataset"
+cat("Dimensi data:", nrow(df), "observasi x", ncol(df), "variabel\n\n")
+
+tibble(
+  Variabel     = names(df),
+  Tipe_Data_R  = sapply(df, function(x) class(x)[1]),
+  Contoh_Nilai = sapply(df, function(x) as.character(x[1]))
+) %>%
+  kable(row.names = FALSE)
+```
+
+### Identifikasi jenis data dan skala pengukuran
+
+```{r}
+#| label: tbl-jenis-data
+#| tbl-cap: "Jenis data dan skala pengukuran setiap variabel"
+tabel_jenis_data <- data.frame(
+  Nama_Variabel = names(df),
+  Jenis_Data = c(
+    "Kualitatif / Temporal",
+    "Kualitatif",
+    "Kualitatif",
+    "Kuantitatif",
+    "Kuantitatif",
+    "Kuantitatif"
+  ),
+  Sub_Jenis_Data = c(
+    "Temporal",
+    "Kategorikal",
+    "Kategorikal",
+    "Diskrit",
+    "Kontinu",
+    "Kontinu"
+  ),
+  Skala_Pengukuran = c(
+    "Interval / Ordinal (Temporal)",
+    "Nominal",
+    "Nominal / Ordinal",
+    "Rasio",
+    "Rasio",
+    "Rasio"
+  ),
+  Alasan = c(
+    "Menunjukkan waktu pengamatan harian yang berurutan secara kronologis.",
+    "Menunjukkan kelompok kanal transaksi (Online atau Offline) tanpa tingkatan.",
+    "Menunjukkan kategori jenis layanan (Reguler, Express, Premium) yang dapat merepresentasikan tingkat prioritas.",
+    "Berupa angka bilangan bulat (hasil pencacahan) dengan titik nol mutlak.",
+    "Berupa angka desimal (durasi dalam menit) dengan titik nol mutlak.",
+    "Berupa angka desimal (nilai dalam juta rupiah) dengan titik nol mutlak."
+  )
+)
+
+kable(tabel_jenis_data, row.names = FALSE)
+```
+
+### Periksa missing value dan data duplikat
+
+```{r}
+#| label: tbl-missing
+#| tbl-cap: "Jumlah missing value per variabel"
+tibble(
+  Variabel = names(df),
+  Jumlah_Missing = colSums(is.na(df))
+) %>%
+  kable(row.names = FALSE)
+```
+
+```{r}
+#| label: tbl-duplikat
+#| tbl-cap: "Pemeriksaan data duplikat"
+n_dup_baris <- sum(duplicated(df))
+n_dup_tanggal <- sum(duplicated(df$Tanggal))
+
+tibble(
+  Total_Observasi = nrow(df),
+  Duplikat_Baris = n_dup_baris,
+  Duplikat_Tanggal = n_dup_tanggal,
+  Status = ifelse(n_dup_baris == 0, "Bersih dari duplikasi", "Ada duplikasi")
+) %>%
+  kable(row.names = FALSE)
+```
+
+**Interpretasi:** Tidak ada missing value pada keenam variabel, dan tidak ada baris maupun tanggal yang terduplikasi. Rentang waktu 1–30 Januari 2026 berurutan tanpa celah, sehingga dataset **siap dianalisis**. Meskipun demikian, beberapa nilai ekstrem tetap perlu diperiksa pada tahap outlier (bagian akhir laporan), karena data yang lengkap belum tentu data yang benar.
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Univariate Analysis dan Statistika Deskriptif
+
+Tabel frekuensi merangkum seberapa sering setiap kategori muncul. Frekuensi **absolut** adalah jumlah kemunculan, frekuensi **relatif** adalah perbandingan terhadap total, dan frekuensi **kumulatif** adalah jumlah bertahap dari kategori pertama.
+
+### Tabel frekuensi
+
+```{r}
+#| label: tbl-kanal
+#| tbl-cap: "Tabel frekuensi variabel Kanal"
+freq_tabel <- function(x, nama_kolom) {
+  f <- table(x)
+  r <- as.vector(prop.table(f))
+  data.frame(
+    Kategori   = names(f),
+    Absolut    = as.vector(f),
+    Relatif    = round(r, 4),
+    Persentase = paste0(round(r * 100, 2), "%"),
+    Kumulatif  = cumsum(as.vector(f))
+  ) %>%
+    setNames(c(nama_kolom, "Absolut", "Relatif", "Persentase", "Kumulatif"))
+}
+
+freq_tabel(df$Kanal, "Kanal") %>%
+  kable(row.names = FALSE)
+```
+
+```{r}
+#| label: tbl-layanan
+#| tbl-cap: "Tabel frekuensi variabel Jenis Layanan"
+freq_tabel(df$Jenis_Layanan, "Jenis Layanan") %>%
+  kable(row.names = FALSE)
+```
+
+**Cara membaca:** Kanal Online dan Offline masing-masing **15 transaksi (50%)**. Ketiga jenis layanan masing-masing **10 transaksi (33,33%)**. Kedua variabel kategorik ini seimbang sempurna.
+
+### Tabel statistika deskriptif
+
+```{r}
+#| label: tbl-statistik
+#| tbl-cap: "Statistika deskriptif variabel numerik"
+get_mode <- function(x) {
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+
+d_num <- df[num_cols]
+
+tabel_stats <- data.frame(
+  Variabel  = num_cols,
+  Mean      = sapply(d_num, mean),
+  Median    = sapply(d_num, median),
+  Modus     = sapply(d_num, get_mode),
+  Minimum   = sapply(d_num, min),
+  Maksimum  = sapply(d_num, max),
+  Range     = sapply(d_num, function(x) max(x) - min(x)),
+  Varians   = sapply(d_num, var),
+  Std_Dev   = sapply(d_num, sd),
+  CV_Persen = sapply(d_num, sd) / sapply(d_num, mean) * 100,
+  row.names = NULL
+)
+
+tabel_stats[-1] <- round(tabel_stats[-1], 2)
+
+kable(
+  tabel_stats,
+  row.names = FALSE,
+  col.names = c("Variabel", "Mean", "Median", "Modus", "Minimum", "Maksimum",
+                "Range", "Varians", "Std. Dev", "CV (%)")
+)
+```
+
+**Catatan:** Modus pada variabel numerik tidak tunggal (beberapa nilai muncul dua kali). R hanya menampilkan nilai pertama, jadi modus pada tabel ini sebaiknya dibaca sebagai "salah satu nilai yang paling sering muncul".
+
+### Bar chart: frekuensi kanal
+
+```{r}
+#| label: fig-bar-kanal
+#| fig-cap: "Frekuensi transaksi menurut kanal"
+ggplot(df, aes(x = Kanal, fill = Kanal)) +
+  geom_bar(width = 0.6, show.legend = FALSE) +
+  geom_text(stat = "count", aes(label = after_stat(count)),
+            vjust = -0.5, fontface = "bold", size = 5) +
+  scale_fill_manual(values = c(Online = "#2B4C7E", Offline = "#e3f988")) +
+  scale_y_continuous(limits = c(0, 18), expand = c(0, 0)) +
+  labs(
+    title = "Frekuensi Transaksi Berdasarkan Kanal",
+    subtitle = "Total 30 observasi, 1–30 Januari 2026",
+    x = "Kanal",
+    y = "Frekuensi (jumlah hari)"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+**Yang terlihat:** Batang Online dan Offline sama tinggi (masing-masing 15 hari).
+- **Artinya:** Kedua kanal aktif dengan porsi yang sama selama satu bulan, sehingga perbandingan kinerja antarkanal tidak terganggu oleh perbedaan jumlah hari pengamatan.
+- **Implikasi:** Perbedaan kinerja yang muncul di bagian berikutnya benar-benar berasal dari karakter kanal, bukan dari seberapa sering kanal itu dipakai.
+
+### Pie chart: proporsi jenis layanan
+
+```{r}
+#| label: fig-pie-layanan
+#| fig-cap: "Proporsi jenis layanan"
+data_pie <- df %>%
+  count(Jenis_Layanan) %>%
+  mutate(
+    persen      = round(n / sum(n) * 100, 2),
+    label       = paste0(Jenis_Layanan, "\n", persen, "%"),
+    warna_teks  = ifelse(Jenis_Layanan == "Premium", "white", "black")
+  )
+
+ggplot(data_pie, aes(x = "", y = n, fill = Jenis_Layanan)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar("y", start = 0) +
+  geom_text(aes(label = label, color = warna_teks),
+            position = position_stack(vjust = 0.5),
+            size = 4, fontface = "bold", show.legend = FALSE) +
+  scale_color_identity() +
+  scale_fill_manual(values = c(Express = "#ffebcd", Premium = "#2B4C7E", Reguler = "#e3f988")) +
+  labs(
+    title = "Proporsi Jenis Layanan",
+    subtitle = "Setiap layanan memiliki 10 dari 30 transaksi",
+    fill = "Jenis Layanan"
+  ) +
+  theme_void(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5),
+        plot.subtitle = element_text(hjust = 0.5))
+```
+
+**Yang terlihat:** Ketiga irisan berukuran sama, masing-masing sekitar sepertiga lingkaran (33,33%).
+- **Artinya:** Tidak ada satu layanan yang mendominasi volume. Komposisi layanan sangat merata.
+- **Catatan:** Pie chart paling tepat untuk 2–5 kategori dan proporsi keseluruhan. Dengan irisan yang sama besar, bar chart juga sama informatifnya, tetapi pie chart tetap jelas untuk menyampaikan "seimbang".
+
+### Histogram: distribusi variabel numerik
+
+Jumlah kelas dihitung dengan aturan Sturges: k = 1 + 3,322 × log10(30) ≈ 5,9, dibulatkan menjadi **6 kelas**.
+
+```{r}
+#| label: fig-histogram
+#| fig-cap: "Distribusi variabel numerik (bins = 6, aturan Sturges)"
+old_par <- par(mfrow = c(1, 3), oma = c(0, 0, 2, 0))
+
+hist(df$Jumlah_Transaksi, breaks = 6, col = "#2B4C7E", border = "white",
+     main = "Jumlah Transaksi", xlab = "Jumlah Transaksi", ylab = "Frekuensi")
+
+hist(df$Waktu_Proses_Menit, breaks = 6, col = "#e3f988", border = "#2B4C7E",
+     main = "Waktu Proses", xlab = "Waktu Proses (menit)", ylab = "Frekuensi")
+
+hist(df$Nilai_Transaksi_Juta_Rp, breaks = 6, col = "#ffebcd", border = "#2B4C7E",
+     main = "Nilai Transaksi", xlab = "Nilai Transaksi (juta Rp)", ylab = "Frekuensi")
+
+mtext("Distribusi Frekuensi Variabel Numerik", outer = TRUE, cex = 1.1, font = 2)
+par(old_par)
+```
+
+**Yang terlihat, variabel demi variabel:**
+
+- **Jumlah transaksi:** Sebagian besar hari berada di rentang **50–100 transaksi**. Ada dua hari di luar pola, yaitu 12 (sangat rendah) dan 145 (sangat tinggi). Histogram cenderung condong ke kanan, karena rata-rata (73,83) lebih tinggi daripada median (72,00).
+- **Waktu proses:** Mayoritas hari berada di rentang **20–40 menit**, dengan rata-rata 32,66 dan median 30,10 menit. Ada dua nilai ekstrem: 3,5 menit dan 88 menit.
+- **Nilai transaksi:** Sebagian besar hari berada di rentang **2,6–3,5 juta Rupiah**. Sebagian besar hari terpusat di kisaran itu, tetapi dua nilai ekstrem, yaitu 0,12 dan 9,80 juta, berada sangat jauh dari kelompok utama.
+
+**Kesimpulan:** Ketiga variabel memiliki pusat yang jelas, tetapi ekor kanannya lebih panjang. Bar yang terpisah jauh dari kelompok utama adalah sinyal yang perlu ditindaklanjuti, bukan sekadar bagian dari distribusi normal.
+
+### Box plot: sebaran dan outlier variabel numerik
+
+```{r}
+#| label: fig-boxplot-numerik
+#| fig-cap: "Box plot variabel numerik dengan skala terpisah"
+df %>%
+  select(all_of(num_cols)) %>%
+  pivot_longer(everything(), names_to = "Variabel", values_to = "Nilai") %>%
+  ggplot(aes(x = Variabel, y = Nilai, fill = Variabel)) +
+  geom_boxplot(outlier.color = "red", outlier.shape = 16, outlier.size = 2) +
+  facet_wrap(~ Variabel, scales = "free", ncol = 3) +
+  scale_fill_manual(values = c(
+    Jumlah_Transaksi = "#2B4C7E",
+    Nilai_Transaksi_Juta_Rp = "#2a9d8f",
+    Waktu_Proses_Menit = "#e76f51"
+  )) +
+  labs(
+    title = "Box Plot Sebaran dan Outlier Variabel Numerik",
+    subtitle = "Titik merah = nilai di luar pagar IQR (1,5 × IQR)",
+    x = NULL,
+    y = "Nilai"
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    legend.position = "none",
+    axis.text.x = element_blank(),
+    axis.ticks.x = element_blank(),
+    strip.text = element_text(face = "bold", size = 11),
+    plot.title = element_text(face = "bold", size = 13)
+  )
+```
+
+**Yang terlihat:** Kotak (50% data tengah) ketiga variabel relatif rapat, dan garis median berada dekat pusat kotak. Titik merah muncul di **kedua ujung** pada setiap variabel, dan letaknya selalu jauh dari whisker.
+- **Artinya:** Hari-hari normal berjalan stabil dan konsisten. Hari-hari ekstrem bersifat khusus, bukan sekadar variasi kecil.
+- **Implikasi:** Tiap variabel memiliki dua outlier, sehingga total ada enam observasi yang perlu diperiksa pada bagian outlier.
+
+### Pernyataan interpretasi
+
+#### Kanal transaksi mana yang memiliki frekuensi paling tinggi?
+
+Tidak ada yang lebih tinggi. **Online dan Offline sama-sama 15 hari (50%)**. Kanal Online dan Offline dipakai secara seimbang.
+
+#### Jenis layanan apa yang paling banyak digunakan?
+
+Tidak ada yang dominan. **Reguler, Express, dan Premium masing-masing 10 transaksi (33,33%)**. Dari sisi volume, layanan tidak membedakan satu sama lain.
+
+#### Bagaimana bentuk distribusi masing-masing variabel numerik?
+
+Ketiga variabel berbentuk **right-skewed (condong ke kanan)**, karena nilai mean lebih besar daripada median:
+
+| Variabel | Mean | Median | Mean − Median | Bentuk |
+|:---|---:|---:|---:|:---|
+| Jumlah transaksi | 73,83 | 72,00 | +1,83 | Right-skewed (ringan) |
+| Waktu proses (menit) | 32,66 | 30,10 | +2,56 | Right-skewed (paling jelas) |
+| Nilai transaksi (juta Rp) | 3,18 | 3,13 | +0,05 | Hampir simetris, condong sangat ringan |
+
+**Penjelasan:** Selisih mean dan median pada nilai transaksi sangat kecil, sehingga distribusinya paling mendekati simetris. Pada waktu proses, selisihnya paling besar karena nilai 88 menit menarik mean ke atas.
+
+#### Variabel numerik mana yang paling bervariasi berdasarkan koefisien variasi? Mengapa CV lebih tepat daripada standar deviasi?
+
+| Variabel | Std. Dev | Mean | CV |
+|:---|---:|---:|---:|
+| **Nilai transaksi (juta Rp)** | 1,45 | 3,18 | **45,46%** |
+| Waktu proses (menit) | 13,47 | 32,66 | 41,23% |
+| Jumlah transaksi | 24,48 | 73,83 | 33,16% |
+
+**Jawaban:** **Nilai transaksi** paling bervariasi secara relatif.
+
+**Mengapa CV, bukan standar deviasi:** Ketiga variabel memakai satuan berbeda (transaksi, menit, juta Rupiah) dan rata-ratanya berada pada skala yang berbeda. Standar deviasi jumlah transaksi (24,48) tampak paling besar, padahal itu hanya karena angkanya lebih besar. CV menormalkan sebaran terhadap rata-rata sehingga persentasenya dapat dibandingkan secara adil.
+
+#### Apakah terdapat nilai ekstrem pada histogram atau box plot?
+
+Ya. Keenam nilai berikut berada di luar pagar IQR (dijelaskan lengkap pada bagian outlier):
+
+- **Jumlah transaksi:** 8 Januari (**145**, batas atas 130,88) dan 23 Januari (**12**, batas bawah 13,88).
+- **Waktu proses:** 12 Januari (**88,0 menit**, batas atas 52,24) dan 26 Januari (**3,5 menit**, batas bawah 11,34).
+- **Nilai transaksi:** 17 Januari (**9,80 juta Rp**, batas atas 4,77) dan 28 Januari (**0,12 juta Rp**, batas bawah 1,29).
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Bivariate Analysis
+
+### Ringkasan per kelompok Kanal
+
+```{r}
+#| label: tbl-ringkasan-kanal
+#| tbl-cap: "Ringkasan statistik per kanal transaksi"
+tabel_ringkasan <- df %>%
+  group_by(Kanal) %>%
+  summarise(
+    Mean_Jml   = mean(Jumlah_Transaksi),
+    Median_Jml = median(Jumlah_Transaksi),
+    SD_Jml     = sd(Jumlah_Transaksi),
+    Mean_Waktu   = mean(Waktu_Proses_Menit),
+    Median_Waktu = median(Waktu_Proses_Menit),
+    SD_Waktu     = sd(Waktu_Proses_Menit),
+    Mean_Nilai   = mean(Nilai_Transaksi_Juta_Rp),
+    Median_Nilai = median(Nilai_Transaksi_Juta_Rp),
+    SD_Nilai     = sd(Nilai_Transaksi_Juta_Rp),
+    .groups = "drop"
+  ) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2)))
+
+kable(
+  tabel_ringkasan,
+  col.names = c("Kanal", "Mean Jml", "Med Jml", "SD Jml",
+                "Mean Waktu", "Med Waktu", "SD Waktu",
+                "Mean Nilai", "Med Nilai", "SD Nilai")
+)
+```
+
+### Bar chart: rata-rata jumlah transaksi per kanal
+
+```{r}
+#| label: fig-bar-jml-kanal
+#| fig-cap: "Rata-rata jumlah transaksi per kanal"
+df %>%
+  group_by(Kanal) %>%
+  summarise(Rata_Rata = mean(Jumlah_Transaksi), .groups = "drop") %>%
+  ggplot(aes(x = Kanal, y = Rata_Rata, fill = Kanal)) +
+  geom_col(width = 0.5, color = "black") +
+  geom_text(aes(label = round(Rata_Rata, 2)), vjust = -0.5, fontface = "bold", size = 4) +
+  scale_fill_manual(values = c(Online = "#2B4C7E", Offline = "#ffebcd")) +
+  scale_y_continuous(limits = c(0, 85), expand = c(0, 0)) +
+  labs(
+    title = "Rata-rata Jumlah Transaksi Berdasarkan Kanal",
+    x = "Kanal Transaksi",
+    y = "Rata-rata Jumlah Transaksi"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none")
+```
+
+**Yang terlihat:** Rata-rata Offline (74,80) sedikit lebih tinggi daripada Online (72,87), selisihnya hanya sekitar 2 transaksi.
+- **Artinya:** Secara rata-rata, kedua kanal hampir sama. Bar chart ini menyembunyikan perbedaan yang lebih penting, yaitu sebaran data.
+- **Catatan penting:** Dua nilai ekstrem jumlah transaksi (145 dan 12) keduanya berasal dari kanal **Online**. Angka rata-rata Online menjadi kurang representatif, sehingga perbandingan median (Online 71 vs Offline 74) lebih jujur untuk dibaca.
+
+### Box plot: waktu proses menurut kanal
+
+```{r}
+#| label: fig-boxplot-waktu-kanal
+#| fig-cap: "Waktu proses menurut kanal transaksi"
+ggplot(df, aes(x = Kanal, y = Waktu_Proses_Menit, fill = Kanal)) +
+  geom_boxplot(color = "black", alpha = 0.85, outlier.color = "red", outlier.shape = 16) +
+  scale_fill_manual(values = c(Online = "#2B4C7E", Offline = "#ffebcd")) +
+  labs(
+    title = "Perbandingan Waktu Proses Berdasarkan Kanal Transaksi",
+    subtitle = "Titik merah = outlier",
+    x = "Kanal Transaksi",
+    y = "Waktu Proses (menit)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 12),
+    legend.position = "none"
+  )
+```
+
+**Yang terlihat:**
+- **Offline** memiliki kotak yang lebih lebar (IQR 14,25 menit) dan satu titik merah di atas, yaitu 88 menit.
+- **Online** memiliki kotak yang lebih sempit (IQR 8,75 menit) dan satu titik merah di bawah, yaitu 3,5 menit.
+- Median Online (31,8 menit) justru sedikit **lebih tinggi** daripada Offline (29,7 menit).
+
+**Artinya:** Offline lebih sering mengalami waktu proses yang sangat berbeda (ada hari dengan hambatan besar), sedangkan Online lebih konsisten di tengah. Ini sejalan dengan rata-rata Offline yang lebih tinggi (34,72 vs 30,59 menit), yang terangkat oleh satu nilai ekstrem 88 menit.
+
+### Box plot: nilai transaksi menurut jenis layanan
+
+```{r}
+#| label: fig-boxplot-nilai-layanan
+#| fig-cap: "Nilai transaksi menurut jenis layanan"
+ggplot(df, aes(x = Jenis_Layanan, y = Nilai_Transaksi_Juta_Rp, fill = Jenis_Layanan)) +
+  geom_boxplot(color = "black", alpha = 0.85, outlier.color = "red", outlier.shape = 16) +
+  scale_fill_manual(values = c(Express = "#ffebcd", Premium = "#2B4C7E", Reguler = "#e3f988")) +
+  labs(
+    title = "Perbandingan Nilai Transaksi Berdasarkan Jenis Layanan",
+    subtitle = "Titik merah = outlier",
+    x = "Jenis Layanan",
+    y = "Nilai Transaksi (juta Rp)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 13),
+    plot.subtitle = element_text(size = 10, color = "gray30"),
+    legend.position = "none"
+  )
+```
+
+**Yang terlihat:**
+- **Express** dan **Reguler** memiliki kotak yang rapat dan median hampir sama (3,06 dan 2,93 juta).
+- **Premium** memiliki median tertinggi (3,30 juta) dan kotak yang jauh lebih lebar, dengan dua titik merah di kedua ujung: 9,80 juta (tertinggi) dan 0,12 juta (terendah).
+
+**Artinya:** Layanan Premium menghasilkan nilai transaksi tertinggi, tetapi juga paling bervariasi (CV 67,5%). Kedua outlier nilai itu **keduanya tercatat di Premium pada kanal Offline**, sehingga perlu diperiksa apakah ini transaksi korporasi yang valid atau kesalahan pencatatan.
+
+### Scatter plot: jumlah transaksi vs nilai transaksi
+
+```{r}
+#| label: fig-scatter-jml-nilai
+#| fig-cap: "Hubungan jumlah dan nilai transaksi dengan garis tren linier"
+r_pearson <- round(cor(df$Jumlah_Transaksi, df$Nilai_Transaksi_Juta_Rp), 2)
+r_spearman <- round(cor(df$Jumlah_Transaksi, df$Nilai_Transaksi_Juta_Rp, method = "spearman"), 2)
+
+ggplot(df, aes(x = Jumlah_Transaksi, y = Nilai_Transaksi_Juta_Rp)) +
+  geom_point(color = "#2B4C7E", alpha = 0.8, size = 3) +
+  geom_smooth(method = "lm", color = "#d62728", se = TRUE) +
+  labs(
+    title = "Hubungan Jumlah Transaksi dan Nilai Transaksi",
+    subtitle = paste0("Pearson r = ", r_pearson, " | Spearman ρ = ", r_spearman),
+    x = "Jumlah Transaksi",
+    y = "Nilai Transaksi (juta Rp)",
+    caption = "Sumber: Dataset_EDA_30_Observasi.xlsx"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", size = 14),
+        axis.title = element_text(face = "bold"))
+```
+
+**Yang terlihat:** Titik-titik cenderung naik dari kiri bawah ke kanan atas, tetapi garis tren hampir datar dan titiknya menyebar lebar. Koefisien Pearson hanya **0,11** (lemah), sedangkan Spearman **0,60** (sedang sampai kuat).
+
+**Artinya:** Hubungannya searah, tetapi tidak linear. Dua nilai ekstrem nilai transaksi (9,80 dan 0,12 juta) menarik garis regresi dan melemahkan Pearson. Setelah dua outlier itu dikeluarkan, korelasi Pearson naik menjadi sekitar **0,53**.
+
+**Implikasi:** Menambah jumlah transaksi **tidak otomatis** menambah nilai transaksi secara proporsional. Ukuran setiap transaksi (nilai per transaksi) sangat menentukan hasil.
+
+### Scatter plot: jumlah transaksi vs waktu proses
+
+```{r}
+#| label: fig-scatter-jml-waktu
+#| fig-cap: "Hubungan jumlah transaksi dan waktu proses dengan garis tren linier"
+r_pearson2 <- round(cor(df$Jumlah_Transaksi, df$Waktu_Proses_Menit), 2)
+r_spearman2 <- round(cor(df$Jumlah_Transaksi, df$Waktu_Proses_Menit, method = "spearman"), 2)
+
+ggplot(df, aes(x = Jumlah_Transaksi, y = Waktu_Proses_Menit)) +
+  geom_point(color = "#2b5c8f", alpha = 0.8, size = 3) +
+  geom_smooth(method = "lm", color = "#e06d53", se = TRUE, linewidth = 1) +
+  labs(
+    title = "Hubungan Jumlah Transaksi dengan Waktu Proses",
+    subtitle = paste0("Pearson r = ", r_pearson2, " | Spearman ρ = ", r_spearman2),
+    x = "Jumlah Transaksi",
+    y = "Waktu Proses (menit)",
+    caption = "Sumber: Dataset_EDA_30_Observasi.xlsx"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", size = 14, hjust = 0),
+        plot.subtitle = element_text(color = "gray40", hjust = 0),
+        axis.title = element_text(face = "bold"))
+```
+
+**Yang terlihat:** Titik-titik bergerak turun dari kiri atas ke kanan bawah. Artinya, semakin banyak transaksi dalam sehari, waktu proses cenderung semakin singkat. Pearson **−0,36** (sedang) dan Spearman **−0,73** (kuat).
+
+**Artinya:** Pola negatif ini cukup kuat secara peringkat. Dua titik di luar pola adalah 12 Januari (67 transaksi, 88 menit) dan 26 Januari (100 transaksi, 3,5 menit). Keduanya menarik angka Pearson turun.
+
+**Catatan:** Ini pola asosiasi, bukan bukti sebab-akibat. Hari dengan volume tinggi bisa saja diproses dengan staf atau pola kerja yang berbeda.
+
+### Pernyataan interpretasi
+
+#### Apakah rata-rata jumlah transaksi pada kanal Online lebih tinggi daripada Offline?
+
+**Tidak.** Rata-rata Online (72,87) sedikit lebih rendah dari Offline (74,80). Perbandingan lengkapnya:
+
+| Ukuran | Online | Offline |
+|:---|---:|---:|
+| Mean (pusat) | 72,87 | **74,80** |
+| Median (pusat) | 71,00 | **74,00** |
+| Standar deviasi (sebaran) | **29,26** | 19,58 |
+| IQR (sebaran tengah) | 25,00 | **28,50** |
+| CV (sebaran relatif) | **40,16%** | 26,17% |
+
+**Kesimpulan:** Dari sisi pusat, Offline sedikit lebih tinggi. Dari sisi sebaran, **Online jauh lebih bervariasi** (SD dan CV lebih besar), terutama karena dua nilai ekstrem (145 dan 12). IQR Offline justru sedikit lebih lebar, karena 50% data tengahnya lebih menyebar.
+
+#### Apakah distribusi waktu proses berbeda antara kanal Online dan Offline?
+
+**Ya, berbeda.**
+
+| Ukuran | Online | Offline |
+|:---|---:|---:|
+| Mean (menit) | **30,59** | 34,72 |
+| Median (menit) | 31,80 | **29,70** |
+| Standar deviasi (menit) | **9,40** | 16,68 |
+| IQR (menit) | **8,75** | 14,25 |
+| CV | **30,71%** | 48,04% |
+
+**Kesimpulan:** Online lebih **cepat rata-rata dan jauh lebih stabil**. Offline memiliki median yang sedikit lebih rendah, tetapi sebarannya jauh lebih lebar, dan rata-ratanya terangkat oleh satu hari 88 menit. Dengan kata lain, Offline tidak selalu lebih lambat, tetapi **lebih tidak dapat diprediksi**.
+
+#### Jenis layanan mana yang memiliki nilai transaksi relatif lebih tinggi?
+
+**Premium.**
+
+- **Rata-rata:** Premium Rp3,60 juta, Express Rp3,02 juta, Reguler Rp2,92 juta.
+- **Median:** Premium Rp3,30 juta, Express Rp3,06 juta, Reguler Rp2,93 juta.
+- **Variasi:** Premium memiliki CV tertinggi (67,5%), yang berarti nilai transaksinya sangat beragam.
+
+**Catatan:** Rata-rata Premium terangkat oleh outlier 9,80 juta. Namun median Premium tetap tertinggi, sehingga kesimpulan "Premium bernilai lebih tinggi" tidak hanya bergantung pada satu nilai ekstrem.
+
+#### Apakah hubungan jumlah transaksi dan nilai transaksi cenderung positif atau negatif?
+
+**Cenderung positif, tetapi lemah.**
+
+| Ukuran | Nilai | Interpretasi |
+|:---|---:|:---|
+| Pearson (linear) | 0,11 | Lemah, dipengaruhi outlier |
+| Spearman (peringkat) | 0,60 | Sedang sampai kuat |
+| Pearson setelah outlier nilai dikeluarkan (n = 28) | 0,53 | Sedang |
+
+**Kesimpulan:** Arahnya positif, tetapi besarnya hubungan sangat bergantung pada beberapa titik ekstrem. Pearson yang kecil bukan berarti tidak ada hubungan sama sekali.
+
+#### Apakah jumlah transaksi berkaitan dengan waktu proses? Jelaskan arah dan kekuatan pola.
+
+**Ya, berkaitan, dengan arah negatif.** Hari dengan transaksi lebih banyak cenderung diproses lebih cepat.
+
+| Ukuran | Nilai | Kekuatan |
+|:---|---:|:---|
+| Spearman (peringkat) | −0,73 | Kuat |
+| Pearson (linear) | −0,36 | Sedang |
+
+**Catatan:** Kekuatannya di tingkat peringkat lebih besar daripada di tingkat linear. Ini menunjukkan polanya cukup konsisten, tetapi tidak sepenuhnya lurus.
+
+#### Apakah terdapat observasi yang menyimpang dari pola hubungan kedua variabel?
+
+Ya. Ada dua observasi yang paling mencolok:
+
+1. **12 Januari:** 67 transaksi, tetapi waktu proses 88 menit. Untuk volume sebesar itu, waktu yang wajar sekitar 30–35 menit. Ini kandidat **bottleneck** operasional.
+2. **26 Januari:** 100 transaksi, tetapi waktu proses hanya 3,5 menit. Untuk volume sebesar itu, durasi ini tidak masuk akal. Perlu dicek apakah ini kesalahan pencatatan (misalnya 23,5 yang terketik menjadi 3,5).
+
+Untuk hubungan jumlah dan nilai, observasi menyimpang adalah **17 Januari** (74 transaksi, nilai 9,80 juta: nilai melonjak tanpa diikuti volume) dan **28 Januari** (96 transaksi, nilai hanya 0,12 juta: volume tinggi tetapi nilai hampir nol).
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Multivariate Analysis
+
+### Scatter plot multivariate
+
+Scatter plot multivariat menampilkan lebih dari dua variabel dalam satu gambar. Dalam grafik ini: posisi horizontal = jumlah transaksi, posisi vertikal = nilai transaksi, warna = kanal, dan ukuran titik = waktu proses.
+
+```{r}
+#| label: fig-scatter-multivariate
+#| fig-cap: "Scatter plot multivariat: jumlah, nilai, kanal, dan waktu proses"
+ggplot(df, aes(x = Jumlah_Transaksi,
+               y = Nilai_Transaksi_Juta_Rp,
+               color = Kanal,
+               size = Waktu_Proses_Menit)) +
+  geom_point(alpha = 0.7) +
+  scale_size_continuous(range = c(2, 9)) +
+  scale_color_manual(values = c(Online = "#2B4C7E", Offline = "#e76f51")) +
+  labs(
+    title = "Scatter Plot Multivariat Transaksi",
+    subtitle = "Jumlah dan nilai transaksi, dengan kanal (warna) dan waktu proses (ukuran)",
+    x = "Jumlah Transaksi",
+    y = "Nilai Transaksi (juta Rp)",
+    color = "Kanal",
+    size = "Waktu Proses (menit)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    legend.position = "right",
+    panel.grid.minor = element_blank()
+  )
+```
+
+**Yang terlihat:**
+- Sebagian besar titik berada di area jumlah 50–100 dan nilai 2,5–3,5 juta, dengan kedua kanal tercampur merata.
+- **Titik paling besar** (waktu proses tertinggi, 88 menit) berada di jumlah transaksi sekitar 67 dan nilai sekitar 2,5 juta, dan berwarna Offline.
+- **Titik paling tinggi** (nilai 9,80 juta) berada di jumlah sekitar 74 dan berwarna Offline.
+- **Titik paling kiri** (12 transaksi) berwarna Online.
+
+**Artinya:** Kanal tidak membentuk kelompok yang terpisah jelas. Kedua kanal berbagi area yang sama. Titik-titik besar (waktu proses lama) dan titik tinggi (nilai besar) justru tersebar, sehingga anomali tidak terkonsentrasi di satu kombinasi saja.
+
+### Box plot multivariate
+
+Box plot multivariat menampilkan distribusi waktu proses untuk kombinasi **jenis layanan × kanal** sekaligus.
+
+```{r}
+#| label: fig-boxplot-multivariate
+#| fig-cap: "Waktu proses menurut jenis layanan dan kanal"
+ggplot(df, aes(x = Jenis_Layanan, y = Waktu_Proses_Menit, fill = Kanal)) +
+  geom_boxplot(position = position_dodge(0.8), alpha = 0.75,
+               outlier.shape = NA) +
+  geom_point(position = position_jitterdodge(jitter.width = 0.15, dodge.width = 0.8),
+             alpha = 0.6, size = 1.8, color = "black") +
+  scale_fill_manual(values = c(Online = "#2B4C7E", Offline = "#ffebcd")) +
+  labs(
+    title = "Waktu Proses Berdasarkan Jenis Layanan dan Kanal",
+    subtitle = "Setiap titik adalah satu hari pengamatan",
+    x = "Jenis Layanan",
+    y = "Waktu Proses (menit)",
+    fill = "Kanal Transaksi"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank(),
+    axis.text.x = element_text(face = "bold")
+  )
+```
+
+**Yang terlihat:**
+- **Offline–Express** memiliki median tertinggi (42,7 menit) dan sebaran terlebar, karena ada titik 88 menit.
+- **Online–Express** memiliki rata-rata tercepat (25,16 menit), tetapi juga memiliki titik terendah seluruh data (3,5 menit).
+- **Online–Reguler** paling stabil dengan kotak terkecil (SD 4,86 menit), tetapi median-nya paling tinggi di kanal Online (36,3 menit).
+- **Premium** di kedua kanal memiliki median yang relatif mirip, sekitar 27–29 menit.
+
+**Artinya:** Efisiensi waktu proses tidak hanya ditentukan oleh kanal atau layanan saja, tetapi oleh **kombinasinya**. Layanan Express paling berbeda antarkanal: paling lambat di Offline, tetapi paling cepat di Online. Ini menjadi bahan evaluasi yang lebih spesifik daripada membandingkan kanal atau layanan secara terpisah.
+
+### Line chart: tren harian
+
+Line chart menampilkan perubahan nilai dari waktu ke waktu. Dua panel di bawah memisahkan jumlah transaksi dan waktu proses karena satuannya berbeda.
+
+```{r}
+#| label: fig-line-tren
+#| fig-cap: "Tren harian jumlah transaksi dan waktu proses, 1–30 Januari 2026"
+df %>%
+  select(Tanggal, Jumlah_Transaksi, Waktu_Proses_Menit) %>%
+  pivot_longer(-Tanggal, names_to = "Metrik", values_to = "Nilai") %>%
+  mutate(Metrik = recode(Metrik,
+                         Jumlah_Transaksi = "Jumlah transaksi per hari",
+                         Waktu_Proses_Menit = "Waktu proses rata-rata (menit)")) %>%
+  ggplot(aes(x = Tanggal, y = Nilai)) +
+  geom_line(color = "#1b4332", linewidth = 0.9) +
+  geom_point(color = "#1b4332", size = 2) +
+  facet_wrap(~ Metrik, ncol = 1, scales = "free_y") +
+  scale_x_date(date_breaks = "5 days", date_labels = "%d %b") +
+  labs(
+    title = "Tren Harian Jumlah Transaksi dan Waktu Proses",
+    x = "Tanggal (Januari 2026)",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title = element_text(face = "bold", size = 14),
+    strip.text = element_text(face = "bold", hjust = 0)
+  )
+```
+
+**Yang terlihat:**
+- **Jumlah transaksi** naik secara bertahap, dari sekitar 42–57 transaksi pada minggu pertama menjadi sekitar 96–102 pada minggu terakhir. Ada dua lonjakan yang menonjol: 145 (8 Januari) dan penurunan tajam ke 12 (23 Januari).
+- **Waktu proses** turun secara konsisten, dari sekitar 41–43 menit pada minggu pertama menjadi sekitar 19–23 menit pada minggu terakhir. Ada dua titik menyimpang: 88 menit (12 Januari) dan 3,5 menit (26 Januari).
+
+**Artinya:** Dalam sebulan, perusahaan melayani **lebih banyak transaksi dengan waktu proses yang lebih singkat**. Ini tanda perbaikan efisiensi. Namun, hari-hari anomali menunjukkan bahwa tren ini belum stabil sepenuhnya.
+
+### Correlation heatmap
+
+```{r}
+#| label: fig-heatmap-korelasi
+#| fig-cap: "Heatmap korelasi Pearson antarvariabel numerik"
+cor_matrix <- cor(df[num_cols], use = "complete.obs")
+colnames(cor_matrix) <- c("Jumlah", "Nilai", "Waktu proses")
+rownames(cor_matrix) <- colnames(cor_matrix)
+
+corrplot(cor_matrix,
+         method = "color",
+         type = "upper",
+         addCoef.col = "black",
+         tl.col = "black",
+         tl.srt = 45,
+         col = COL2("RdYlBu", 10),
+         title = "Korelasi Pearson Antarvariabel Numerik",
+         mar = c(0, 0, 2, 0))
+```
+
+**Yang terlihat:**
+- Jumlah vs nilai: **0,11** (sangat lemah).
+- Jumlah vs waktu proses: **−0,36** (sedang, negatif).
+- Nilai vs waktu proses: **−0,20** (lemah, negatif).
+
+**Artinya:** Hanya pasangan jumlah–waktu proses yang menunjukkan hubungan yang cukup terlihat. Dua pasangan lainnya relatif lemah. Koefisien Pearson sensitif terhadap outlier, sehingga angka ini sebaiknya dibaca bersama scatter plot dan nilai Spearman.
+
+### Pernyataan interpretasi multivariat
+
+#### Apakah pola hubungan jumlah dan nilai transaksi berbeda antara kanal Online dan Offline?
+
+**Ya, berbeda.**
+
+- **Online:** Pearson **0,28**. Hubungan positif lemah. Pada 15 hari Online, peningkatan jumlah transaksi tidak selalu diikuti kenaikan nilai yang sebanding. Contohnya, 8 Januari (145 transaksi) hanya bernilai 3,16 juta.
+- **Offline:** Pearson **0,11** dengan semua data. Setelah dua outlier nilai (9,80 dan 0,12 juta) dikeluarkan, korelasinya naik menjadi **0,91**, yang sangat kuat.
+
+**Artinya:** Di kanal Offline, volume dan nilai bergerak hampir seiring **selama tidak ada transaksi ekstrem**. Di kanal Online, nilai per transaksi lebih bervariasi, sehingga volume tidak menjelaskan nilai dengan baik. Perbedaan ini menunjukkan karakter kedua kanal yang berbeda, bukan sekadar perbedaan tingkat.
+
+#### Bagaimana karakteristik waktu proses untuk setiap kombinasi kanal dan jenis layanan?
+
+```{r}
+#| label: tbl-kombinasi
+#| tbl-cap: "Karakteristik waktu proses per kombinasi kanal dan jenis layanan"
+df %>%
+  group_by(Kanal, Jenis_Layanan) %>%
+  summarise(
+    n      = n(),
+    Mean   = mean(Waktu_Proses_Menit),
+    Median = median(Waktu_Proses_Menit),
+    Min    = min(Waktu_Proses_Menit),
+    Max    = max(Waktu_Proses_Menit),
+    SD     = sd(Waktu_Proses_Menit),
+    .groups = "drop"
+  ) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+  kable(
+    row.names = FALSE,
+    col.names = c("Kanal", "Jenis Layanan", "Jumlah Obs (n)", "Mean (menit)",
+                  "Median (menit)", "Min (menit)", "Max (menit)", "Std. Dev (menit)")
+  )
+```
+
+**Temuan utama:**
+1. **Offline–Express** paling lambat dan paling bervariasi (rata-rata 46,30 menit, SD 24,36), akibat satu hari 88 menit.
+2. **Online–Express** paling cepat secara rata-rata (25,16 menit), tetapi memiliki titik terendah seluruh data (3,5 menit), sehingga sebarannya tetap besar (SD 12,72).
+3. **Online–Reguler** paling stabil (SD 4,86 menit), meskipun rata-ratanya cukup lama (37,06 menit).
+4. **Premium** di kedua kanal relatif mirip, dengan median sekitar 27–29 menit.
+
+**Artinya:** Layanan Express berperilaku berbeda di kedua kanal. Ini tidak terlihat jika kanal atau layanan hanya dibandingkan secara terpisah.
+
+#### Apakah jumlah transaksi menunjukkan tren meningkat atau menurun selama periode pengamatan?
+
+**Meningkat.** Korelasi antara urutan hari dan jumlah transaksi adalah **0,51**.
+
+```{r}
+#| label: tbl-tren-periode
+#| tbl-cap: "Rata-rata jumlah transaksi dan waktu proses per periode 10 hari"
+df %>%
+  mutate(Periode = factor(
+    case_when(
+      row_number() <= 10 ~ "Hari 1–10",
+      row_number() <= 20 ~ "Hari 11–20",
+      TRUE               ~ "Hari 21–30"
+    ),
+    levels = c("Hari 1–10", "Hari 11–20", "Hari 21–30")
+  )) %>%
+  group_by(Periode) %>%
+  summarise(
+    Rata_Jumlah_Transaksi = mean(Jumlah_Transaksi),
+    Rata_Waktu_Proses     = mean(Waktu_Proses_Menit),
+    .groups = "drop"
+  ) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+  kable(row.names = FALSE,
+        col.names = c("Periode", "Rata-rata Jumlah Transaksi", "Rata-rata Waktu Proses (menit)"))
+```
+
+**Pola:** Rata-rata jumlah transaksi naik dari **62,9** (hari 1–10) ke **73,2** (hari 11–20), lalu **85,4** (hari 21–30).
+
+#### Apakah waktu proses menunjukkan tren meningkat atau menurun?
+
+**Menurun**, yaitu semakin cepat. Korelasi antara urutan hari dan waktu proses adalah **−0,61**, dan Spearman **−0,94**, yang menunjukkan penurunan yang sangat konsisten.
+
+**Pola:** Rata-rata waktu proses turun dari **39,3 menit** (hari 1–10), ke **36,3 menit** (hari 11–20), lalu **22,4 menit** (hari 21–30).
+
+#### Variabel numerik mana yang memiliki korelasi paling kuat?
+
+Pasangan dengan korelasi paling kuat adalah **jumlah transaksi dan waktu proses** (Spearman −0,73). Ringkasannya:
+
+| Pasangan | Pearson | Spearman |
+|:---|---:|---:|
+| Jumlah vs Waktu proses | −0,36 | **−0,73** |
+| Jumlah vs Nilai | 0,11 | 0,60 |
+| Nilai vs Waktu proses | −0,20 | −0,71 |
+
+**Arah:** Pasangan jumlah–waktu dan nilai–waktu bersifat negatif, sedangkan jumlah–nilai bersifat positif. Berdasarkan Spearman, pasangan nilai–waktu juga cukup kuat, yaitu −0,71, sehingga tidak kalah dari jumlah–nilai.
+
+#### Apakah korelasi yang ditemukan cukup untuk menyimpulkan hubungan sebab-akibat?
+
+**Tidak.** Ada tiga alasan:
+
+1. **Korelasi bukan sebab-akibat.** Angka korelasi hanya menunjukkan arah dan kekuatan hubungan, bukan bahwa satu variabel menyebabkan yang lain.
+2. **Faktor perancu.** Kapasitas staf, jenis hari (kerja atau libur), atau kondisi sistem bisa memengaruhi kedua variabel sekaligus. Misalnya, hari dengan volume tinggi mungkin diproses oleh tim yang lebih berpengalaman.
+3. **Data kecil.** Hanya 30 hari, sehingga satu dua hari ekstrem sudah bisa menggeser angka korelasi secara besar.
+
+Untuk menguji sebab-akibat diperlukan pendekatan eksperimen terkontrol (misalnya uji A/B) atau analisis kausal yang lebih lanjut. EDA hanya menunjukkan pola yang layak diselidiki.
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Outlier, Anomaly Detection, dan Standardisasi
+
+### Batas outlier dengan metode IQR untuk setiap variabel numerik
+
+```{r}
+#| label: tbl-batas-iqr
+#| tbl-cap: "Batas outlier menggunakan metode IQR"
+long_num <- df %>%
+  select(Tanggal, Kanal, Jenis_Layanan, all_of(num_cols)) %>%
+  pivot_longer(all_of(num_cols), names_to = "Variabel", values_to = "Nilai")
+
+batas_iqr <- long_num %>%
+  group_by(Variabel) %>%
+  summarise(
+    Q1 = unname(quantile(Nilai, 0.25)),
+    Q3 = unname(quantile(Nilai, 0.75)),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    IQR         = Q3 - Q1,
+    Batas_Bawah = Q1 - 1.5 * IQR,
+    Batas_Atas  = Q3 + 1.5 * IQR
+  )
+
+batas_iqr %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2))) %>%
+  kable(row.names = FALSE)
+```
+
+### Tanggal dan nilai observasi di luar batas IQR
+
+```{r}
+#| label: tbl-outlier-iqr
+#| tbl-cap: "Observasi di luar batas IQR"
+outlier_iqr <- long_num %>%
+  left_join(batas_iqr, by = "Variabel") %>%
+  filter(Nilai < Batas_Bawah | Nilai > Batas_Atas) %>%
+  mutate(
+    Observasi_Ke = as.integer(Tanggal - min(df$Tanggal)) + 1,
+    Arah = if_else(Nilai < Batas_Bawah, "Di bawah batas bawah", "Di atas batas atas")
+  ) %>%
+  select(Observasi_Ke, Tanggal, Kanal, Jenis_Layanan, Variabel, Nilai,
+         Batas_Bawah, Batas_Atas, Arah) %>%
+  arrange(Variabel, Tanggal) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2)))
+
+kable(outlier_iqr, row.names = FALSE)
+```
+
+### Standardisasi z-score dan observasi dengan |z| > 2
+
+Standardisasi mengubah setiap nilai menjadi jarak dari rata-rata dalam satuan standar deviasi: z = (x − rata-rata) / SD. Dengan cara ini, ketiga variabel dapat dibandingkan walaupun satuannya berbeda.
+
+```{r}
+#| label: tbl-zscore-semua
+#| tbl-cap: "Nilai z-score untuk setiap observasi"
+zlong <- long_num %>%
+  group_by(Variabel) %>%
+  mutate(Z = as.numeric(scale(Nilai))) %>%
+  ungroup()
+
+zlong %>%
+  select(Tanggal, Variabel, Z) %>%
+  pivot_wider(names_from = Variabel, values_from = Z) %>%
+  mutate(across(where(is.numeric), ~ round(.x, 2)))
+```
+
+```{r}
+#| label: tbl-zscore-flag
+#| tbl-cap: "Observasi dengan |z| > 2 (perlu diperhatikan)"
+zlong %>%
+  filter(abs(Z) > 2) %>%
+  mutate(
+    Status = if_else(abs(Z) > 3,
+                     "Outlier ekstrem (|z| > 3)",
+                     "Perlu diperhatikan (|z| > 2)"),
+    Z = round(Z, 2)
+  ) %>%
+  select(Tanggal, Kanal, Jenis_Layanan, Variabel, Nilai, Z, Status) %>%
+  arrange(desc(abs(Z))) %>%
+  kable(row.names = FALSE)
+```
+
+### Outlier ekstrem berdasarkan z-score (|z| > 3)
+
+```{r}
+#| label: tbl-zscore-ekstrem
+#| tbl-cap: "Outlier ekstrem berdasarkan |z| > 3"
+zlong %>%
+  filter(abs(Z) > 3) %>%
+  mutate(Z = round(Z, 2)) %>%
+  select(Tanggal, Kanal, Jenis_Layanan, Variabel, Nilai, Z) %>%
+  kable(row.names = FALSE)
+```
+
+### Perbandingan jumlah outlier: IQR dan z-score
+
+```{r}
+#| label: tbl-komparasi
+#| tbl-cap: "Jumlah outlier per variabel: metode IQR dibandingkan z-score"
+zlong %>%
+  left_join(batas_iqr, by = "Variabel") %>%
+  group_by(Variabel) %>%
+  summarise(
+    Outlier_IQR       = sum(Nilai < Batas_Bawah | Nilai > Batas_Atas),
+    Outlier_Z_lebih_2 = sum(abs(Z) > 2),
+    Outlier_Z_lebih_3 = sum(abs(Z) > 3),
+    .groups = "drop"
+  ) %>%
+  kable(row.names = FALSE)
+```
+
+**Interpretasi perbandingan:**
+- **Dengan batas |z| > 2**, kedua metode sama-sama menemukan **2 outlier per variabel** (total 6). Hasilnya identik, dan observasinya pun sama.
+- **Dengan batas |z| > 3**, z-score hanya menemukan **2 outlier** (88 menit dan 9,80 juta), karena dengan 30 observasi, nilai |z| jarang melampaui 3.
+- **Penyebab perbedaan:** IQR berbasis kuartil (median dan persentil) sehingga tidak terpengaruh nilai ekstrem. Z-score berbasis rata-rata dan SD, yang keduanya ikut bergeser oleh nilai ekstrem. Akibatnya, nilai ekstrem bisa "menyembunyikan" dirinya sendiri dengan membesarkan SD (efek masking).
+
+### Box plot untuk mendukung identifikasi outlier
+
+```{r}
+#| label: fig-boxplot-outlier
+#| fig-cap: "Box plot variabel numerik dengan metode IQR"
+old_par <- par(mfrow = c(1, 3), mar = c(4, 4, 3, 2), oma = c(0, 0, 2, 0))
+
+boxplot(df$Jumlah_Transaksi, col = "#2b5c8f", border = "black",
+        main = "Jumlah Transaksi", ylab = "Jumlah",
+        outcol = "red", outpch = 16, outcex = 1.2)
+
+boxplot(df$Waktu_Proses_Menit, col = "#e76f51", border = "black",
+        main = "Waktu Proses", ylab = "Menit",
+        outcol = "red", outpch = 16, outcex = 1.2)
+
+boxplot(df$Nilai_Transaksi_Juta_Rp, col = "#2a9d8f", border = "black",
+        main = "Nilai Transaksi", ylab = "Juta Rp",
+        outcol = "red", outpch = 16, outcex = 1.2)
+
+mtext("Box Plot Distribusi Variabel Numerik dan Deteksi Outlier (IQR)",
+      outer = TRUE, cex = 1.1, font = 2)
+par(old_par)
+```
+
+**Yang terlihat:** Dua titik merah pada setiap variabel, satu di atas dan satu di bawah kotak. Ini konsisten dengan tabel IQR.
+- **Artinya:** Outlier pada data ini bersifat **dua arah**. Ada hari yang sangat tinggi dan ada hari yang sangat rendah, pada setiap variabel.
+
+### Apakah nilai ekstrem merupakan anomali operasional?
+
+```{r}
+#| label: tbl-anomali-operasional
+#| tbl-cap: "Tinjauan kemungkinan penyebab setiap nilai ekstrem"
+outlier_iqr %>%
+  mutate(
+    Kemungkinan_Penyebab = case_when(
+      Variabel == "Jumlah_Transaksi" & Nilai > Batas_Atas ~
+        "Lonjakan permintaan (promo, event, atau akhir pekan)",
+      Variabel == "Jumlah_Transaksi" & Nilai < Batas_Bawah ~
+        "Penurunan drastis (gangguan layanan atau kesalahan pencatatan)",
+      Variabel == "Waktu_Proses_Menit" & Nilai > Batas_Atas ~
+        "Hambatan proses (bottleneck, antrean, atau gangguan sistem)",
+      Variabel == "Waktu_Proses_Menit" & Nilai < Batas_Bawah ~
+        "Terlalu cepat untuk volume tinggi (perlu cek pencatatan)",
+      Variabel == "Nilai_Transaksi_Juta_Rp" & Nilai > Batas_Atas ~
+        "Transaksi bernilai besar (kemungkinan korporasi atau segmen premium)",
+      Variabel == "Nilai_Transaksi_Juta_Rp" & Nilai < Batas_Bawah ~
+        "Nilai sangat kecil (perlu cek pencatatan atau satuan)",
+      TRUE ~ "Lainnya"
+    )
+  ) %>%
+  select(Observasi_Ke, Tanggal, Variabel, Nilai, Kemungkinan_Penyebab) %>%
+  kable(row.names = FALSE)
+```
+
+### Pertanyaan interpretasi
+
+#### Berapa jumlah outlier yang ditemukan pada setiap variabel numerik? Apakah IQR dan z-score memberikan hasil yang sama?
+
+Setiap variabel memiliki **2 outlier** menurut IQR, sehingga totalnya **6**.
+
+- **Dengan z-score |z| > 2:** hasilnya sama (2 per variabel).
+- **Dengan z-score |z| > 3:** hanya 2 outlier (88 menit dan 9,80 juta).
+
+**Penyebab perbedaan:** Pada sampel kecil, nilai ekstrem menggeser rata-rata dan memperbesar SD, sehingga z-score cenderung lebih kecil untuk nilai ekstrem itu sendiri. IQR tidak terpengaruh hal ini karena hanya memakai kuartil.
+
+#### Pada tanggal atau observasi ke berapa outlier ditemukan?
+
+| Variabel | Observasi ke-(tanggal) | Nilai | Arah |
+|:---|:---|---:|:---|
+| Jumlah transaksi | ke-8 (8 Jan) | 145 | Atas |
+| Jumlah transaksi | ke-23 (23 Jan) | 12 | Bawah |
+| Waktu proses | ke-12 (12 Jan) | 88,0 menit | Atas |
+| Waktu proses | ke-26 (26 Jan) | 3,5 menit | Bawah |
+| Nilai transaksi | ke-17 (17 Jan) | 9,80 juta | Atas |
+| Nilai transaksi | ke-28 (28 Jan) | 0,12 juta | Bawah |
+
+#### Mengapa standardisasi membantu membandingkan variabel yang memiliki satuan berbeda?
+
+Standardisasi menghilangkan satuan dan skala asli, sehingga ketiga variabel berada pada ukuran yang sama (rata-rata 0, SD 1). Dengan begitu, kita bisa melihat **posisi relatif** sebuah nilai dalam variabelnya masing-masing. Misalnya, 88 menit dan 9,80 juta sama-sama berada sekitar 4 SD dari rata-rata, walaupun satuannya sangat berbeda.
+
+#### Apakah setiap outlier otomatis merupakan anomali?
+
+**Tidak.** Outlier adalah nilai yang secara statistik jauh dari pola mayoritas, sedangkan anomali adalah outlier yang menunjukkan kejadian tidak biasa atau cacat data. Contohnya:
+
+- **Outlier yang mungkin valid:** 145 transaksi pada 8 Januari (kemungkinan lonjakan permintaan) dan 9,80 juta pada 17 Januari (kemungkinan transaksi korporasi).
+- **Kandidat anomali operasional:** 88 menit pada 12 Januari (hambatan proses yang nyata).
+- **Perlu dicek pencatatan:** 3,5 menit pada 26 Januari untuk volume 100 transaksi, dan 0,12 juta pada 28 Januari untuk volume 96 transaksi. Keduanya tidak masuk akal secara operasional, dan 3,5 mungkin merupakan kesalahan ketik dari 23,5.
+
+#### Bagaimana outlier memengaruhi rata-rata, standar deviasi, korelasi, dan interpretasi visual?
+
+- **Rata-rata:** Ditarik ke arah nilai ekstrem. Contohnya, rata-rata waktu proses (32,66) lebih tinggi daripada median (30,10) karena 88 menit.
+- **Standar deviasi:** Membesar. Contohnya, SD nilai transaksi (1,45) sebagian besar berasal dari 9,80 dan 0,12.
+- **Korelasi:** Pearson paling sensitif. Pada hubungan jumlah–nilai, Pearson hanya 0,11, tetapi naik menjadi 0,53 setelah outlier nilai dikeluarkan.
+- **Visual:** Skala sumbu melebar mengikuti nilai ekstrem, sehingga sebaran data normal tampak lebih rapat daripada yang sebenarnya.
+
+#### Apakah outlier perlu dihapus, dipertahankan, atau ditangani? Berikan justifikasi.
+
+Pada analisis awal, outlier **tidak dihapus**. Alasannya:
+
+1. Sebagian nilai ekstrem bisa valid (lonjakan permintaan atau transaksi korporasi).
+2. Menghapusnya bisa menyembunyikan informasi operasional yang justru penting (misalnya hambatan 88 menit).
+
+Langkah yang disarankan:
+- **Pertahankan** semua outlier pada analisis deskriptif.
+- **Verifikasi** nilai yang mencurigakan (3,5 menit, 0,12 juta) dengan sumber asli pencatatan.
+- **Tangani** hanya jika terbukti salah catat, misalnya dengan koreksi nilai, dan catat setiap perubahannya.
+- Untuk model prediksi, gunakan metode yang lebih tahan outlier, seperti median atau robust scaling.
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Business Insight dan Critical Thinking
+
+### Gambaran umum aktivitas transaksi selama 30 hari
+
+Selama Januari 2026, aktivitas transaksi menunjukkan dua tren yang saling menguatkan: **volume harian naik** (rata-rata 62,9 transaksi di awal bulan menjadi 85,4 di akhir) dan **waktu proses turun** (dari 39,3 menit menjadi 22,4 menit). Dengan kata lain, perusahaan melayani lebih banyak transaksi dalam waktu yang lebih singkat. Namun, enam hari anomali (8, 12, 17, 23, 26, dan 28 Januari) menunjukkan bahwa kinerja belum sepenuhnya stabil.
+
+### Kanal transaksi mana yang menunjukkan performa lebih baik?
+
+Jawabannya tergantung indikator yang dipakai:
+
+| Indikator | Lebih baik | Alasan |
+|:---|:---|:---|
+| Total transaksi | Offline (1.122 vs 1.093) | Selisih kecil, sekitar 2,6% |
+| Total nilai transaksi | Offline (49,92 vs 45,45 juta Rp) | Didorong oleh nilai 9,80 juta |
+| Rata-rata waktu proses | Online (30,59 vs 34,72 menit) | Lebih cepat |
+| Konsistensi waktu proses | Online (SD 9,40 vs 16,68) | Jauh lebih stabil |
+| Median waktu proses | Offline (29,70 vs 31,80 menit) | Sedikit lebih cepat di nilai tengah |
+
+**Kesimpulan:** **Online** lebih unggul dari sisi kecepatan dan konsistensi layanan, sedangkan **Offline** lebih unggul dari sisi volume dan nilai total. Jika prioritasnya kualitas layanan yang dapat diprediksi, Online lebih baik. Jika prioritasnya total omzet, Offline sedikit lebih baik, tetapi selisihnya didorong oleh satu transaksi besar.
+
+### Apakah peningkatan jumlah transaksi selalu menunjukkan peningkatan kinerja?
+
+**Tidak.** Korelasi jumlah transaksi dengan nilai transaksi hanya 0,11, sehingga volume tinggi tidak otomatis menghasilkan nilai tinggi. Contohnya, 28 Januari memiliki 96 transaksi, tetapi total nilainya hanya 0,12 juta Rp. Selain itu, volume tinggi bisa memicu antrean, meskipun pada data ini volume dan waktu proses justru berkorelasi negatif. Kinerja sebaiknya diukur dengan **kombinasi** volume, nilai per transaksi, dan waktu proses.
+
+### Dampak waktu proses yang terlalu tinggi
+
+- **Operasional:** Hari seperti 12 Januari (88 menit untuk 67 transaksi) menunjukkan potensi bottleneck. Antrean yang menumpuk akan mengganggu hari-hari berikutnya.
+- **Pelanggan:** Waktu tunggu yang lama menurunkan kepuasan dan dapat membuat pelanggan beralih kanal.
+- **Sumber daya:** Waktu proses yang tidak terduga menyulitkan perencanaan staf dan kapasitas.
+
+### Rekomendasi strategis
+
+Berdasarkan hasil analisis, tiga rekomendasi yang paling relevan:
+
+1. **Perkuat standar waktu proses pada Offline–Express.** Kombinasi ini memiliki median tertinggi (42,7 menit) dan satu hari 88 menit. Tetapkan batas beban harian dan pantau hari yang melewati ambang tersebut.
+2. **Pertahankan dan replikasi konsistensi Online.** Kanal Online memiliki sebaran waktu proses paling stabil. Praktik kerjanya perlu didokumentasikan dan diterapkan ke kanal lain.
+3. **Verifikasi pencatatan sebelum mengambil keputusan besar.** Nilai 3,5 menit dan 0,12 juta Rp perlu dicek karena kemungkinan salah catat. Setelah itu, fokuskan strategi nilai pada layanan **Premium**, yang memiliki median nilai transaksi tertinggi (3,30 juta Rp), sambil memantau variasinya yang besar.
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+## Kualitas Laporan R Markdown
+
+Laporan ini dinilai dari kerapian struktur dokumen, kejelasan judul dan label grafik, keterbacaan tabel, kode yang terdokumentasi, dan file Quarto yang dapat di-render ulang tanpa error.
