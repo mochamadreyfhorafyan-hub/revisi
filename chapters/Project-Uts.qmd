@@ -64,147 +64,188 @@ dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 ---
 
-# Soal 1-Ringkasan Materi Minggu 1-7
+## Soal 1: Ringkasan Materi Minggu 1–7
 
-## Minggu 1: Dasar-Dasar Statistika 
+### Minggu 1: Dasar-Dasar Statistika
 
-### (a).Definisi konsep utama 
+#### (a) Definisi Konsep Utama
 
-Fundamental Statistik:
+**Statistika** adalah ilmu tentang pengumpulan, penyusunan, analisis, interpretasi, dan pemaparan data. Tujuannya adalah mengubah kumpulan angka mentah menjadi informasi yang dapat dipahami dan dijadikan dasar keputusan.
 
-Statistika adalah ilmu pengumpulan, penyusunan, analisis, interpretasi, dan pemaparan data.
+Statistika dibagi menjadi dua metode utama:
 
-Metodenya terbagi dua: **deskriptif** (menggambarkan data) -> nilainya disebut Parameter ($\mu$), dan **inferensial** (menarik kesimpulan umum) -> nilainya disebut Statistik ($\bar{x}$).
+- **Statistika deskriptif**, yaitu metode yang menggambarkan data yang dimiliki. Ukuran yang dihitung dari seluruh populasi disebut **parameter** dan dilambangkan dengan $\mu$.
+- **Statistika inferensial**, yaitu metode yang menarik kesimpulan tentang populasi berdasarkan sampel. Ukuran yang dihitung dari sampel disebut **statistik** dan dilambangkan dengan $\bar{x}$.
 
+Konsep dasar lain yang perlu dipahami:
 
-4 jenis variabel statistik:
+- **Populasi** adalah seluruh objek atau individu yang menjadi fokus penelitian.
+- **Sampel** adalah sebagian dari populasi yang benar-benar diamati.
+- **Unit observasi** adalah satu objek yang datanya dicatat, misalnya satu mahasiswa.
 
-- Data Numerik/Kuantitatif:satuan angka bermakna
-- Data Kategorik/Kualitatif:pengelompokan elemen 
-- Data Independen:Variabel  mempengaruhi
-- Data Dependen:variabel  dipengaruhi
-  
-### (b).Rumus berserta keterangan notasi
+Ada empat jenis variabel dalam statistik:
 
-- Notasi penjumlahan: $\sum x = x_1 + x_2 + \dots + x_n$
+- **Data numerik (kuantitatif)**: nilai berupa angka yang memiliki makna satuan, misalnya tinggi badan atau jumlah transaksi.
+- **Data kategorik (kualitatif)**: nilai berupa pengelompokan elemen, misalnya jenis kelamin atau asal daerah.
+- **Variabel independen**: variabel yang memengaruhi variabel lain.
+- **Variabel dependen**: variabel yang dipengaruhi oleh variabel lain.
 
-- Rata-rata populasi dan sampel: $\mu = \dfrac{\sum x}{N}$ dan $\bar{x} = \dfrac{\sum x}{n}$
+> Perlu diingat bahwa istilah independen dan dependen menjelaskan **peran** sebuah variabel dalam hubungan sebab-akibat yang diduga, bukan jenis datanya. Sebuah variabel kategorik bisa berperan sebagai variabel independen, dan sebuah variabel numerik bisa berperan sebagai variabel dependen.
 
-- Proporsi sampel: $\hat{p} = \dfrac{x}{n}$, dengan $x$ = banyaknya unit yang memiliki ciri tertentu.
+#### (b) Rumus dan Keterangan Notasi
 
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+- **Notasi penjumlahan:** $\sum x = x_1 + x_2 + \dots + x_n$, yaitu jumlah seluruh nilai $x$ dari data pertama hingga data ke-$n$.
+- **Rata-rata populasi dan sampel:** $\mu = \dfrac{\sum x}{N}$ dan $\bar{x} = \dfrac{\sum x}{n}$.
+  - $N$ adalah jumlah seluruh anggota populasi.
+  - $n$ adalah jumlah anggota sampel.
+- **Proporsi sampel:** $\hat{p} = \dfrac{x}{n}$, dengan $x$ adalah banyaknya unit yang memiliki ciri tertentu.
 
-Rata-rata jam belajar ($\mu$) seluruh mahasiswa Sains Data ITSB 2026 diestimasi dari sampel 30 mahasiswa dengan rata-rata ($\bar{x}$) 14 jam. Jam belajar (independen) memengaruhi IPK (dependen), sedangkan asal daerah berupa variabel kualitatif .
+Perbedaan notasi huruf Yunani (populasi) dan huruf latin (sampel) penting untuk diingat. Dengan notasi ini, kita bisa langsung tahu apakah sebuah angka berasal dari seluruh populasi atau hanya dari sampel.
 
-### (d).kapan konsep tersebut digunakan  
-* Dipakai paling awal, sebelum data dikumpulkan (Diez et al,2019; Walpole et al.,2012) .
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
 
+Rata-rata jam belajar ($\mu$) seluruh mahasiswa Sains Data ITSB 2026 ingin diketahui, tetapi mengumpulkan data dari semua mahasiswa membutuhkan waktu dan biaya. Karena itu, rata-rata jam belajar diestimasi dari sampel 30 mahasiswa, dengan rata-rata sampel ($\bar{x}$) sebesar 14 jam.
 
-<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+Dalam contoh ini:
 
-## Minggu 2: Jenis Data dan Skala Pengukuran
+- **Jam belajar** adalah variabel independen, karena diduga memengaruhi IPK.
+- **IPK** adalah variabel dependen, karena nilainya dipengaruhi oleh jam belajar.
+- **Asal daerah** adalah variabel kualitatif (kategorik).
 
-### (a).Definisi konsep utama
+#### (d) Kapan Konsep Ini Digunakan
 
-Data diklasifikasikan menjadi **kualitatif** (kategori) dan **kuantitatif** (angka diskrit atau kontinu). Sumbernya meliputi **data primer** (dikumpulkan sendiri) dan **sekunder** (pihak lain). Dataset terstruktur atas baris observasi serta kolom variabel (feature dan target).
+Konsep dasar ini digunakan paling awal, yaitu sebelum data dikumpulkan. Sebelum mengambil data, kita perlu menentukan populasi, sampel, unit observasi, dan jenis variabel yang akan diukur. Keputusan ini menentukan metode analisis apa yang bisa dipakai nanti (Diez et al., 2019; Walpole et al., 2012).
 
-Skala pengukuran menentukan operasi statistik yang sah (Diez et al., 2019).
+#### (e) Detail Tambahan
 
-Empat skala pengukuran statistik:
-
-_ **Nominal**: Membedakan kategori (contoh: asal daerah).
-
-- **Ordinal**: Memiliki tingkatan/urutan (contoh: tingkat kepuasan).
-
-- **Interval**: Jarak setara tanpa nol mutlak (contoh: suhu °C).
-
-- **Rasio**: Memiliki titik nol mutlak (contoh: pendapatan).
-
-### (b).Rumus berserta keterangan notasi
-
-- Proporsi kategori: $p_j = \dfrac{f_j}{n}$
-
-- Konversi suhu: $°F = \dfrac{9}{5}\,°C + 32$ Rasio suhu berubah menurut satuan.
-
-- Skala rasio: jika $y = a x$ (ganti satuan), maka $\dfrac{y_1}{y_2} = \dfrac{x_1}{x_2}$,
-
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
-
-Data kelas SDT-1102 memuat NIM label, asal daerah nominal, kepuasan ordinal, suhu interval, jumlah tugas rasio, serta kolom lulus sebagai target prediksi.
-
-### (d).catatan
-
-Tidak semua angka bersifat kuantitatif: NIM, kode pos, dan nomor kursi adalah label. Di R, simpan data nominal sebagai `factor` dan data ordinal sebagai `ordered`.
-
+- Statistika deskriptif **tidak** menarik kesimpulan tentang populasi. Ia hanya merangkum data yang ada.
+- Statistika inferensial selalu mengandung ketidakpastian, sehingga hasilnya dinyatakan dalam bentuk estimasi atau peluang, bukan kepastian.
+- Parameter bersifat tetap tetapi biasanya tidak diketahui. Statistik dapat berbeda-beda dari satu sampel ke sampel lain.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Minggu 3: Pengumpulan Data dan Teknik Sampling
+### Minggu 2: Jenis Data dan Skala Pengukuran
 
-### (a).Definisi konsep utama
-Data dikumpulkan melalui observasi, survei, wawancara, dan eksperimen dari sampling frame.
+#### (a) Definisi Konsep Utama
 
-Teknik probability sampling (peluang terpilih sama) meliputi:
+Data dibedakan menjadi dua jenis besar:
 
-- Simple Random: Acak murni
+- **Data kualitatif**, yaitu data berupa kategori atau label.
+- **Data kuantitatif**, yaitu data berupa angka, yang dibagi lagi menjadi **diskrit** (hasil pencacahan, bilangan bulat) dan **kontinu** (hasil pengukuran, dapat bernilai desimal).
 
-- Systematic: Interval tetap
+Berdasarkan sumbernya, data dibagi menjadi **data primer** (dikumpulkan sendiri oleh peneliti) dan **data sekunder** (diperoleh dari pihak lain).
 
-- Stratified: Per kelompok strata
+Dataset yang terstruktur tersusun atas **baris** yang merepresentasikan observasi dan **kolom** yang merepresentasikan variabel. Dalam konteks pemodelan, variabel dapat disebut **feature** (variabel penjelas) atau **target** (variabel yang ingin diprediksi).
 
-- Cluster: Klaster wilayah acak
+Skala pengukuran menentukan operasi statistik apa saja yang sah dilakukan pada sebuah variabel (Diez et al., 2019). Ada empat skala pengukuran:
 
-Bias adalah kesalahan sistematik (Anderson et al., 2021),bias memiliki beberapa jenis:
+- **Nominal**: membedakan kategori tanpa urutan. Contoh: asal daerah.
+- **Ordinal**: kategori yang memiliki tingkatan atau urutan, tetapi jarak antartingkatnya tidak diketahui pasti. Contoh: tingkat kepuasan (sangat tidak puas hingga sangat puas).
+- **Interval**: nilai memiliki jarak yang setara, tetapi tidak memiliki titik nol mutlak. Contoh: suhu dalam °C.
+- **Rasio**: nilai memiliki jarak yang setara dan titik nol mutlak, sehingga perbandingan kelipatan bermakna. Contoh: pendapatan.
 
-- **Sampling bias**: Sebagian populasi mudah terpilih
-- **Response bias**: Responden tidak jujur
-- **Measurement bias**: Alat ukur keliru
+#### (b) Rumus dan Keterangan Notasi
 
-### (b).Rumus berserta keterangan notasi
+- **Proporsi kategori:** $p_j = \dfrac{f_j}{n}$, dengan $f_j$ adalah frekuensi kategori ke-$j$ dan $n$ adalah total observasi.
+- **Konversi suhu:** $°F = \dfrac{9}{5}\,°C + 32$. Karena titik nolnya berbeda antara kedua satuan, rasio suhu berubah tergantung satuan yang dipakai. Inilah alasan suhu dalam °C termasuk skala interval, bukan rasio.
+- **Skala rasio:** jika $y = a\,x$ (misalnya perubahan satuan dengan faktor $a$), maka $\dfrac{y_1}{y_2} = \dfrac{x_1}{x_2}$. Perbandingan nilai tetap sama setelah satuannya diubah.
 
-- Interval systematic sampling: $k = \dfrac{N}{n}$, lalu pilih unit $r, r+k, r+2k, \dots$ dengan titik awal $r$ acak.
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
 
-- Alokasi proporsional stratified: $n_h = n \times \dfrac{N_h}{N}$, dengan $N_h$ = ukuran strata ke-$h$.
+Data kelas SDT-1102 dapat memuat beberapa jenis variabel sekaligus:
 
-- Bias estimasi: $\text{Bias} = \text{rata-rata estimasi} - \text{parameter}$.
+- **NIM** berupa label (nominal), bukan angka yang bisa dijumlahkan.
+- **Asal daerah** berupa kategori nominal.
+- **Tingkat kepuasan** berupa skala ordinal.
+- **Suhu ruangan** berupa skala interval.
+- **Jumlah tugas** berupa skala rasio.
+- **Lulus** (ya atau tidak) sebagai variabel target yang ingin diprediksi.
 
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+#### (d) Catatan
 
-Perkiraan  rata-rata uang saku mahasiswa aktif 2026 lebih representatif memakai *stratified* per kelas, sedangkan survei kantin (*convenience*) memicu bias terlalu tinggi.
+Tidak semua angka bersifat kuantitatif. **NIM, kode pos, dan nomor kursi** adalah label: angkanya hanya penanda, sehingga tidak masuk akal dihitung rata-ratanya.
 
-### (d).catatan
-
-Sampel besar tak menghapus bias. *Stratified* mengambil sebagian unit dari tiap kelompok, sedangkan *cluster* mengambil seluruh unit dari kelompok terpilih.
-
+Di R, data nominal sebaiknya disimpan sebagai `factor`, dan data ordinal sebagai `ordered`, agar fungsi analisis memperlakukannya dengan benar.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Minggu 4: Penyajian dan Visualisasi Data
+### Minggu 3: Pengumpulan Data dan Teknik Sampling
 
-### (a).Definisi konsep utama
+#### (a) Definisi Konsep Utama
 
-Penyajian data mengubah angka mentah menjadi pola yang cepat dibaca.
+Data dapat dikumpulkan melalui beberapa cara: **observasi**, **survei**, **wawancara**, dan **eksperimen**. Dalam semua cara ini, sampel diambil dari sebuah **sampling frame**, yaitu daftar seluruh anggota populasi yang dapat dihubungi.
 
-Tabel Frekuensi & Sturges: Menyajikan frekuensi absolut ($f$), relatif ($f/n$), kumulatif, serta pengelompokan kelas numerik ($w$ dibulatkan ke atas).
+**Probability sampling** adalah teknik sampling yang memberi peluang terpilih yang diketahui dan sama bagi setiap anggota. Teknik ini meliputi:
 
-Jenis Visualisasi:
-- Bar Chart: Komparasi kategori.
-- Pie Chart: Proporsi keseluruhan (2–5 kategori).
-- Histogram: Distribusi data kontinu.
-- Stem-and-Leaf: Distribusi data numerik ($n$ kecil) tanpa menghilangkan nilai asli.
+- **Simple random sampling**: setiap unit dipilih secara acak murni.
+- **Systematic sampling**: unit dipilih dengan interval tetap, misalnya setiap unit ke-10 dari daftar.
+- **Stratified sampling**: populasi dibagi menjadi kelompok (strata) yang homogen, lalu sampel diambil dari setiap strata.
+- **Cluster sampling**: populasi dibagi menjadi kelompok (klaster) yang mewakili wilayah, lalu beberapa klaster dipilih secara acak.
 
-4 Prinsip Jujur: Skala (mulai 0), label (judul, satuan, $n$), bin (jumlah kelas tepat), dan interpretasi (bentuk, pusat, sebaran, anomali).
+**Bias** adalah kesalahan sistematis yang membuat hasil estimasi selalu menyimpang dari nilai sebenarnya (Anderson et al., 2021). Bias memiliki beberapa jenis:
 
-### (b).Rumus berserta keterangan notasi
+- **Sampling bias**: sebagian populasi lebih mudah terpilih daripada yang lain.
+- **Response bias**: responden tidak memberikan jawaban yang jujur atau akurat.
+- **Measurement bias**: alat ukur atau cara pengukuran yang keliru.
 
-* **Frekuensi Relatif & Kumulatif:** $f_{rel} = \dfrac{f}{n}$ dan $F_k = \sum f$
-* **Banyak Kelas (Sturges):** $k = 1 + 3{,}322 \log_{10} n$
-* **Lebar Kelas:** $w = \dfrac{R}{k}$ (dibulatkan ke atas, $R = x_{max} - x_{min}$)
-* **Titik Tengah Kelas:** $m = \dfrac{\text{Bawah} + \text{Atas}}{2}$.
+> Berbeda dengan probability sampling, teknik seperti *convenience sampling* (mengambil siapa saja yang mudah dijangkau) tidak memberi peluang terpilih yang diketahui. Teknik ini sangat rentan terhadap sampling bias.
 
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+#### (b) Rumus dan Keterangan Notasi
 
-Sepuluh mahasiswa mencatat motor sebagai transportasi kampus paling dominan (50%), sementara 20 mahasiswa menunjukkan bahwa 75% selesai mengerjakan proyek EDA dalam waktu kurang dari 21,5 jam dengan distribusi menjulur ke kanan.
+- **Interval systematic sampling:** $k = \dfrac{N}{n}$, lalu pilih unit $r,\; r+k,\; r+2k,\; \dots$ dengan titik awal $r$ yang dipilih secara acak. $N$ adalah ukuran populasi dan $n$ adalah ukuran sampel.
+- **Alokasi proporsional stratified:** $n_h = n \times \dfrac{N_h}{N}$, dengan $N_h$ adalah ukuran strata ke-$h$. Dengan rumus ini, strata yang lebih besar mendapat porsi sampel yang lebih besar pula.
+- **Bias estimasi:** $\text{Bias} = \text{rata-rata estimasi} - \text{parameter}$. Jika nilainya tidak mendekati nol, estimator tersebut menyimpang secara sistematis.
+
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
+
+Untuk memperkirakan rata-rata uang saku mahasiswa aktif tahun 2026, pendekatan **stratified sampling** per kelas lebih representatif, karena setiap kelas mendapat perwakilan yang proporsional. Sebaliknya, survei yang hanya dilakukan di kantin (*convenience sampling*) cenderung memicu bias yang sangat tinggi, karena mahasiswa yang sering makan di kantin belum tentu mewakili seluruh mahasiswa.
+
+#### (d) Catatan
+
+- **Sampel yang besar tidak menghapus bias.** Sampel 1.000 orang dari kantin tetap tidak mewakili populasi.
+- Pada **stratified sampling**, sebagian unit diambil dari **setiap** kelompok.
+- Pada **cluster sampling**, seluruh unit diambil dari kelompok **terpilih** saja.
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+### Minggu 4: Penyajian dan Visualisasi Data
+
+#### (a) Definisi Konsep Utama
+
+Penyajian data mengubah angka mentah menjadi pola yang dapat dibaca dengan cepat.
+
+**Tabel frekuensi** merangkum banyaknya kemunculan setiap nilai atau kategori. Ada beberapa jenis frekuensi:
+
+- **Frekuensi absolut** ($f$): jumlah kemunculan.
+- **Frekuensi relatif** ($f/n$): perbandingan terhadap total.
+- **Frekuensi kumulatif**: jumlah yang terakumulasi dari kelas pertama.
+
+Untuk data numerik kontinu, nilai dikelompokkan ke dalam **kelas interval**. Jumlah kelas dihitung dengan aturan **Sturges**, dan lebar kelas dibulatkan ke atas agar seluruh data tercakup.
+
+Jenis visualisasi yang umum dipakai:
+
+- **Bar chart**: membandingkan kategori.
+- **Pie chart**: menunjukkan proporsi keseluruhan. Paling cocok untuk 2 sampai 5 kategori.
+- **Histogram**: menunjukkan distribusi data kontinu.
+- **Stem-and-leaf plot**: menunjukkan distribusi data numerik dengan $n$ yang kecil, tanpa menghilangkan nilai aslinya.
+
+**Empat prinsip penyajian yang jujur:**
+
+1. **Skala**: sumbu dimulai dari 0 untuk grafik batang, agar perbandingan tidak menyesatkan.
+2. **Label**: setiap grafik memiliki judul, satuan, dan ukuran sampel ($n$).
+3. **Bin**: jumlah kelas dipilih dengan tepat, tidak terlalu sedikit atau terlalu banyak.
+4. **Interpretasi**: bentuk, pusat, sebaran, dan anomali dijelaskan secara eksplisit.
+
+#### (b) Rumus dan Keterangan Notasi
+
+- **Frekuensi relatif dan kumulatif:** $f_{rel} = \dfrac{f}{n}$ dan $F_k = \sum f$ (jumlah frekuensi sampai kelas ke-$k$).
+- **Banyak kelas (Sturges):** $k = 1 + 3{,}322 \log_{10} n$, lalu dibulatkan.
+- **Lebar kelas:** $w = \dfrac{R}{k}$, dengan $R = x_{max} - x_{min}$ dan hasilnya dibulatkan ke atas.
+- **Titik tengah kelas:** $m = \dfrac{\text{Batas bawah} + \text{Batas atas}}{2}$. Titik tengah sering dipakai untuk mewakili seluruh nilai dalam satu kelas.
+
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
+
+Sepuluh mahasiswa ditanya tentang moda transportasi kampus yang paling sering dipakai. Hasilnya, **motor** menjadi pilihan paling dominan dengan 50%. Di sisi lain, 20 mahasiswa mengerjakan proyek EDA, dan 75% dari mereka menyelesaikannya dalam waktu kurang dari 21,5 jam. Distribusi waktunya menjulur ke kanan, artinya sebagian kecil mahasiswa membutuhkan waktu yang jauh lebih lama.
 
 ```{r}
 transport <- c("Motor", "Angkot", "Motor", "Ojol", "Motor",
@@ -225,45 +266,47 @@ hist(durasi, breaks = batas, right = FALSE, col = "steelblue", border = "white",
 stem(round(durasi))
 ```
 
-### (d).catatan
+#### (d) Catatan
 
-Bar chart memiliki celah antarbatang karena kategorinya terpisah, sedangkan batang histogram saling menempel karena kelasnya bersambung.
-
+- **Bar chart** memiliki celah antarbatang karena kategorinya terpisah.
+- **Histogram** batangnya saling menempel karena kelas-kelasnya bersambung.
+- Pada `cut()` dengan `right = FALSE`, setiap kelas mencakup batas bawah dan tidak mencakup batas atas. Aturan ini harus konsisten dengan cara membaca histogram.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Minggu 5: Ukuran Pemusatan dan Penyebaran
+### Minggu 5: Ukuran Pemusatan dan Penyebaran
 
-### (a).Definisi konsep utama
+#### (a) Definisi Konsep Utama
 
-Ukuran pemusatan menunjukkan nilai khas data:
+**Ukuran pemusatan** menunjukkan nilai yang khas atau mewakili data:
 
-- **Mean** (titik keseimbangan, sensitif ekstrem), 
-- **Weighted mean** (berbobot), 
-- **Median** (tengah terurut, tahan outlier), 
-- **Modus** (paling sering muncul).
+- **Mean** (rata-rata): titik keseimbangan data. Nilainya sangat dipengaruhi oleh nilai ekstrem.
+- **Weighted mean** (rata-rata tertimbang): rata-rata dengan bobot tertentu, misalnya IPK yang dihitung berdasarkan SKS.
+- **Median**: nilai tengah setelah data diurutkan. Median tahan terhadap outlier.
+- **Modus**: nilai yang paling sering muncul. Sebuah data bisa tidak memiliki modus, atau memiliki lebih dari satu.
 
-ukuran penyebaran menunjukkan jauhnya data dari pusat:
-- Range (selisih ekstrem),
-- Varians (Rata-rata kuadrat selisih data terhadap mean.)
-- Standar Deviasi (jarak rata-rata ke mean, sampel dibagi $n-1$), 
+**Ukuran penyebaran** menunjukkan seberapa jauh data tersebar dari pusatnya:
 
-- Koefisien variasi digunakan untuk membandingkan variabilitas antarsatuan melalui rasio standar deviasi terhadap mean,
-- nilai ekstrem dapat menggeser mean dan memperbesar ukuran spread secara drastis tanpa mengganggu kestabilan median.
+- **Range**: selisih antara nilai terbesar dan terkecil.
+- **Varians**: rata-rata kuadrat selisih setiap data terhadap mean.
+- **Standar deviasi**: akar dari varians, yaitu jarak rata-rata data ke mean dalam satuan asli. Pada sampel, pembaginya adalah $n-1$.
+- **Koefisien variasi (CV)**: rasio standar deviasi terhadap mean, dinyatakan dalam persen. CV berguna untuk membandingkan keragaman antarvariabel atau antarkelompok yang satuan atau skalanya berbeda.
 
-### (b).Rumus berserta keterangan notasi
+> **Pengaruh nilai ekstrem:** nilai ekstrem dapat menggeser mean ke arah ekstrem tersebut dan memperbesar ukuran sebaran secara drastis. Median hampir tidak terpengaruh, sehingga median sering lebih tepat untuk menggambarkan data yang memiliki pencilan.
 
-* **Mean Sampel:** $\bar{x} = \frac{\sum x_i}{n}$
-* **Rata-rata Tertimbang:** $\bar{x}_w = \frac{\sum w_i x_i}{\sum w_i}$
-* **Median:** Posisi data terurut $\frac{n+1}{2}$
-* **Range:** $R = x_{\text{max}} - x_{\text{min}}$
-* **Varians & SD:** $s^2 = \frac{\sum(x_i - \bar{x})^2}{n-1}$ dan $s = \sqrt{s^2}$
-* **Koefisien Variasi:** $CV = \frac{s}{\bar{x}} \times 100\%$
+#### (b) Rumus dan Keterangan Notasi
 
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+- **Mean sampel:** $\bar{x} = \dfrac{\sum x_i}{n}$
+- **Rata-rata tertimbang:** $\bar{x}_w = \dfrac{\sum w_i x_i}{\sum w_i}$, dengan $w_i$ adalah bobot untuk nilai ke-$i$.
+- **Median:** posisi data terurut yang berada di $\dfrac{n+1}{2}$. Jika $n$ genap, median adalah rata-rata dua nilai di tengah.
+- **Range:** $R = x_{max} - x_{min}$
+- **Varians dan standar deviasi sampel:** $s^2 = \dfrac{\sum(x_i - \bar{x})^2}{n-1}$ dan $s = \sqrt{s^2}$
+- **Koefisien variasi:** $CV = \dfrac{s}{\bar{x}} \times 100\%$
 
-* **Nilai Ekstrem (8 Juta):** Menggeser *mean* naik ke 2,4 juta dan melonjakkan *spread* ($CV \approx 96\%$), sementara *median* tetap stabil di 1,65 juta.
-* **IPK:** Diukur menggunakan rumus rata-rata tertimbang ($\bar{x}_w$) berbasis bobot SKS.
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
+
+- **Nilai ekstrem (8 juta):** Dalam data uang saku, satu mahasiswa dengan uang saku 8 juta rupiah per bulan menggeser mean naik menjadi sekitar 2,4 juta. Standar deviasi melonjak sehingga CV mencapai sekitar 96%. Sebaliknya, median tetap stabil di sekitar 1,65 juta.
+- **IPK:** dihitung dengan rata-rata tertimbang, di mana nilai mutu setiap mata kuliah dikalikan dengan bobot SKS-nya.
 
 ```{r}
 uang_saku <- c(1.0, 1.2, 1.5, 1.5, 1.8, 2.0, 2.2, 8.0)   # juta Rp per bulan
@@ -273,43 +316,57 @@ rbind(dengan_8juta = ringkas(uang_saku), tanpa_8juta = ringkas(uang_saku[-8]))
 
 nilai_mutu <- c(4.0, 3.0, 3.5, 2.0); sks <- c(3, 4, 3, 2)
 weighted.mean(nilai_mutu, sks)                           # IPK semester
-
+ 
 laptop <- c("Windows", "Windows", "macOS", "Linux", "Windows")
 names(which.max(table(laptop)))                          # modus sistem operasi
 ```
 
-### (d).catatan
+#### (d) Catatan
 
-`var()` dan `sd()` di R memakai pembagi $n-1$; `range()` mengembalikan minimum dan maksimum, bukan selisih.
-
+- Fungsi `var()` dan `sd()` di R menggunakan pembagi $n-1$, sehingga hasilnya sesuai dengan rumus sampel.
+- Fungsi `range()` di R mengembalikan nilai minimum dan maksimum, **bukan** selisihnya. Untuk mendapatkan range, gunakan `diff(range(x))`.
+- Mean, median, dan modus sebaiknya dibaca bersama-sama. Jika ketiganya sangat berbeda, data kemungkinan tidak simetris atau memiliki pencilan.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Minggu 6: Ukuran Posisi, Outlier, dan Bentuk Distribusi
+### Minggu 6: Ukuran Posisi, Outlier, dan Bentuk Distribusi
 
-### (a).Definisi konsep utama
+#### (a) Definisi Konsep Utama
 
-Ukuran posisi membagi data terurut menjadi bagian sama besar untuk membaca kedudukan relatif nilai.
+**Ukuran posisi** membagi data yang sudah terurut menjadi beberapa bagian yang sama besar, sehingga kita dapat mengetahui kedudukan relatif sebuah nilai:
 
-Ukuran posisi membagi data terurut menjadi Kuartil (4), Desil (10), dan Persentil (100), dengan $Q_2 = \text{Median} = P_{50}$.
+- **Kuartil** membagi data menjadi 4 bagian. Terdapat $Q_1$, $Q_2$, dan $Q_3$.
+- **Desil** membagi data menjadi 10 bagian.
+- **Persentil** membagi data menjadi 100 bagian.
 
-$IQR = Q_3 - Q_1$ adalah rentang 50% data tengah yang tahan terhadap nilai ekstrem.
+Hubungan penting: $Q_2 = \text{Median} = P_{50}$.
 
-Deteksi outlier menggunakan pagar IQR ($1{,}5 \times IQR$), Boxplot (titik di luar whisker), atau Z-Score ($\vert{}Z\vert{} > 3$).
+**Interquartile range (IQR)** adalah selisih $Q_3 - Q_1$. IQR menggambarkan rentang 50% data tengah, dan nilainya tahan terhadap nilai ekstrem.
 
-Bentuk distribusi dibedakan berdasarkan posisi pemusatan: simetris ($\text{Mean} \approx \text{Median}$), right-skewed ($\text{Mean} > \text{Median}$), dan left-skewed ($\text{Mean} < \text{Median}$).
+**Mendeteksi outlier** dapat dilakukan dengan beberapa cara:
 
-### (b).Rumus berserta keterangan notasi
+- **Metode IQR**: nilai di luar pagar $Q_1 - 1{,}5 \times IQR$ dan $Q_3 + 1{,}5 \times IQR$.
+- **Boxplot**: titik yang berada di luar whisker.
+- **Z-score**: nilai dengan $\vert Z \vert > 3$.
 
-* **Letak Posisi:** $Q_i = \frac{i(n+1)}{4}$ dan $P_k = \frac{k(n+1)}{100}$.
-* **IQR:** $IQR = Q_3 - Q_1$.
-* **Pagar Outlier:** Batas $Q_1 - 1{,}5 \times IQR$ dan $Q_3 + 1{,}5 \times IQR$ ($3 \times IQR$ untuk ekstrem).
-* **Z-Score:** $z = \frac{x - \bar{x}}{s}$; Modified $M = \frac{0{,}6745(x - \tilde{x})}{MAD}$ (berbasis median $\tilde{x}$).
-* **Kemencengan Pearson:** $Sk = \frac{3(\bar{x} - \tilde{x})}{s}$.
+**Bentuk distribusi** dibedakan dari posisi mean terhadap median:
 
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+- **Simetris**: $\text{Mean} \approx \text{Median}$.
+- **Right-skewed (condong ke kanan)**: $\text{Mean} > \text{Median}$, ekor panjang di sisi kanan.
+- **Left-skewed (condong ke kiri)**: $\text{Mean} < \text{Median}$, ekor panjang di sisi kiri.
 
-Jumlah commit GitHub selama semester dari 12 mahasiswa memuat satu nilai 95. Metode IQR menandainya outlier, tetapi z-score-nya hanya 2,93 karena nilai ekstrem ikut membesarkan SD (efek masking).
+#### (b) Rumus dan Keterangan Notasi
+
+- **Letak posisi kuartil dan persentil:** $Q_i = \dfrac{i(n+1)}{4}$ dan $P_k = \dfrac{k(n+1)}{100}$, dengan $i$ dan $k$ menunjukkan urutan kuartil atau persentil.
+- **IQR:** $IQR = Q_3 - Q_1$
+- **Pagar outlier:** batas bawah $Q_1 - 1{,}5 \times IQR$ dan batas atas $Q_3 + 1{,}5 \times IQR$. Untuk outlier ekstrem digunakan $3 \times IQR$.
+- **Z-score:** $z = \dfrac{x - \bar{x}}{s}$, yang menyatakan jarak $x$ dari mean dalam satuan standar deviasi.
+- **Modified z-score:** $M = \dfrac{0{,}6745\,(x - \tilde{x})}{MAD}$, dengan $\tilde{x}$ adalah median dan MAD adalah median dari selisih absolut terhadap median. Versi ini lebih tahan terhadap outlier.
+- **Kemencengan Pearson:** $Sk = \dfrac{3(\bar{x} - \tilde{x})}{s}$. Nilai positif menunjukkan condong ke kanan, dan nilai negatif menunjukkan condong ke kiri.
+
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
+
+Jumlah commit GitHub selama satu semester dari 12 mahasiswa memuat satu nilai yang sangat tinggi, yaitu 95. Metode IQR menandai nilai ini sebagai outlier. Namun, z-score-nya hanya sekitar 2,93. Hal ini terjadi karena nilai ekstrem itu ikut memperbesar standar deviasi, sehingga z-score-nya tampak lebih kecil. Fenomena ini disebut **efek masking**.
 
 ```{r}
 commit <- c(42, 45, 47, 48, 50, 51, 53, 54, 56, 58, 60, 95)   # commit per mahasiswa
@@ -323,39 +380,41 @@ commit[commit < q1 - 1.5 * IQR(commit) | commit > q3 + 1.5 * IQR(commit)]   # ou
 round(as.numeric(scale(commit))[commit == 95], 2)           # z-score nilai 95
 ```
 
-### (d).catatan
+#### (d) Catatan
 
-* Untuk n = 10, z-score maksimum hanya 2,85,sehingga metode IQR lebih andal (Dietz et al.2019;Tukey,1977).
-
+- Untuk $n = 10$, z-score maksimum hanya sekitar 2,85. Karena itu, pada sampel kecil metode **IQR lebih andal** untuk mendeteksi outlier (Diez et al., 2019; Tukey, 1977).
+- Pilihlah metode deteksi outlier sebelum melihat hasilnya, dan catat alasan pemilihannya.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Minggu 7: Exploratory Data Analysis
+### Minggu 7: Exploratory Data Analysis
 
-### (a).Definisi konsep utama
+#### (a) Definisi Konsep Utama
 
-**EDA (*Exploratory Data Analysis*)** adalah tahap awal memahami struktur data sebelum pemodelan melalui aspek-aspek kunci:
+**EDA (*Exploratory Data Analysis*)** adalah tahap awal untuk memahami struktur data sebelum dilakukan pemodelan. Pada tahap ini, data diperiksa dengan teliti, dibandingkan, dan divisualisasikan.
 
-**Transformasi & Perbandingan:** Standardisasi z-score ($\text{Mean}=0, \text{SD}=1$) menyamakan skala antarvariabel. Perbandingan kelompok dinilai dari *center*, *spread*, dan bentuk distribusi. 
+**Transformasi dan perbandingan:**
 
-**Prinsip Utama EDA:**
+- **Standardisasi z-score** mengubah setiap variabel menjadi rata-rata 0 dan standar deviasi 1. Dengan cara ini, variabel dengan satuan berbeda dapat dibandingkan.
+- Perbandingan antarkelompok dinilai dari tiga aspek: **pusat** (center), **sebaran** (spread), dan **bentuk** distribusi.
 
-**Pattern:** Tren atau kecenderungan yang berulang.
-**Anomaly:** Kombinasi nilai yang tidak logis meskipun tiap variabelnya wajar.
-**Outlier:** Nilai yang jauh dari mayoritas data.
-**Insight:** Temuan bermakna yang dapat ditindaklanjuti beserta batasannya.
+**Prinsip utama EDA:**
 
+- **Pattern**: tren atau kecenderungan yang berulang.
+- **Anomaly**: kombinasi nilai yang tidak logis, meskipun setiap variabelnya tampak wajar.
+- **Outlier**: nilai yang jauh dari mayoritas data.
+- **Insight**: temuan yang bermakna dan dapat ditindaklanjuti, beserta batasannya.
 
-### (b).Rumus berserta keterangan notasi
+#### (b) Rumus dan Keterangan Notasi
 
-* **Z-Score ($z = \frac{x - \bar{x}}{s}$):** Mengukur posisi data dari rata-rata dalam satuan standar deviasi.
-* **Min-Max Scaling ($x' = \frac{x - x_{\text{min}}}{x_{\text{max}} - x_{\text{min}}}$):** Mengubah rentang data ke skala $[0, 1]$.
-* **Robust Scaling ($x' = \frac{x - \tilde{x}}{IQR}$):** Menyesuaikan skala berbasis median dan IQR agar tahan terhadap *outlier*.
-* **Koefisien Variasi ($CV = \frac{s}{\bar{x}} \times 100\%$):** Membandingkan tingkat keragaman antar-kelompok.
+- **Z-score:** $z = \dfrac{x - \bar{x}}{s}$. Mengukur posisi data dari rata-rata dalam satuan standar deviasi.
+- **Min-max scaling:** $x' = \dfrac{x - x_{min}}{x_{max} - x_{min}}$. Mengubah rentang data ke skala $[0, 1]$.
+- **Robust scaling:** $x' = \dfrac{x - \tilde{x}}{IQR}$. Menyesuaikan skala berdasarkan median dan IQR, sehingga tahan terhadap outlier.
+- **Koefisien variasi:** $CV = \dfrac{s}{\bar{x}} \times 100\%$. Membandingkan tingkat keragaman antarkelompok.
 
-### (c).Contoh kontekstual: mahasiswa Sains Data ITSB 2026
+#### (c) Contoh Kontekstual: Mahasiswa Sains Data ITSB 2026
 
-Meskipun memiliki rata-rata nilai UTS yang setara, skor 83 terasa istimewa di kelas A yang homogen ($CV = 3\%$) tetapi tampak biasa saja di kelas B yang jauh lebih beragam ($CV = 18\%$).
+Dua kelas memiliki rata-rata nilai UTS yang sama. Di kelas A yang homogen, nilai 83 terlihat istimewa karena CV-nya hanya 3%. Di kelas B yang jauh lebih beragam dengan CV 18%, nilai 83 tampak biasa saja. Jadi, makna sebuah nilai hanya bisa dinilai jika kita tahu sebaran kelompoknya.
 
 ```{r}
 A <- c(78, 80, 76, 83, 79, 77)   # nilai UTS kelas A
@@ -368,19 +427,18 @@ round(rbind(z_A = as.numeric(scale(A)), z_B = as.numeric(scale(B))), 2)
 round(c(di_A = (83 - mean(A)) / sd(A), di_B = (83 - mean(B)) / sd(B)), 2)
 ```
 
-### (d).catatan
+#### (d) Catatan
 
-- EDA menemukan pola dan asosiasi, bukan bukti sebab-akibat; keputusan membuang data harus dijelaskan.
-- Temuan EDA berupa asosiasi,bukan sebab-akibat (Andernson et al.,2021;Tukey,1977).
-
+- EDA menemukan **pola dan asosiasi**, bukan bukti sebab-akibat. Jika ada data yang dibuang, alasannya harus dijelaskan dengan jelas.
+- Temuan EDA berupa asosiasi, bukan sebab-akibat (Anderson et al., 2021; Tukey, 1977).
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Ringkasan Rumus
+### Ringkasan Rumus
 
 | Ukuran | Rumus | Keterangan |
 |:---|:---|:---|
-| Mean | $\bar{x} = \dfrac{\sum x_i}{n}$ | Pusat data; peka outlier |
+| Mean | $\bar{x} = \dfrac{\sum x_i}{n}$ | Pusat data; peka terhadap outlier |
 | Varians | $s^2 = \dfrac{\sum (x_i-\bar{x})^2}{n-1}$ | Rata-rata kuadrat deviasi (sampel) |
 | Standar deviasi | $s = \sqrt{s^2}$ | Sebaran dalam satuan asli |
 | Koefisien variasi | $CV = \dfrac{s}{\bar{x}} \times 100\%$ | Sebaran relatif; khusus skala rasio |
@@ -388,29 +446,34 @@ round(c(di_A = (83 - mean(A)) / sd(A), di_B = (83 - mean(B)) / sd(B)), 2)
 | Batas outlier | $Q_1 - 1{,}5\,IQR$ dan $Q_3 + 1{,}5\,IQR$ | Di luar batas = kandidat outlier |
 | Z-score | $z = \dfrac{x-\bar{x}}{s}$ | Posisi relatif dalam satuan SD |
 
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+### Keterkaitan Materi Minggu 1–7 dengan Soal 2
+
+Materi minggu 1 sampai 7 membentuk urutan kerja yang dipakai pada Soal 2:
+
+1. **Minggu 1** menentukan populasi, sampel, dan unit observasi. Langkah ini menjawab pertanyaan "data ini mewakili apa?".
+2. **Minggu 2** mengklasifikasikan setiap variabel menurut jenis dan skala pengukurannya. Skala menentukan ringkasan yang sah untuk dihitung.
+3. **Minggu 3** menjelaskan cara data dikumpulkan dan potensi biasnya. Keduanya membatasi seberapa jauh hasil boleh digeneralisasi.
+4. **Minggu 4** menyajikan tabel frekuensi dan grafik sebagai gambaran awal.
+5. **Minggu 5** mengubah kesan visual tersebut menjadi angka melalui ukuran pemusatan dan penyebaran.
+6. **Minggu 6** memeriksa bentuk distribusi serta nilai yang menyimpang menggunakan kuartil, boxplot, dan outlier.
+7. **Minggu 7** menstandardisasi data dan membandingkan kelompok untuk merumuskan pola, anomali, dan insight yang menjadi kesimpulan EDA pada Soal 2.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Keterkaitan Materi Minggu 1–7 dengan Soal 2
-
-Materi minggu 1–7 membentuk urutan kerja yang dipakai pada Soal 2. Analisis dimulai dengan menentukan populasi, sampel, dan unit observasi (minggu 1), lalu mengklasifikasikan setiap variabel menurut jenis dan skala pengukurannya, karena skala menentukan ringkasan yang sah (minggu 2). Cara data dikumpulkan dan potensi biasnya (minggu 3) membatasi seberapa jauh hasil boleh digeneralisasi. Tabel frekuensi dan grafik (minggu 4) memberi gambaran awal, kemudian ukuran pemusatan dan penyebaran (minggu 5) mengubah kesan visual itu menjadi angka. Kuartil, boxplot, dan deteksi outlier (minggu 6) memeriksa bentuk distribusi serta nilai yang menyimpang. Terakhir, standardisasi dan perbandingan kelompok (minggu 7) membantu merumuskan pola, anomali, dan insight yang menjadi kesimpulan EDA pada Soal 2.
-
-
-<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
-
-## Referensi
+### Referensi
 
 - Anderson, D. R., Sweeney, D. J., Williams, T. A., Camm, J. D., & Cochran, J. J. (2021). *Statistics for Business and Economics*. Cengage Learning.
 - Diez, D. M., Çetinkaya-Rundel, M., & Barr, C. D. (2019). *OpenIntro Statistics* (4th ed.). OpenIntro. https://www.openintro.org/book/os/
-- Tukey, J. W. (1977). Exploratory data analysis. Addison-Wesley.
-- Walpole, R. E., Myers, R. H., Myers, S. L., & Ye, K. (2012). Probability & statistics for engineers & scientists (9th ed.). Pearson.
-
+- Tukey, J. W. (1977). *Exploratory Data Analysis*. Addison-Wesley.
+- Walpole, R. E., Myers, R. H., Myers, S. L., & Ye, K. (2012). *Probability & Statistics for Engineers & Scientists* (9th ed.). Pearson.
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-# Soal-2
+## Soal 2: Exploratory Data Analysis
 
-## Data Understanding and Data Quality
+### Data Understanding and Data Quality
 
 ```{r}
 #| label: setup-data
@@ -436,7 +499,7 @@ df <- read_excel(file_path, sheet = "Dataset") %>%
 num_cols <- c("Jumlah_Transaksi", "Waktu_Proses_Menit", "Nilai_Transaksi_Juta_Rp")
 ```
 
-### Import dataset dan tampilkan 10 baris pertama
+#### Import dataset dan tampilkan 10 baris pertama
 
 ```{r}
 #| label: tabel-observasi
@@ -450,7 +513,7 @@ df %>%
   )
 ```
 
-### Tampilkan struktur, dimensi, nama kolom, dan tipe data setiap variabel
+#### Tampilkan struktur, dimensi, nama kolom, dan tipe data setiap variabel
 
 ```{r}
 #| label: tbl-struktur
@@ -465,7 +528,7 @@ tibble(
   kable(row.names = FALSE)
 ```
 
-### Identifikasi jenis data dan skala pengukuran
+#### Identifikasi jenis data dan skala pengukuran
 
 ```{r}
 #| label: tbl-jenis-data
@@ -509,7 +572,7 @@ tabel_jenis_data <- data.frame(
 kable(tabel_jenis_data, row.names = FALSE)
 ```
 
-### Periksa missing value dan data duplikat
+#### Periksa missing value dan data duplikat
 
 ```{r}
 #| label: tbl-missing
@@ -540,11 +603,11 @@ tibble(
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Univariate Analysis dan Statistika Deskriptif
+### Univariate Analysis dan Statistika Deskriptif
 
 Tabel frekuensi merangkum seberapa sering setiap kategori muncul. Frekuensi **absolut** adalah jumlah kemunculan, frekuensi **relatif** adalah perbandingan terhadap total, dan frekuensi **kumulatif** adalah jumlah bertahap dari kategori pertama.
 
-### Tabel frekuensi
+#### Tabel frekuensi
 
 ```{r}
 #| label: tbl-kanal
@@ -575,7 +638,7 @@ freq_tabel(df$Jenis_Layanan, "Jenis Layanan") %>%
 
 **Cara membaca:** Kanal Online dan Offline masing-masing **15 transaksi (50%)**. Ketiga jenis layanan masing-masing **10 transaksi (33,33%)**. Kedua variabel kategorik ini seimbang sempurna.
 
-### Tabel statistika deskriptif
+#### Tabel statistika deskriptif
 
 ```{r}
 #| label: tbl-statistik
@@ -613,7 +676,7 @@ kable(
 
 **Catatan:** Modus pada variabel numerik tidak tunggal (beberapa nilai muncul dua kali). R hanya menampilkan nilai pertama, jadi modus pada tabel ini sebaiknya dibaca sebagai "salah satu nilai yang paling sering muncul".
 
-### Bar chart: frekuensi kanal
+#### Bar chart: frekuensi kanal
 
 ```{r}
 #| label: fig-bar-kanal
@@ -637,7 +700,7 @@ ggplot(df, aes(x = Kanal, fill = Kanal)) +
 - **Artinya:** Kedua kanal aktif dengan porsi yang sama selama satu bulan, sehingga perbandingan kinerja antarkanal tidak terganggu oleh perbedaan jumlah hari pengamatan.
 - **Implikasi:** Perbedaan kinerja yang muncul di bagian berikutnya benar-benar berasal dari karakter kanal, bukan dari seberapa sering kanal itu dipakai.
 
-### Pie chart: proporsi jenis layanan
+#### Pie chart: proporsi jenis layanan
 
 ```{r}
 #| label: fig-pie-layanan
@@ -672,7 +735,7 @@ ggplot(data_pie, aes(x = "", y = n, fill = Jenis_Layanan)) +
 - **Artinya:** Tidak ada satu layanan yang mendominasi volume. Komposisi layanan sangat merata.
 - **Catatan:** Pie chart paling tepat untuk 2–5 kategori dan proporsi keseluruhan. Dengan irisan yang sama besar, bar chart juga sama informatifnya, tetapi pie chart tetap jelas untuk menyampaikan "seimbang".
 
-### Histogram: distribusi variabel numerik
+#### Histogram: distribusi variabel numerik
 
 Jumlah kelas dihitung dengan aturan Sturges: k = 1 + 3,322 × log10(30) ≈ 5,9, dibulatkan menjadi **6 kelas**.
 
@@ -702,7 +765,7 @@ par(old_par)
 
 **Kesimpulan:** Ketiga variabel memiliki pusat yang jelas, tetapi ekor kanannya lebih panjang. Bar yang terpisah jauh dari kelompok utama adalah sinyal yang perlu ditindaklanjuti, bukan sekadar bagian dari distribusi normal.
 
-### Box plot: sebaran dan outlier variabel numerik
+#### Box plot: sebaran dan outlier variabel numerik
 
 ```{r}
 #| label: fig-boxplot-numerik
@@ -738,7 +801,7 @@ df %>%
 - **Artinya:** Hari-hari normal berjalan stabil dan konsisten. Hari-hari ekstrem bersifat khusus, bukan sekadar variasi kecil.
 - **Implikasi:** Tiap variabel memiliki dua outlier, sehingga total ada enam observasi yang perlu diperiksa pada bagian outlier.
 
-### Pernyataan interpretasi
+#### Pernyataan interpretasi
 
 #### Kanal transaksi mana yang memiliki frekuensi paling tinggi?
 
@@ -782,9 +845,9 @@ Ya. Keenam nilai berikut berada di luar pagar IQR (dijelaskan lengkap pada bagia
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Bivariate Analysis
+### Bivariate Analysis
 
-### Ringkasan per kelompok Kanal
+#### Ringkasan per kelompok Kanal
 
 ```{r}
 #| label: tbl-ringkasan-kanal
@@ -813,7 +876,7 @@ kable(
 )
 ```
 
-### Bar chart: rata-rata jumlah transaksi per kanal
+#### Bar chart: rata-rata jumlah transaksi per kanal
 
 ```{r}
 #| label: fig-bar-jml-kanal
@@ -839,7 +902,7 @@ df %>%
 - **Artinya:** Secara rata-rata, kedua kanal hampir sama. Bar chart ini menyembunyikan perbedaan yang lebih penting, yaitu sebaran data.
 - **Catatan penting:** Dua nilai ekstrem jumlah transaksi (145 dan 12) keduanya berasal dari kanal **Online**. Angka rata-rata Online menjadi kurang representatif, sehingga perbandingan median (Online 71 vs Offline 74) lebih jujur untuk dibaca.
 
-### Box plot: waktu proses menurut kanal
+#### Box plot: waktu proses menurut kanal
 
 ```{r}
 #| label: fig-boxplot-waktu-kanal
@@ -867,7 +930,7 @@ ggplot(df, aes(x = Kanal, y = Waktu_Proses_Menit, fill = Kanal)) +
 
 **Artinya:** Offline lebih sering mengalami waktu proses yang sangat berbeda (ada hari dengan hambatan besar), sedangkan Online lebih konsisten di tengah. Ini sejalan dengan rata-rata Offline yang lebih tinggi (34,72 vs 30,59 menit), yang terangkat oleh satu nilai ekstrem 88 menit.
 
-### Box plot: nilai transaksi menurut jenis layanan
+#### Box plot: nilai transaksi menurut jenis layanan
 
 ```{r}
 #| label: fig-boxplot-nilai-layanan
@@ -895,7 +958,7 @@ ggplot(df, aes(x = Jenis_Layanan, y = Nilai_Transaksi_Juta_Rp, fill = Jenis_Laya
 
 **Artinya:** Layanan Premium menghasilkan nilai transaksi tertinggi, tetapi juga paling bervariasi (CV 67,5%). Kedua outlier nilai itu **keduanya tercatat di Premium pada kanal Offline**, sehingga perlu diperiksa apakah ini transaksi korporasi yang valid atau kesalahan pencatatan.
 
-### Scatter plot: jumlah transaksi vs nilai transaksi
+#### Scatter plot: jumlah transaksi vs nilai transaksi
 
 ```{r}
 #| label: fig-scatter-jml-nilai
@@ -924,7 +987,7 @@ ggplot(df, aes(x = Jumlah_Transaksi, y = Nilai_Transaksi_Juta_Rp)) +
 
 **Implikasi:** Menambah jumlah transaksi **tidak otomatis** menambah nilai transaksi secara proporsional. Ukuran setiap transaksi (nilai per transaksi) sangat menentukan hasil.
 
-### Scatter plot: jumlah transaksi vs waktu proses
+#### Scatter plot: jumlah transaksi vs waktu proses
 
 ```{r}
 #| label: fig-scatter-jml-waktu
@@ -954,7 +1017,7 @@ ggplot(df, aes(x = Jumlah_Transaksi, y = Waktu_Proses_Menit)) +
 
 **Catatan:** Ini pola asosiasi, bukan bukti sebab-akibat. Hari dengan volume tinggi bisa saja diproses dengan staf atau pola kerja yang berbeda.
 
-### Pernyataan interpretasi
+#### Pernyataan interpretasi
 
 #### Apakah rata-rata jumlah transaksi pada kanal Online lebih tinggi daripada Offline?
 
@@ -1028,9 +1091,9 @@ Untuk hubungan jumlah dan nilai, observasi menyimpang adalah **17 Januari** (74 
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Multivariate Analysis
+### Multivariate Analysis
 
-### Scatter plot multivariate
+#### Scatter plot multivariate
 
 Scatter plot multivariat menampilkan lebih dari dua variabel dalam satu gambar. Dalam grafik ini: posisi horizontal = jumlah transaksi, posisi vertikal = nilai transaksi, warna = kanal, dan ukuran titik = waktu proses.
 
@@ -1068,7 +1131,7 @@ ggplot(df, aes(x = Jumlah_Transaksi,
 
 **Artinya:** Kanal tidak membentuk kelompok yang terpisah jelas. Kedua kanal berbagi area yang sama. Titik-titik besar (waktu proses lama) dan titik tinggi (nilai besar) justru tersebar, sehingga anomali tidak terkonsentrasi di satu kombinasi saja.
 
-### Box plot multivariate
+#### Box plot multivariate
 
 Box plot multivariat menampilkan distribusi waktu proses untuk kombinasi **jenis layanan × kanal** sekaligus.
 
@@ -1105,7 +1168,7 @@ ggplot(df, aes(x = Jenis_Layanan, y = Waktu_Proses_Menit, fill = Kanal)) +
 
 **Artinya:** Efisiensi waktu proses tidak hanya ditentukan oleh kanal atau layanan saja, tetapi oleh **kombinasinya**. Layanan Express paling berbeda antarkanal: paling lambat di Offline, tetapi paling cepat di Online. Ini menjadi bahan evaluasi yang lebih spesifik daripada membandingkan kanal atau layanan secara terpisah.
 
-### Line chart: tren harian
+#### Line chart: tren harian
 
 Line chart menampilkan perubahan nilai dari waktu ke waktu. Dua panel di bawah memisahkan jumlah transaksi dan waktu proses karena satuannya berbeda.
 
@@ -1141,7 +1204,7 @@ df %>%
 
 **Artinya:** Dalam sebulan, perusahaan melayani **lebih banyak transaksi dengan waktu proses yang lebih singkat**. Ini tanda perbaikan efisiensi. Namun, hari-hari anomali menunjukkan bahwa tren ini belum stabil sepenuhnya.
 
-### Correlation heatmap
+#### Correlation heatmap
 
 ```{r}
 #| label: fig-heatmap-korelasi
@@ -1168,7 +1231,7 @@ corrplot(cor_matrix,
 
 **Artinya:** Hanya pasangan jumlah–waktu proses yang menunjukkan hubungan yang cukup terlihat. Dua pasangan lainnya relatif lemah. Koefisien Pearson sensitif terhadap outlier, sehingga angka ini sebaiknya dibaca bersama scatter plot dan nilai Spearman.
 
-### Pernyataan interpretasi multivariat
+#### Pernyataan interpretasi multivariat
 
 #### Apakah pola hubungan jumlah dan nilai transaksi berbeda antara kanal Online dan Offline?
 
@@ -1270,9 +1333,9 @@ Untuk menguji sebab-akibat diperlukan pendekatan eksperimen terkontrol (misalnya
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Outlier, Anomaly Detection, dan Standardisasi
+### Outlier, Anomaly Detection, dan Standardisasi
 
-### Batas outlier dengan metode IQR untuk setiap variabel numerik
+#### Batas outlier dengan metode IQR untuk setiap variabel numerik
 
 ```{r}
 #| label: tbl-batas-iqr
@@ -1299,7 +1362,7 @@ batas_iqr %>%
   kable(row.names = FALSE)
 ```
 
-### Tanggal dan nilai observasi di luar batas IQR
+#### Tanggal dan nilai observasi di luar batas IQR
 
 ```{r}
 #| label: tbl-outlier-iqr
@@ -1319,7 +1382,7 @@ outlier_iqr <- long_num %>%
 kable(outlier_iqr, row.names = FALSE)
 ```
 
-### Standardisasi z-score dan observasi dengan |z| > 2
+#### Standardisasi z-score dan observasi dengan |z| > 2
 
 Standardisasi mengubah setiap nilai menjadi jarak dari rata-rata dalam satuan standar deviasi: z = (x − rata-rata) / SD. Dengan cara ini, ketiga variabel dapat dibandingkan walaupun satuannya berbeda.
 
@@ -1353,7 +1416,7 @@ zlong %>%
   kable(row.names = FALSE)
 ```
 
-### Outlier ekstrem berdasarkan z-score (|z| > 3)
+#### Outlier ekstrem berdasarkan z-score (|z| > 3)
 
 ```{r}
 #| label: tbl-zscore-ekstrem
@@ -1365,7 +1428,7 @@ zlong %>%
   kable(row.names = FALSE)
 ```
 
-### Perbandingan jumlah outlier: IQR dan z-score
+#### Perbandingan jumlah outlier: IQR dan z-score
 
 ```{r}
 #| label: tbl-komparasi
@@ -1387,7 +1450,7 @@ zlong %>%
 - **Dengan batas |z| > 3**, z-score hanya menemukan **2 outlier** (88 menit dan 9,80 juta), karena dengan 30 observasi, nilai |z| jarang melampaui 3.
 - **Penyebab perbedaan:** IQR berbasis kuartil (median dan persentil) sehingga tidak terpengaruh nilai ekstrem. Z-score berbasis rata-rata dan SD, yang keduanya ikut bergeser oleh nilai ekstrem. Akibatnya, nilai ekstrem bisa "menyembunyikan" dirinya sendiri dengan membesarkan SD (efek masking).
 
-### Box plot untuk mendukung identifikasi outlier
+#### Box plot untuk mendukung identifikasi outlier
 
 ```{r}
 #| label: fig-boxplot-outlier
@@ -1414,7 +1477,7 @@ par(old_par)
 **Yang terlihat:** Dua titik merah pada setiap variabel, satu di atas dan satu di bawah kotak. Ini konsisten dengan tabel IQR.
 - **Artinya:** Outlier pada data ini bersifat **dua arah**. Ada hari yang sangat tinggi dan ada hari yang sangat rendah, pada setiap variabel.
 
-### Apakah nilai ekstrem merupakan anomali operasional?
+#### Apakah nilai ekstrem merupakan anomali operasional?
 
 ```{r}
 #| label: tbl-anomali-operasional
@@ -1441,7 +1504,7 @@ outlier_iqr %>%
   kable(row.names = FALSE)
 ```
 
-### Pertanyaan interpretasi
+#### Pertanyaan interpretasi
 
 #### Berapa jumlah outlier yang ditemukan pada setiap variabel numerik? Apakah IQR dan z-score memberikan hasil yang sama?
 
@@ -1497,13 +1560,13 @@ Langkah yang disarankan:
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Business Insight dan Critical Thinking
+### Business Insight dan Critical Thinking
 
-### Gambaran umum aktivitas transaksi selama 30 hari
+#### Gambaran umum aktivitas transaksi selama 30 hari
 
 Selama Januari 2026, aktivitas transaksi menunjukkan dua tren yang saling menguatkan: **volume harian naik** (rata-rata 62,9 transaksi di awal bulan menjadi 85,4 di akhir) dan **waktu proses turun** (dari 39,3 menit menjadi 22,4 menit). Dengan kata lain, perusahaan melayani lebih banyak transaksi dalam waktu yang lebih singkat. Namun, enam hari anomali (8, 12, 17, 23, 26, dan 28 Januari) menunjukkan bahwa kinerja belum sepenuhnya stabil.
 
-### Kanal transaksi mana yang menunjukkan performa lebih baik?
+#### Kanal transaksi mana yang menunjukkan performa lebih baik?
 
 Jawabannya tergantung indikator yang dipakai:
 
@@ -1517,17 +1580,17 @@ Jawabannya tergantung indikator yang dipakai:
 
 **Kesimpulan:** **Online** lebih unggul dari sisi kecepatan dan konsistensi layanan, sedangkan **Offline** lebih unggul dari sisi volume dan nilai total. Jika prioritasnya kualitas layanan yang dapat diprediksi, Online lebih baik. Jika prioritasnya total omzet, Offline sedikit lebih baik, tetapi selisihnya didorong oleh satu transaksi besar.
 
-### Apakah peningkatan jumlah transaksi selalu menunjukkan peningkatan kinerja?
+#### Apakah peningkatan jumlah transaksi selalu menunjukkan peningkatan kinerja?
 
 **Tidak.** Korelasi jumlah transaksi dengan nilai transaksi hanya 0,11, sehingga volume tinggi tidak otomatis menghasilkan nilai tinggi. Contohnya, 28 Januari memiliki 96 transaksi, tetapi total nilainya hanya 0,12 juta Rp. Selain itu, volume tinggi bisa memicu antrean, meskipun pada data ini volume dan waktu proses justru berkorelasi negatif. Kinerja sebaiknya diukur dengan **kombinasi** volume, nilai per transaksi, dan waktu proses.
 
-### Dampak waktu proses yang terlalu tinggi
+#### Dampak waktu proses yang terlalu tinggi
 
 - **Operasional:** Hari seperti 12 Januari (88 menit untuk 67 transaksi) menunjukkan potensi bottleneck. Antrean yang menumpuk akan mengganggu hari-hari berikutnya.
 - **Pelanggan:** Waktu tunggu yang lama menurunkan kepuasan dan dapat membuat pelanggan beralih kanal.
 - **Sumber daya:** Waktu proses yang tidak terduga menyulitkan perencanaan staf dan kapasitas.
 
-### Rekomendasi strategis
+#### Rekomendasi strategis
 
 Berdasarkan hasil analisis, tiga rekomendasi yang paling relevan:
 
@@ -1537,6 +1600,6 @@ Berdasarkan hasil analisis, tiga rekomendasi yang paling relevan:
 
 <hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
 
-## Kualitas Laporan R Markdown
+### Kualitas Laporan R Markdown
 
 Laporan ini dinilai dari kerapian struktur dokumen, kejelasan judul dan label grafik, keterbacaan tabel, kode yang terdokumentasi, dan file Quarto yang dapat di-render ulang tanpa error.

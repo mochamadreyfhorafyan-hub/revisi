@@ -14,7 +14,7 @@ book:
   author: "Mochamad Reyfho Rafyan"
   date: today
   description: "Deskripsi singkat tentang Materi pengantar Statistika"
-  cover-image: images/Cover.jpg
+  cover-image: images/NewCover.png
   repo-url: https://github.com/pakardata1/ebook-template-quarto.git
   repo-actions: [edit, issue]
   sidebar:
